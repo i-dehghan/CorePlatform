@@ -11,7 +11,9 @@
     "portal": "vite --config apps/admin-portal/vite.config.js --host 127.0.0.1 --port 5173 --strictPort",
     "tenant-access": "node services/tenant-access/server.js",
     "test:identity": "node --test tests/identity/keycloak.test.js",
-    "test:postgres": "node --test tests/postgres/memberships.test.js"
+    "test:postgres": "node --test tests/postgres/memberships.test.js",
+    "build:tokens": "node packages/design-tokens/generate.js",
+    "test:tokens": "node packages/design-tokens/generate.js --check"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",

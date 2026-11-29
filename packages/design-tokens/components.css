@@ -1,4 +1,22 @@
+/* Generated from tokens.json by generate.js. */
 :root {
+  --wcp-font-family: system-ui, sans-serif;
+  --wcp-font-size-sm: 0.875rem;
+  --wcp-font-size-base: 1rem;
+  --wcp-font-size-lg: 1.25rem;
+  --wcp-line-height-normal: 1.5;
+  --wcp-space-xs: 0.25rem;
+  --wcp-space-sm: 0.5rem;
+  --wcp-space-lg: 1.5rem;
+  --wcp-radius-sm: 0.25rem;
+  --wcp-radius-lg: 1rem;
+  --wcp-shadow-raised: 0 2px 8px rgb(0 0 0 / 15%);
+  --wcp-breakpoint-sm: 36rem;
+  --wcp-breakpoint-md: 48rem;
+  --wcp-breakpoint-lg: 64rem;
+  --wcp-motion-fast: 120ms;
+  --wcp-motion-normal: 200ms;
+  --wcp-motion-easing: ease-out;
   --wcp-surface: #ffffff;
   --wcp-text: #182436;
   --wcp-border: #758196;

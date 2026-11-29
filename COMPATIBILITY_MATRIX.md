@@ -11,3 +11,5 @@
 | Tenant Access | Node.js 24.22.3 | درخواست HTTP واقعی و آزمون توکن امضاشده، issuer، audience، نوع توکن، انقضا و جداسازی Tenant |
 | ورود و خروج OIDC | Keycloak 26.8.2، Chrome روی Linux | ورود با PKCE، عضویت ۲۰۰، رد Tenant دیگر با ۴۰۳ و خروج |
 | ذخیره‌سازی عضویت | PostgreSQL 17.12 و Node.js 24.22.3 | دو اجرای migration و seed، مجوز فقط‌خواندنی و آزمون سرتاسری Keycloak تا PostgreSQL |
+| SDK | Node.js 24.22.3 و Chrome روی Linux | آزمون transport، نمونهٔ HTTP و مسیر Admin Portal تا PostgreSQL |
+| Design Tokens | Node.js، Sass و TypeScript | بازتولید CSS/SCSS/JS/TS، کامپایل SCSS و بررسی TypeScript |

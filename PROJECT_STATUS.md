@@ -42,3 +42,9 @@ Do not treat external claims of an existing MVP as proof that this repository co
 - **پیاده‌سازی‌شده:** Badge، Card و Alert، توکن‌های CSS تم و ۱۱ Story جدید. فهرست زنده روی `6006` چهار مؤلفه و ۱۶ Story دارد. فایل‌های مؤلفه در `packages/web-components/` و داستان‌ها در `apps/storybook/` قرار دارند.
 - **آزموده‌شده:** ساخت استاتیک موفق همراه با هشدار اندازهٔ چند chunk. `npm run test:browser` با ۱۳ آزمون موفق در Chrome روی Linux، شامل axe، صفحه‌کلید، بررسی رویداد و مقایسه با تصاویر مرجع ذخیره‌شده.
 - **در برنامه:** سایر گروه‌های مؤلفه، توکن‌های JSON و خروجی‌های SCSS، JS و TS، آزمون مرورگرها و مثال‌های framework.
+
+## WCP-005a و WCP-006b — SDK و توکن‌های قابل‌حمل
+
+- **پیاده‌سازی‌شده:** بستهٔ `@webnegah/core-sdk` برای Status و عضویت Tenant، مصرف در Admin Portal، نمونهٔ اجرایی و تولید چهار خروجی توکن از JSON.
+- **آزموده‌شده:** ۱۰ آزمون Node.js، ۱۳ آزمون مرورگر، یک آزمون واقعی OIDC تا PostgreSQL از طریق SDK، بررسی بازتولید توکن، کامپایل SCSS و TypeScript و dry run بسته‌بندی npm. نمونهٔ SDK پاسخ `healthy` از سرویس زنده دریافت کرد.
+- **در برنامه:** سایر عملیات SDK، نمونه‌های ادغام frameworkها، کاتالوگ باقی‌مانده و انتشار بسته. آمادگی تولید ارزیابی نشده است.

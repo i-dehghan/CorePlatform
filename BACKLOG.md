@@ -14,4 +14,6 @@ WCP-002: ورود و خروج OIDC، قرارداد `GET /v1/tenants/{tenantId}/
 
 - **WCP-003a:** migration و خواندن عضویت از PostgreSQL. WCP-003b شامل مدیریت کاربران، Tenant، پروژه، عضویت و RBAC است.
 - **WCP-006a:** Badge، Card و Alert با Docs، کنترل‌ها، RTL، تم تاریک و آزمون مرورگر. ادامهٔ کاتالوگ شامل مؤلفه‌های اولیهٔ فرم و ناوبری، گروه‌های باقیماندهٔ MASTER_INSTRUCTIONS.md و مثال‌های frameworkها است.
-- **WCP-006b:** منبع قابل‌حمل JSON توکن‌ها و تولید CSS، SCSS، JS و TS، سپس تکمیل حالت‌های تست و سازگاری کاتالوگ.
+- **WCP-006b:** منبع JSON توکن‌ها و تولید CSS، SCSS، JS و TS آزموده شد. تکمیل کاتالوگ و بررسی frameworkها باز است.
+
+- **WCP-005a:** SDK وضعیت و عضویت Tenant و مصرف SDK در Admin Portal آزموده شدند. برای سایر سرویس‌ها، SDK هم‌زمان با API آن‌ها گسترش می‌یابد.

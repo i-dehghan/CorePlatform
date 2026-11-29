@@ -1,4 +1,5 @@
 import { UserManager } from 'oidc-client-ts'
+import { ApiError, createWcpClient } from '../../packages/sdk/index.js'
 
 const pageUrl = new URL(location.pathname, location.origin).href
 const manager = new UserManager({
@@ -54,23 +55,21 @@ form.addEventListener('submit', async event => {
   const button = form.querySelector('button')
   button.disabled = true
   try {
-    const response = await fetch('/v1/tenants/' + encodeURIComponent(tenantId.value) + '/membership', {
-      headers: { Authorization: 'Bearer ' + user.access_token },
-      signal: AbortSignal.timeout(5000),
+    const client = createWcpClient({
+      baseUrl: location.origin,
+      getAccessToken: () => user.access_token,
     })
-    if (response.ok) {
-      const { role } = await response.json()
-      result.textContent = role === 'admin' ? 'عضویت تأیید شد. نقش: مدیر.' : 'عضویت تأیید شد. نقش: عضو.'
-    } else if (response.status === 403) {
+    const { role } = await client.tenants.getMyTenantMembership(tenantId.value)
+    result.textContent = role === 'admin' ? 'عضویت تأیید شد. نقش: مدیر.' : 'عضویت تأیید شد. نقش: عضو.'
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 403) {
       result.textContent = 'به این Tenant دسترسی ندارید.'
-    } else if (response.status === 401) {
+    } else if (error instanceof ApiError && error.status === 401) {
       await manager.removeUser()
       renderSession(null)
     } else {
       result.textContent = 'بررسی عضویت امکان‌پذیر نبود.'
     }
-  } catch {
-    result.textContent = 'بررسی عضویت امکان‌پذیر نبود.'
   } finally {
     button.disabled = false
   }

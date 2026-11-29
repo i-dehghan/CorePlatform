@@ -9,3 +9,7 @@ WCP-002 احراز هویت را به Keycloak و تصمیم عضویت را ب�
 در WCP-003، سرویس Tenant Access می‌تواند از PostgreSQL متعلق به خودش با نقش فقط‌خواندنی استفاده کند. migration و دادهٔ ساختگی محلی از سرویس HTTP جدا اجرا می‌شوند. [ADR 0003](docs/adr/0003-postgres-memberships.md)
 
 Badge، Card و Alert با Custom Elements بومی و Shadow DOM ارائه می‌شوند. توکن‌های CSS تم از مؤلفه‌ها جدا هستند و Storybook همان ماژول‌های قابل مصرف را بارگیری می‌کند.
+
+SDK اختیاری شامل transport مبتنی بر Fetch و clientهای Status و Tenant Access است. Admin Portal توکن OIDC را در زمان درخواست به SDK می‌دهد. SDK توکن را روی مسیر عمومی Status نمی‌فرستد. APIهای HTTP از OpenAPI و بدون SDK نیز مصرف می‌شوند.
+
+توکن‌های تم و مقادیر پایه از یک منبع JSON به CSS، SCSS، JavaScript و TypeScript تولید می‌شوند.

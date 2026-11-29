@@ -104,3 +104,16 @@ npm run tenant-access
 `packages/web-components/{badge,card,alert}.js` عناصر مستقل را ثبت می‌کنند.
 برای تم روشن و تاریک `packages/design-tokens/components.css` را اضافه کنید.
 مستندات slot، CSS Parts، رویداد و کنترل‌ها در صفحهٔ Docs هر مؤلفه آمده است.
+
+## SDK و تولید توکن‌ها
+
+```sh
+node examples/frontend/sdk-status.js
+npm pack ./packages/sdk --dry-run
+npm run build:tokens
+npm run test:tokens
+```
+
+نمونهٔ SDK به‌صورت پیش‌فرض به Status روی `8180` وصل می‌شود و `WCP_API_URL` نشانی را تغییر می‌دهد. [راهنمای SDK](packages/sdk/README.md)
+
+منبع توکن‌ها `packages/design-tokens/tokens.json` است. دستور تولید، فایل‌های `components.css`، `tokens.scss`، `tokens.js` و `tokens.ts` را از همین منبع می‌سازد. مقادیر پایه شامل تایپوگرافی، فاصله، شعاع، سایه، breakpoint و حرکت هستند. تم‌ها رنگ‌های معنایی را فراهم می‌کنند.

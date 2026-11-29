@@ -8,3 +8,5 @@
 - WCP-002: ورود و خروج Keycloak OIDC در Admin Portal، سرویس مستقل عضویت Tenant و آزمون جداسازی عضویت.
 - WCP-003a: PostgreSQL برای خواندن عضویت Tenant با نقش فقط‌خواندنی و migration محلی.
 - WCP-006a: افزودن Badge، Card و Alert، یازده Story و سه تصویر مرجع فارسی RTL و تم تاریک.
+- WCP-005a: SDK اختیاری TypeScript/JavaScript برای Status و Tenant Access به همراه نمونهٔ اجرایی و ادغام Admin Portal.
+- WCP-006b: تولید CSS، SCSS، JS و TS از Design Tokens JSON و بررسی یکسان‌بودن خروجی.
