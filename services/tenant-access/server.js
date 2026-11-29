@@ -4,6 +4,7 @@ import { createServer } from 'node:http'
 import { fileURLToPath } from 'node:url'
 import { createRemoteJWKSet, errors, jwtVerify } from 'jose'
 import { createMembershipLookup, isTenantId } from './memberships.js'
+import { createPostgresMembershipStore } from './postgres-memberships.js'
 
 export function createAccessTokenVerifier({ issuer, audience, jwks }) {
   const keys = jwks ?? createRemoteJWKSet(new URL(issuer + '/protocol/openid-connect/certs'))
@@ -55,29 +56,44 @@ export function createTenantAccessServer({ verifyToken, lookupMembership }) {
       return problem(response, 401, 'Unauthorized')
     }
 
-    const role = lookupMembership(subject, tenantId)
+    let role
+    try {
+      role = await lookupMembership(subject, tenantId)
+    } catch {
+      return problem(response, 503, 'Membership store unavailable')
+    }
     if (!role) return problem(response, 403, 'Forbidden')
     send(response, 200, { tenantId, role })
   })
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const { OIDC_ISSUER, TENANT_MEMBERSHIPS_FILE, TENANT_ACCESS_PORT = '8181' } = process.env
-  if (!OIDC_ISSUER || !TENANT_MEMBERSHIPS_FILE) {
-    throw new Error('OIDC_ISSUER and TENANT_MEMBERSHIPS_FILE are required')
+  const {
+    OIDC_ISSUER, TENANT_MEMBERSHIPS_FILE, TENANT_DATABASE_URL, TENANT_ACCESS_PORT = '8181',
+  } = process.env
+  if (!OIDC_ISSUER || Boolean(TENANT_MEMBERSHIPS_FILE) === Boolean(TENANT_DATABASE_URL)) {
+    throw new Error('Set OIDC_ISSUER and exactly one of TENANT_MEMBERSHIPS_FILE or TENANT_DATABASE_URL')
   }
   const issuer = new URL(OIDC_ISSUER)
   if (issuer.protocol !== 'https:' && !(issuer.protocol === 'http:' && issuer.hostname === '127.0.0.1')) {
     throw new Error('OIDC issuer must use HTTPS or local loopback HTTP')
   }
-  const records = JSON.parse(await readFile(TENANT_MEMBERSHIPS_FILE, 'utf8'))
+  const store = TENANT_DATABASE_URL && createPostgresMembershipStore(TENANT_DATABASE_URL)
+  const lookupMembership = store
+    ? store.lookup
+    : createMembershipLookup(JSON.parse(await readFile(TENANT_MEMBERSHIPS_FILE, 'utf8')))
   const server = createTenantAccessServer({
     verifyToken: createAccessTokenVerifier({ issuer: issuer.href, audience: 'wcp-tenant-access' }),
-    lookupMembership: createMembershipLookup(records),
+    lookupMembership,
   })
   server.listen(Number(TENANT_ACCESS_PORT), '127.0.0.1', () => {
     console.log(JSON.stringify({ event: 'tenant_access_listening', port: server.address().port }))
   })
-  process.once('SIGTERM', () => server.close())
-  process.once('SIGINT', () => server.close())
+  function shutdown() {
+    server.close(() => {
+      if (store) void store.close()
+    })
+  }
+  process.once('SIGTERM', shutdown)
+  process.once('SIGINT', shutdown)
 }

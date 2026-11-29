@@ -73,3 +73,34 @@ Keycloak هنگام نخستین راه‌اندازی realm را وارد می�
 پس از پاسخ موفق endpoint کشف OIDC،
 در ترمینالی که `WCP_DEMO_PASSWORD` تنظیم شده است، `npm run test:identity` را اجرا کنید.
 قرارداد در [OpenAPI](packages/contracts/tenant-access.openapi.json) قرار دارد.
+
+## PostgreSQL برای عضویت Tenant
+
+در اجرای محلی، PostgreSQL روی `127.0.0.1:54329` در دسترس است. برای یک پایگاه دادهٔ تازه، دو رمز تصادفی تنظیم کنید و آن‌ها را برای همان volume حفظ کنید:
+
+```sh
+export WCP_POSTGRES_ADMIN_PASSWORD="$(openssl rand -hex 24)"
+export WCP_POSTGRES_READER_PASSWORD="$(openssl rand -hex 24)"
+docker compose -p wcp-postgres -f infrastructure/local/postgres/compose.yaml up -d --wait
+
+docker compose -p wcp-postgres -f infrastructure/local/postgres/compose.yaml \
+  exec -T postgres psql -U wcp_migrator -d wcp_tenant_access \
+  -f /wcp/migrations/001-memberships.sql -f /wcp/demo.sql
+```
+
+برای جایگزینی اجرای فایل‌محور، سرویس Tenant Access را با تنظیمات زیر اجرا کنید:
+
+```sh
+export OIDC_ISSUER=http://127.0.0.1:8182/realms/wcp-local
+export TENANT_DATABASE_URL="postgres://wcp_tenant_reader:$WCP_POSTGRES_READER_PASSWORD@127.0.0.1:54329/wcp_tenant_access"
+npm run tenant-access
+```
+
+آزمون ذخیره‌ساز با `npm run test:postgres` و همان `TENANT_DATABASE_URL` اجرا می‌شود.
+
+## مؤلفه‌های Storybook
+
+در Storybook اکنون گروه‌های Data، Feedback و Operations وجود دارند. ماژول‌های
+`packages/web-components/{badge,card,alert}.js` عناصر مستقل را ثبت می‌کنند.
+برای تم روشن و تاریک `packages/design-tokens/components.css` را اضافه کنید.
+مستندات slot، CSS Parts، رویداد و کنترل‌ها در صفحهٔ Docs هر مؤلفه آمده است.

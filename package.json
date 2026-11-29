@@ -10,7 +10,8 @@
     "status": "node services/status/server.js",
     "portal": "vite --config apps/admin-portal/vite.config.js --host 127.0.0.1 --port 5173 --strictPort",
     "tenant-access": "node services/tenant-access/server.js",
-    "test:identity": "node --test tests/identity/keycloak.test.js"
+    "test:identity": "node --test tests/identity/keycloak.test.js",
+    "test:postgres": "node --test tests/postgres/memberships.test.js"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",
@@ -24,6 +25,7 @@
   },
   "dependencies": {
     "jose": "^6.2.18",
-    "oidc-client-ts": "^3.5.0"
+    "oidc-client-ts": "^3.5.0",
+    "pg": "^8.23.1"
   }
 }

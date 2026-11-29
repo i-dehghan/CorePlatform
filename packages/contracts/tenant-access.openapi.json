@@ -23,7 +23,7 @@
           },
           "401": { "description": "Missing or invalid access token" },
           "403": { "description": "No membership for the requested Tenant" },
-          "503": { "description": "Identity provider unavailable" }
+          "503": { "description": "Identity provider or membership store unavailable" }
         }
       }
     }

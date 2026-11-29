@@ -1,18 +1,10 @@
 # Project Status — WebNegah Core Platform
 
-## Current verified state
-- Repository: `i-dehghan/CorePlatform`
-- Baseline branch: `main`
-- Existing project specification: `MASTER_INSTRUCTIONS.md`
-- Implementation status: **not yet verified as implemented**. At setup, the root contained the specification and a short README. No working backend, Storybook or MVP was verified.
-- Architectural intent: independently deployable microservices, framework-agnostic REST/OpenAPI clients, Web Components and Storybook.
+## وضعیت فعلی
 
-## Next Codex task
-1. Inspect repository tree and latest HEAD.
-2. Confirm current implementation and identify gaps against `MASTER_INSTRUCTIONS.md`.
-3. Create a short product/architecture plan, ADRs, prioritized backlog, and compatibility plan.
-4. Implement and test the first minimal end-to-end vertical slice with runnable instructions.
-5. Update this status file with branch/commit, delivered functionality, test results, blockers and next action.
+- مخزن `i-dehghan/CorePlatform` و شاخهٔ `feature/platform-mvp`. مبنای کار این مرحله commit `ee81dac` است.
+- نسخهٔ توسعه شامل دو سرویس مستقل Status و Tenant Access، Keycloak، PostgreSQL، صفحه‌های Status و Tenant در Admin Portal و چهار Web Component در Storybook است.
+- آمادگی تولید ارزیابی نشده است. جزئیات هر برش در ادامه ثبت شده‌اند.
 
 ## Status conventions
 - **Planned:** described only.
@@ -37,3 +29,16 @@ Do not treat external claims of an existing MVP as proof that this repository co
 - **آزموده‌شده:** `npm test` با ۷ آزمون موفق، شامل امضای JWT و جداسازی دو Tenant. ساخت Storybook موفق با هشدار اندازهٔ chunk. `npm run test:browser` با ۸ آزمون موفق در Chrome روی Linux. `npm run test:identity` با ۱ آزمون موفق روی Keycloak 26.8.2 شامل ورود PKCE، پاسخ‌های ۲۰۰ و ۴۰۳ و خروج.
 - **در برنامه:** مدیریت قابل‌تغییر اعضا و نقش‌ها در WCP-003. انتخاب ذخیره‌ساز و مسیر عملیاتی تولید باز هستند.
 - **آمادگی تولید:** ارزیابی نشده است. تنظیمات Compose برای اجرای توسعه روی loopback هستند.
+
+## WCP-003a — ذخیره‌سازی عضویت در PostgreSQL
+
+- **پیاده‌سازی‌شده:** migration محلی subject، Tenant و عضویت، دادهٔ ساختگی، نقش فقط‌خواندنی و repository دارای query پارامتری. قرارداد endpoint عضویت حفظ شد. حالت قبلی ورودی فایل همچنان قابل انتخاب است.
+- **آزموده‌شده:** migration و seed دوبار روی PostgreSQL 17.12 اجرا شدند. اجرای دوم رکورد تازه‌ای نساخت. `npm test` با ۷ آزمون و `npm run test:postgres` با ۱ آزمون موفق بود. `npm run test:identity` با ۱ آزمون موفق، مسیر Chrome، Keycloak، HTTP و PostgreSQL را پوشش داد.
+- **در حال اجرا:** PostgreSQL روی `54329`، Tenant Access روی `8181`، Keycloak روی `8182` و Admin Portal روی `5175`.
+- **در برنامه:** API مدیریت کاربران، Tenant، پروژه و عضویت، RBAC و معیارهای آمادگی تولید.
+
+## WCP-006a — گسترش Storybook
+
+- **پیاده‌سازی‌شده:** Badge، Card و Alert، توکن‌های CSS تم و ۱۱ Story جدید. فهرست زنده روی `6006` چهار مؤلفه و ۱۶ Story دارد. فایل‌های مؤلفه در `packages/web-components/` و داستان‌ها در `apps/storybook/` قرار دارند.
+- **آزموده‌شده:** ساخت استاتیک موفق همراه با هشدار اندازهٔ چند chunk. `npm run test:browser` با ۱۳ آزمون موفق در Chrome روی Linux، شامل axe، صفحه‌کلید، بررسی رویداد و مقایسه با تصاویر مرجع ذخیره‌شده.
+- **در برنامه:** سایر گروه‌های مؤلفه، توکن‌های JSON و خروجی‌های SCSS، JS و TS، آزمون مرورگرها و مثال‌های framework.

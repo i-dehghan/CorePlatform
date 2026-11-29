@@ -6,3 +6,5 @@
 - WCP-001: سرویس مستقل وضعیت، قرارداد OpenAPI و صفحهٔ Admin Portal با client HTTP دارای timeout.
 - WCP-001: پنج آزمون Node.js و هشت آزمون Chrome شامل مسیر HTTP واقعی، بررسی axe و مقایسهٔ تصویری.
 - WCP-002: ورود و خروج Keycloak OIDC در Admin Portal، سرویس مستقل عضویت Tenant و آزمون جداسازی عضویت.
+- WCP-003a: PostgreSQL برای خواندن عضویت Tenant با نقش فقط‌خواندنی و migration محلی.
+- WCP-006a: افزودن Badge، Card و Alert، یازده Story و سه تصویر مرجع فارسی RTL و تم تاریک.

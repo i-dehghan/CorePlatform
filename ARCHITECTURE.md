@@ -5,3 +5,7 @@
 اولین برش (WCP-001) وضعیت عملیاتی یک سرویس را از یک endpoint نسخه‌دار OpenAPI در مرورگر نمایش می‌دهد. نمایشگر یک API client یا منبع دادهٔ تزریق‌شده را مصرف می‌کند و Storybook با دادهٔ ثابت حالت‌های آن را نمایش می‌دهد. مقایسهٔ تصویری در Chrome روی خروجی استاتیک اجرا می‌شود. این مسیر دادهٔ Tenant ندارد. سرویس مستقل با Node.js 24 و `node:http` اجرا می‌شود. در توسعه، Vite درخواست هم‌مبدأ مرورگر را به سرویس مستقل هدایت می‌کند. [ADR 0001](docs/adr/0001-first-slice.md)
 
 WCP-002 احراز هویت را به Keycloak و تصمیم عضویت را به سرویس مستقل Tenant Access می‌سپارد. Admin Portal از OIDC Authorization Code با PKCE استفاده می‌کند. سرویس با کلیدهای عمومی issuer از JWKS توکن را بررسی می‌کند و عضویت را از دادهٔ خودش می‌خواند. [ADR 0002](docs/adr/0002-oidc-tenant-access.md)
+
+در WCP-003، سرویس Tenant Access می‌تواند از PostgreSQL متعلق به خودش با نقش فقط‌خواندنی استفاده کند. migration و دادهٔ ساختگی محلی از سرویس HTTP جدا اجرا می‌شوند. [ADR 0003](docs/adr/0003-postgres-memberships.md)
+
+Badge، Card و Alert با Custom Elements بومی و Shadow DOM ارائه می‌شوند. توکن‌های CSS تم از مؤلفه‌ها جدا هستند و Storybook همان ماژول‌های قابل مصرف را بارگیری می‌کند.

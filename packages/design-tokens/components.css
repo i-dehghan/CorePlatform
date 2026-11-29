@@ -1,0 +1,29 @@
+:root {
+  --wcp-surface: #ffffff;
+  --wcp-text: #182436;
+  --wcp-border: #758196;
+  --wcp-radius: 0.5rem;
+  --wcp-space: 1rem;
+  --wcp-info-surface: #e8f1ff;
+  --wcp-info-text: #173f73;
+  --wcp-success-surface: #e3f6eb;
+  --wcp-success-text: #155136;
+  --wcp-warning-surface: #fff1cd;
+  --wcp-warning-text: #614100;
+  --wcp-danger-surface: #fce8e8;
+  --wcp-danger-text: #792626;
+}
+
+[data-theme='dark'] {
+  --wcp-surface: #182436;
+  --wcp-text: #f2f5fa;
+  --wcp-border: #a5b6ce;
+  --wcp-info-surface: #233955;
+  --wcp-info-text: #d8e9ff;
+  --wcp-success-surface: #213d31;
+  --wcp-success-text: #c9f3db;
+  --wcp-warning-surface: #4a3618;
+  --wcp-warning-text: #ffe7a4;
+  --wcp-danger-surface: #4e292d;
+  --wcp-danger-text: #ffd9da;
+}
