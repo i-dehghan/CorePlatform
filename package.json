@@ -5,8 +5,10 @@
   "scripts": {
     "storybook": "storybook dev -c apps/storybook/.storybook -p 6006",
     "build-storybook": "storybook build -c apps/storybook/.storybook",
-    "test": "node --test tests/service-status-client.test.js",
-    "test:browser": "playwright test"
+    "test": "node --test tests/*.test.js",
+    "test:browser": "playwright test",
+    "status": "node services/status/server.js",
+    "portal": "vite --config apps/admin-portal/vite.config.js --host 127.0.0.1 --port 5173 --strictPort"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",

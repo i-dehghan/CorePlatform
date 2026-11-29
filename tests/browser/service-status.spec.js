@@ -27,3 +27,15 @@ for (const [story, status] of states) {
     expect(violations).toEqual([])
   })
 }
+
+for (const [story, width] of [['operational', 768], ['persian-dark', 320]]) {
+  test(`visual baseline: ${story}`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 600 })
+    await page.goto('/iframe.html?id=operations-service-status--' + story + '&viewMode=story')
+    const element = page.locator('wcp-service-status')
+    await expect(element.getByRole('status')).toHaveText(
+      story === 'operational' ? 'Operational' : 'فعال',
+    )
+    await expect(element).toHaveScreenshot(story + '.png')
+  })
+}

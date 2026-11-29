@@ -3,5 +3,5 @@
 ## Unreleased
 
 - WCP-001: نمایشگر Web Components وضعیت سرویس در Storybook با نمونه‌های فارسی RTL و حالت تاریک.
-- WCP-001: پیش‌نویس قرارداد وضعیت OpenAPI و client HTTP با timeout.
-- WCP-001: دو آزمون client و پنج آزمون Chrome شامل بررسی axe در محدودهٔ مؤلفه.
+- WCP-001: سرویس مستقل وضعیت، قرارداد OpenAPI و صفحهٔ Admin Portal با client HTTP دارای timeout.
+- WCP-001: پنج آزمون Node.js و هشت آزمون Chrome شامل مسیر HTTP واقعی، بررسی axe و مقایسهٔ تصویری.

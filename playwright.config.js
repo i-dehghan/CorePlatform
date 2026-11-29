@@ -6,8 +6,20 @@ export default defineConfig({
     baseURL: 'http://127.0.0.1:6106',
     channel: 'chrome',
   },
-  webServer: {
-    command: 'node tests/browser/serve-storybook.js',
-    url: 'http://127.0.0.1:6106',
-  },
+  webServer: [
+    {
+      command: 'node tests/browser/serve-storybook.js',
+      url: 'http://127.0.0.1:6106',
+    },
+    {
+      command: 'npm run status',
+      env: { STATUS_HOST: '127.0.0.1', STATUS_PORT: '6180' },
+      url: 'http://127.0.0.1:6180/v1/status',
+    },
+    {
+      command: 'npm run portal',
+      env: { STATUS_ORIGIN: 'http://127.0.0.1:6180' },
+      url: 'http://127.0.0.1:5173/apps/admin-portal/',
+    },
+  ],
 })
