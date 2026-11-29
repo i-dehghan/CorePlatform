@@ -13,3 +13,4 @@
 | ذخیره‌سازی عضویت | PostgreSQL 17.12 و Node.js 24.22.3 | دو اجرای migration و seed، مجوز فقط‌خواندنی و آزمون سرتاسری Keycloak تا PostgreSQL |
 | SDK | Node.js 24.22.3 و Chrome روی Linux | آزمون transport، نمونهٔ HTTP و مسیر Admin Portal تا PostgreSQL |
 | Design Tokens | Node.js، Sass و TypeScript | بازتولید CSS/SCSS/JS/TS، کامپایل SCSS و بررسی TypeScript |
+| Button، Text Field و Accordion | Chrome روی Linux | ارسال فرم و FormData، اعتبارسنجی بومی، رفتار صفحه‌کلید، axe و سه تصویر مرجع |

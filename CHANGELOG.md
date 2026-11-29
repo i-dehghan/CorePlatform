@@ -10,3 +10,4 @@
 - WCP-006a: افزودن Badge، Card و Alert، یازده Story و سه تصویر مرجع فارسی RTL و تم تاریک.
 - WCP-005a: SDK اختیاری TypeScript/JavaScript برای Status و Tenant Access به همراه نمونهٔ اجرایی و ادغام Admin Portal.
 - WCP-006b: تولید CSS، SCSS، JS و TS از Design Tokens JSON و بررسی یکسان‌بودن خروجی.
+- WCP-006c: Button، Text Field و Accordion بومی با نمونه‌های فارسی، تم تاریک و آزمون‌های فرم و صفحه‌کلید در Storybook.

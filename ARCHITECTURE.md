@@ -13,3 +13,5 @@ Badge، Card و Alert با Custom Elements بومی و Shadow DOM ارائه م�
 SDK اختیاری شامل transport مبتنی بر Fetch و clientهای Status و Tenant Access است. Admin Portal توکن OIDC را در زمان درخواست به SDK می‌دهد. SDK توکن را روی مسیر عمومی Status نمی‌فرستد. APIهای HTTP از OpenAPI و بدون SDK نیز مصرف می‌شوند.
 
 توکن‌های تم و مقادیر پایه از یک منبع JSON به CSS، SCSS، JavaScript و TypeScript تولید می‌شوند.
+
+Button و Text Field کنترل‌های بومی را در light DOM فرم نگه می‌دارند. استایل بسته‌بندی‌شده در Shadow DOM اعمال می‌شود و ارسال فرم، FormData و اعتبارسنجی بومی حفظ می‌شوند. Accordion روی `details` و `summary` بومی ساخته شده است.

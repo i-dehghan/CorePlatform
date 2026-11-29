@@ -100,7 +100,7 @@ npm run tenant-access
 
 ## مؤلفه‌های Storybook
 
-در Storybook اکنون گروه‌های Data، Feedback و Operations وجود دارند. ماژول‌های
+در Storybook اکنون گروه‌های Data، Feedback، Forms و Operations وجود دارند. ماژول‌های
 `packages/web-components/{badge,card,alert}.js` عناصر مستقل را ثبت می‌کنند.
 برای تم روشن و تاریک `packages/design-tokens/components.css` را اضافه کنید.
 مستندات slot، CSS Parts، رویداد و کنترل‌ها در صفحهٔ Docs هر مؤلفه آمده است.
@@ -117,3 +117,11 @@ npm run test:tokens
 نمونهٔ SDK به‌صورت پیش‌فرض به Status روی `8180` وصل می‌شود و `WCP_API_URL` نشانی را تغییر می‌دهد. [راهنمای SDK](packages/sdk/README.md)
 
 منبع توکن‌ها `packages/design-tokens/tokens.json` است. دستور تولید، فایل‌های `components.css`، `tokens.scss`، `tokens.js` و `tokens.ts` را از همین منبع می‌سازد. مقادیر پایه شامل تایپوگرافی، فاصله، شعاع، سایه، breakpoint و حرکت هستند. تم‌ها رنگ‌های معنایی را فراهم می‌کنند.
+
+### فرم‌ها و Accordion
+
+- `packages/web-components/button.js`: یک `<button>` بومی را در `<wcp-button>` قرار دهید. برای فرم از `type="submit"` و برای اقدام مستقل از `type="button"` استفاده کنید.
+- `packages/web-components/text-field.js`: در `<wcp-text-field>` یک `label` در slot به نام `label` و `input` در slot پیش‌فرض قرار دهید. `for` و `id` را هماهنگ کنید. راهنما در slot به نام `hint` قرار می‌گیرد و با `aria-describedby` ارجاع داده می‌شود.
+- `packages/web-components/accordion.js`: عنوان را در slot به نام `summary` و محتوا را در slot پیش‌فرض قرار دهید. وضعیت باز از `open` خوانده می‌شود و تغییر کاربر رویداد `wcp-toggle` را منتشر می‌کند.
+
+نمونه‌های اجرا و دسترسی در بخش‌های Forms و Data در Storybook هستند.
