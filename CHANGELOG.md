@@ -13,3 +13,4 @@
 - WCP-006c: Button، Text Field و Accordion بومی با نمونه‌های فارسی، تم تاریک و آزمون‌های فرم و صفحه‌کلید در Storybook.
 - WCP-006d: Select، Checkbox و Dialog با نمونه‌های فارسی RTL، تم تاریک و آزمون فرم و تمرکز.
 - WCP-006e: Breadcrumb، Divider و ProgressBar، بستهٔ مستقل Web Components، نمونهٔ HTML و نمونه‌های Flutter Web و WebView.
+- WCP-006f: هشت مؤلفه و ۲۴ Story برای کنترل‌های فرم و Fieldset. بستهٔ مرورگر نسخهٔ `0.2.0`.

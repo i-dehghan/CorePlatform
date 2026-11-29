@@ -6,7 +6,7 @@ Run `npm run build:web-components` and serve the repository through a local HTTP
 
 ```sh
 npm pack ./dist/web-components
-npm install /absolute/path/webnegah-web-components-0.1.0.tgz
+npm install /absolute/path/webnegah-web-components-0.2.0.tgz
 ```
 
 In a browser-side entry of React, Angular, Vue, Svelte, or an equivalent browser framework:

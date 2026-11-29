@@ -18,3 +18,4 @@
 | توزیع مستقل Web Components | Chrome روی Linux، HTML بدون framework | بارگیری بسته، Breadcrumb، separator و progress به همراه تغییر مقدار |
 | React، Angular، Vue، Svelte و سایر frameworkهای وب | راهنمای ادغام | اجرای پروژهٔ نمونهٔ هر framework هنوز ثبت نشده است |
 | Flutter Web و Flutter WebView | نمونهٔ Dart | آزمون build و دستگاه مقصد هنوز ثبت نشده است |
+| هشت کنترل بومی WCP-006f | Chrome روی Linux | FormData، اعتبارسنجی، کلیدهای جهت و Space، axe و هشت مقایسهٔ تصویری |

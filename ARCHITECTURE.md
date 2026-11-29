@@ -19,3 +19,5 @@ Button و Text Field کنترل‌های بومی را در light DOM فرم ن�
 Select و Checkbox نیز کنترل‌های بومی را برای FormData و اعتبارسنجی در light DOM حفظ می‌کنند. Dialog از `dialog.showModal()` بومی برای رفتار مودال و بازگشت تمرکز استفاده می‌کند.
 
 بستهٔ `@webnegah/web-components` ماژول‌های استاندارد ES و CSS ارائه می‌دهد. نقطهٔ ورود عمومی همهٔ عناصر موجود را ثبت می‌کند و مصرف‌کننده می‌تواند یک مؤلفه را جدا وارد کند. Flutter Web از DOM platform view و Flutter بومی روی سیستم‌های پشتیبانی‌شده از WebView استفاده می‌کند. [راهنمای ادغام](docs/integration/frontend-components.md)
+
+Textarea، DatePicker، InputNumber، InputColor و Slider از قالب مشترک NativeField استفاده می‌کنند. ورودی‌ها در light DOM فرم می‌مانند و اعتبارسنجی، label و FormData بومی حفظ می‌شوند. Fieldset و RadioButton نیز از ساختار بومی فرم استفاده می‌کنند.

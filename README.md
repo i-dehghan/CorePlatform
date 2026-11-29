@@ -140,3 +140,7 @@ npm pack ./dist/web-components
 ```
 
 خروجی در `dist/web-components/` شامل ماژول‌های مستقل مرورگر و CSS تم است. مسیرهای HTML، frameworkهای وب، Flutter Web و Flutter WebView در [راهنمای ادغام](docs/integration/frontend-components.md) آمده‌اند. [ماتریس پوشش کاتالوگ](docs/integration/component-coverage.md)
+
+### کنترل‌های فرم بومی در بستهٔ ۰٫۲٫۰
+
+در بخش Forms برای Textarea، Radio Button، Slider، Date Picker، Input Number، Input Color و Toggle Switch نمونهٔ عملی وجود دارد. Fieldset در بخش Panel است. کنترل ورودی و label را به slotهای مستند بسپارید. Date Picker و Input Color از انتخاب‌گر بومی مرورگر استفاده می‌کنند.

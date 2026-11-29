@@ -21,3 +21,4 @@ WCP-002: ورود و خروج OIDC، قرارداد `GET /v1/tenants/{tenantId}/
 - **WCP-006d:** Select، Checkbox و Dialog با ۹ Story اضافه شدند. گسترش کنترل‌های فرم، ناوبری و مؤلفه‌های کسب‌وکار ادامه دارد.
 - **WCP-006e:** بستهٔ مستقل مرورگر و Breadcrumb، Divider و ProgressBar تحویل شدند. پوشش ۹۳ مورد مرجع و وضعیت هر گروه در [ماتریس کاتالوگ](docs/integration/component-coverage.md) آمده است.
 - **WCP-007:** نمونه‌های Flutter Web و WebView ارائه شدند. اجرای ساخت و آزمون مقصد Flutter، و بررسی مستقل frameworkهای وب باقی‌اند.
+- **WCP-006f:** هشت معادل اولیهٔ فرم و Fieldset تحویل شدند. پوشش مرجع به ۲۰ از ۹۳ رسید. موارد باقیمانده در [ماتریس کاتالوگ](docs/integration/component-coverage.md) نگهداری می‌شوند.

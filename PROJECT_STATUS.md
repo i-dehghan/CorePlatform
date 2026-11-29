@@ -3,7 +3,7 @@
 ## وضعیت فعلی
 
 - مخزن `i-dehghan/CorePlatform` و شاخهٔ `feature/platform-mvp`. مبنای کار این مرحله commit `ee81dac` است.
-- نسخهٔ توسعه شامل دو سرویس مستقل Status و Tenant Access، Keycloak، PostgreSQL، صفحه‌های Status و Tenant در Admin Portal و سیزده Web Component در Storybook است.
+- نسخهٔ توسعه شامل دو سرویس مستقل Status و Tenant Access، Keycloak، PostgreSQL، صفحه‌های Status و Tenant در Admin Portal و بیست‌ویک Web Component در Storybook است.
 - آمادگی تولید ارزیابی نشده است. جزئیات هر برش در ادامه ثبت شده‌اند.
 
 ## Status conventions
@@ -66,3 +66,9 @@ Do not treat external claims of an existing MVP as proof that this repository co
 - **پیاده‌سازی‌شده:** Breadcrumb، Divider و ProgressBar، بستهٔ ESM/CSS، صفحهٔ HTML مستقل و نمونه‌های Dart برای Flutter Web و Flutter WebView. فهرست زنده روی `6006` شامل ۱۳ مؤلفه و ۴۴ Story است.
 - **آزموده‌شده:** ساخت Storybook و بسته‌بندی dry run موفق بودند. هر ۱۰ آزمون Node.js، بررسی توکن و ۵ آزمون هدفمند روی Chrome موفق بودند. آزمون‌های Chrome صفحهٔ HTML، وضعیت نامعین ProgressBar، axe و سه تصویر مرجع را پوشش می‌دهند.
 - **در برنامه:** تکمیل پوشش ۸۱ مورد دیگر از فهرست مرجع، بررسی Flutter روی مقصد و ماتریس frameworkها. ۱۲ معادل اولیهٔ مرجع و یک مؤلفهٔ اختصاصی WCP در دسترس‌اند.
+
+## WCP-006f — کنترل‌های فرم و Fieldset
+
+- **پیاده‌سازی‌شده:** Textarea، RadioButton، Slider، DatePicker، InputNumber، InputColor، ToggleSwitch و Fieldset. هر مؤلفه سه Story دارد. بستهٔ `@webnegah/web-components` به `0.2.0` رسید و فهرست زندهٔ Storybook شامل ۲۱ مؤلفه و ۶۸ Story است.
+- **آزموده‌شده:** ساخت استاتیک موفق با هشدار اندازهٔ chunk، ۱۰ آزمون Node.js و بررسی توکن موفق. ۲۱ آزمون هدفمند Chrome در اجرای نهایی موفق بودند، شامل دادهٔ فرم، اعتبارسنجی، رفتار صفحه‌کلید، axe، مقایسهٔ تصویری و مصرف بسته در HTML مستقل. tarball واقعی npm ساخته شد.
+- **در برنامه:** ۷۳ مورد فهرست مرجع و برابری کامل قابلیت‌ها. DatePicker و InputColor در نسخهٔ فعلی از کنترل بومی مرورگر استفاده می‌کنند.
