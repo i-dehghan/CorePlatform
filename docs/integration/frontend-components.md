@@ -6,7 +6,7 @@ Run `npm run build:web-components` and serve the repository through a local HTTP
 
 ```sh
 npm pack ./dist/web-components
-npm install /absolute/path/webnegah-web-components-0.2.0.tgz
+npm install /absolute/path/webnegah-web-components-0.3.0.tgz
 ```
 
 In a browser-side entry of React, Angular, Vue, Svelte, or an equivalent browser framework:
@@ -36,6 +36,10 @@ cp -R "$wcp_repo/dist/web-components" web/wcp-components
 flutter run -d chrome
 ```
 
+For a smoke test, run `flutter build web`, serve `build/web` over HTTP and run
+`node scripts/check-flutter-web.js http://127.0.0.1:6199/` from the CorePlatform repository.
+Flutter 3.50.1 built this example. Chrome on Linux rendered the custom element with value 45 using the 0.3.0 browser bundle. This test checks the visible platform view and its shadow DOM.
+
 ## Flutter on Android, iOS and macOS
 
 Use the `webview_flutter` sample to load a trusted HTTPS copy of the plain HTML page together with the staged distribution files at the relative paths used by the example. The sample enables JavaScript to register elements and limits navigation to the configured page. The official plugin lists Android, iOS and macOS support. [webview_flutter platform support](https://pub.dev/packages/webview_flutter)
@@ -49,4 +53,4 @@ cp "$wcp_repo/examples/frontend/flutter-webview/lib/main.dart" lib/main.dart
 flutter run --dart-define=WCP_COMPONENT_PAGE=https://your-host.example/examples/frontend/web-components/
 ```
 
-Replace the example URL with your deployed page. On Android add the `android.permission.INTERNET` permission to the main application manifest. For macOS enable the network client entitlement. Flutter was unavailable in the current test environment. These Flutter examples require target build and device verification. Native Dart widget equivalents and a Windows/Linux WebView integration are outside the current implementation.
+Replace the example URL with your deployed page. On Android add the `android.permission.INTERNET` permission to the main application manifest. For macOS enable the network client entitlement. The native Flutter example still requires target build and device verification. Native Dart widget equivalents and a Windows/Linux WebView integration are outside the current implementation.

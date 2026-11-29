@@ -3,7 +3,7 @@
 ## وضعیت فعلی
 
 - مخزن `i-dehghan/CorePlatform` و شاخهٔ `feature/platform-mvp`. مبنای کار این مرحله commit `ee81dac` است.
-- نسخهٔ توسعه شامل دو سرویس مستقل Status و Tenant Access، Keycloak، PostgreSQL، صفحه‌های Status و Tenant در Admin Portal و بیست‌ویک Web Component در Storybook است.
+- نسخهٔ توسعه شامل دو سرویس مستقل Status و Tenant Access، Keycloak، PostgreSQL، صفحه‌های Status و Tenant در Admin Portal و چهل Web Component در Storybook است.
 - آمادگی تولید ارزیابی نشده است. جزئیات هر برش در ادامه ثبت شده‌اند.
 
 ## Status conventions
@@ -72,3 +72,9 @@ Do not treat external claims of an existing MVP as proof that this repository co
 - **پیاده‌سازی‌شده:** Textarea، RadioButton، Slider، DatePicker، InputNumber، InputColor، ToggleSwitch و Fieldset. هر مؤلفه سه Story دارد. بستهٔ `@webnegah/web-components` به `0.2.0` رسید و فهرست زندهٔ Storybook شامل ۲۱ مؤلفه و ۶۸ Story است.
 - **آزموده‌شده:** ساخت استاتیک موفق با هشدار اندازهٔ chunk، ۱۰ آزمون Node.js و بررسی توکن موفق. ۲۱ آزمون هدفمند Chrome در اجرای نهایی موفق بودند، شامل دادهٔ فرم، اعتبارسنجی، رفتار صفحه‌کلید، axe، مقایسهٔ تصویری و مصرف بسته در HTML مستقل. tarball واقعی npm ساخته شد.
 - **در برنامه:** ۷۳ مورد فهرست مرجع و برابری کامل قابلیت‌ها. DatePicker و InputColor در نسخهٔ فعلی از کنترل بومی مرورگر استفاده می‌کنند.
+
+## WCP-006g — اولویت‌های مدیریت و ادامهٔ کاتالوگ
+
+- **پیاده‌سازی‌شده:** AutoComplete، Paginator، Table، Tabs، Toolbar، Sidebar، Menu، Toast، ConfirmDialog، Drawer، InputPassword، InputOtp و MultiSelect. سپس Tooltip، ToggleButton، Tag، Avatar، Skeleton و ProgressSpinner اضافه شدند. فهرست زندهٔ Storybook ۴۰ مؤلفه و ۱۱۹ Story دارد. نسخهٔ بستهٔ Web Components به `0.3.0` رسید.
+- **آزموده‌شده:** ساخت استاتیک موفق بود. سناریوی کاربران در Chrome شامل فیلتر، مرتب‌سازی قبل از صفحه‌بندی، حالت خالی، حالت بارگذاری و تصویر RTL با تم تاریک است. ۱۴ آزمون اولویت‌دار و ۴ آزمون مرحلهٔ بعدی در Chrome موفق بودند. هر ۱۰ آزمون Node.js، بررسی توکن و بسته‌بندی npm نیز موفق بودند. Flutter Web 3.50.1 ساخته شد و Chrome عنصر ProgressBar را با مقدار ۴۵ با بستهٔ 0.3.0 نمایش داد. Flutter بومی هنوز آزمون دستگاه ندارد.
+- **محدوده:** پیاده‌سازی‌های فعلی معادل اولیه‌اند. InputPassword نمایش یا پنهان‌سازی مقدار را فراهم می‌کند، InputOtp از یک ورودی بومی با autofill استفاده می‌کند و MultiSelect یک listbox بومی است. ۵۵ مورد مرجع باقی مانده‌اند.

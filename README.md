@@ -144,3 +144,7 @@ npm pack ./dist/web-components
 ### کنترل‌های فرم بومی در بستهٔ ۰٫۲٫۰
 
 در بخش Forms برای Textarea، Radio Button، Slider، Date Picker، Input Number، Input Color و Toggle Switch نمونهٔ عملی وجود دارد. Fieldset در بخش Panel است. کنترل ورودی و label را به slotهای مستند بسپارید. Date Picker و Input Color از انتخاب‌گر بومی مرورگر استفاده می‌کنند.
+
+### کاتالوگ مدیریتی در نسخهٔ ۰٫۳٫۰
+
+در Storybook، `Data / Table / Users` و نمونهٔ فارسی آن سناریوی یکپارچهٔ جست‌وجو، مرتب‌سازی و صفحه‌بندی دادهٔ ساختگی را دارند. مثال‌های دیگر در بخش‌های Forms، Navigation، Overlay و Feedback قرار دارند. برای توزیع نسخهٔ تازه `npm run build:web-components` و `npm pack ./dist/web-components` را اجرا کنید.

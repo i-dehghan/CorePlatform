@@ -4,15 +4,15 @@
 
 | گروه | معادل موجود | در برنامه |
 | --- | --- | --- |
-| Form | Checkbox، DatePicker، InputColor، InputNumber، InputText → Text Field، RadioButton، Select، Slider، Textarea، ToggleSwitch | AutoComplete، CascadeSelect، FloatLabel، IconField، IftaLabel، InputGroup، InputMask، InputOtp، InputPassword، InputTags، KeyFilter، Knob، Label، Listbox، Rating، SelectButton، ToggleButton، TreeSelect |
+| Form | AutoComplete، Checkbox، DatePicker، InputColor، InputNumber، InputOtp، InputPassword، InputText → Text Field، RadioButton، Select، Slider، Textarea، ToggleButton، ToggleSwitch | CascadeSelect، FloatLabel، IconField، IftaLabel، InputGroup، InputMask، InputTags، KeyFilter، Knob، Label، Listbox، Rating، SelectButton، TreeSelect |
 | Button | Button | SpeedDial، SplitButton |
-| Data | — | DataView، OrderList، OrgChart، Paginator، PickList، Table، Timeline، Tree، TreeTable، VirtualScroller |
-| Panel | Accordion، Card، Divider، Fieldset | Panel، ScrollArea، Splitter، Stepper، Tabs، Toolbar |
-| Overlay | Dialog | ConfirmDialog، ConfirmPopup، Drawer، DynamicDialog، Popover، Tooltip |
-| Menu | Breadcrumb | CommandMenu، ContextMenu، Dock، MegaMenu، Menu، Menubar، Sidebar، TieredMenu |
-| Messages | Message → Alert | Toast |
+| Data | Paginator، Table | DataView، OrderList، OrgChart، PickList، Timeline، Tree، TreeTable، VirtualScroller |
+| Panel | Accordion، Card، Divider، Fieldset، Tabs، Toolbar | Panel، ScrollArea، Splitter، Stepper |
+| Overlay | ConfirmDialog، Dialog، Drawer، Tooltip | ConfirmPopup، DynamicDialog، Popover |
+| Menu | Breadcrumb، Menu، Sidebar | CommandMenu، ContextMenu، Dock، MegaMenu، Menubar، TieredMenu |
+| Messages | Message → Alert، Toast | — |
 | Media | — | Carousel، Gallery، Compare |
 | File | — | FileUpload |
-| Misc | Badge، ProgressBar | AnimateOnScroll، AutoFocus، Avatar، Bind، BlockUI، Chip، ClassNames، Fluid، FocusTrap، Inplace، MeterGroup، ProgressSpinner، Ripple، ScrollTop، Skeleton، StyleClass، Tag، Terminal |
+| Misc | Avatar، Badge، ProgressBar، ProgressSpinner، Skeleton، Tag | AnimateOnScroll، AutoFocus، Bind، BlockUI، Chip، ClassNames، Fluid، FocusTrap، Inplace، MeterGroup، Ripple، ScrollTop، StyleClass، Terminal |
 
-۲۰ مورد از دسته‌های مرجع معادل اولیه دارند. Service Status مؤلفهٔ اختصاصی WCP است. ابزارهای وابسته به Angular در فهرست با رفتار متناظر DOM یا CSS طراحی خواهند شد.
+۳۸ مورد از دسته‌های مرجع معادل اولیه دارند. Service Status و MultiSelect در کنار این معادل‌ها در کاتالوگ WCP عرضه می‌شوند. ابزارهای وابسته به Angular در فهرست با رفتار متناظر DOM یا CSS طراحی خواهند شد.

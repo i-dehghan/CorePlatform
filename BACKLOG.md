@@ -20,5 +20,6 @@ WCP-002: ورود و خروج OIDC، قرارداد `GET /v1/tenants/{tenantId}/
 - **WCP-006c:** Button، Text Field و Accordion با ۱۱ Story اضافه شدند. سایر کنترل‌های فرم، ناوبری، overlay و مؤلفه‌های کسب‌وکار طبق MASTER_INSTRUCTIONS.md باقی مانده‌اند.
 - **WCP-006d:** Select، Checkbox و Dialog با ۹ Story اضافه شدند. گسترش کنترل‌های فرم، ناوبری و مؤلفه‌های کسب‌وکار ادامه دارد.
 - **WCP-006e:** بستهٔ مستقل مرورگر و Breadcrumb، Divider و ProgressBar تحویل شدند. پوشش ۹۳ مورد مرجع و وضعیت هر گروه در [ماتریس کاتالوگ](docs/integration/component-coverage.md) آمده است.
-- **WCP-007:** نمونه‌های Flutter Web و WebView ارائه شدند. اجرای ساخت و آزمون مقصد Flutter، و بررسی مستقل frameworkهای وب باقی‌اند.
+- **WCP-007:** Flutter Web در Chrome روی Linux ساخته و آزموده شد. WebView بومی و بررسی مستقل frameworkهای وب باقی‌اند.
 - **WCP-006f:** هشت معادل اولیهٔ فرم و Fieldset تحویل شدند. پوشش مرجع به ۲۰ از ۹۳ رسید. موارد باقیمانده در [ماتریس کاتالوگ](docs/integration/component-coverage.md) نگهداری می‌شوند.
+- **WCP-006g:** ۱۳ اولویت مدیریت و شش مؤلفهٔ بعدی تحویل شدند. پوشش اولیهٔ مرجع ۳۸ از ۹۳ است. ۵۵ مورد در [ماتریس پوشش](docs/integration/component-coverage.md) باقی است.

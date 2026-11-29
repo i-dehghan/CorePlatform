@@ -21,3 +21,5 @@ Select و Checkbox نیز کنترل‌های بومی را برای FormData و
 بستهٔ `@webnegah/web-components` ماژول‌های استاندارد ES و CSS ارائه می‌دهد. نقطهٔ ورود عمومی همهٔ عناصر موجود را ثبت می‌کند و مصرف‌کننده می‌تواند یک مؤلفه را جدا وارد کند. Flutter Web از DOM platform view و Flutter بومی روی سیستم‌های پشتیبانی‌شده از WebView استفاده می‌کند. [راهنمای ادغام](docs/integration/frontend-components.md)
 
 Textarea، DatePicker، InputNumber، InputColor و Slider از قالب مشترک NativeField استفاده می‌کنند. ورودی‌ها در light DOM فرم می‌مانند و اعتبارسنجی، label و FormData بومی حفظ می‌شوند. Fieldset و RadioButton نیز از ساختار بومی فرم استفاده می‌کنند.
+
+صفحه‌بندی و جست‌وجو به‌وسیلهٔ رویدادهای DOM به برنامهٔ مصرف‌کننده متصل می‌شوند و به منبع دادهٔ مشخصی وابسته نیستند. Table ورودی داده‌ای را به‌صورت متن رندر می‌کند. ConfirmDialog و Drawer بر رفتار مودال بومی Dialog تکیه دارند.
