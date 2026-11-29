@@ -1,0 +1,33 @@
+{
+  "openapi": "3.1.0",
+  "info": { "title": "WCP Service Status", "version": "0.1.0" },
+  "paths": {
+    "/v1/status": {
+      "get": {
+        "operationId": "getServiceStatus",
+        "responses": {
+          "200": {
+            "description": "Service operational",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["status"],
+                  "properties": { "status": { "const": "healthy" } }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": { "type": "object", "required": ["title", "status"] }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -21,3 +21,12 @@
 - **Production ready:** independently verified via security and operational criteria.
 
 Do not treat external claims of an existing MVP as proof that this repository contains it.
+
+## WCP-001 — وضعیت کار روی feature/platform-mvp
+
+مبنای بررسی commit `1b60f40` است. در آن بازبینی فقط چهار سند وجود داشت و manifest، کد، ADR و آزمون وجود نداشت.
+
+- **پیاده‌سازی‌شده:** Web Component وضعیت سرویس، توکن‌های CSS، پنج Story، پیش‌نویس OpenAPI 3.1 برای `GET /v1/status` و client مرورگر با timeout.
+- **آزموده‌شده:** `npm test` با Node.js 24.22.3، دو آزمون موفق با پاسخ‌های تزریق‌شده. `npm run build-storybook` با Storybook 10.6.9 و Vite 8.4.0، موفق با هشدار اندازهٔ chunk. `npm run test:browser` در Google Chrome، پنج آزمون موفق در اجرای نهایی با axe روی مؤلفه.
+- **در برنامه:** ساخت سرویس و اتصال واقعی مرورگر به آن پس از تأیید runtime. آزمون HTTP سرتاسری، visual regression و بررسی frameworkها باقی مانده‌اند.
+- **آمادگی تولید:** ارزیابی نشده است.

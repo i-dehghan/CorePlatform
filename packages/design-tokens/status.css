@@ -1,0 +1,13 @@
+:root {
+  --wcp-status-surface: #fff;
+  --wcp-status-text: #182436;
+  --wcp-status-border: #758196;
+  --wcp-status-spacing: 1rem;
+  --wcp-status-radius: 0.5rem;
+}
+
+[data-theme='dark'] {
+  --wcp-status-surface: #182436;
+  --wcp-status-text: #f2f5fa;
+  --wcp-status-border: #a5b6ce;
+}

@@ -1,0 +1,21 @@
+{
+  "name": "webnegah-core-platform",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "storybook": "storybook dev -c apps/storybook/.storybook -p 6006",
+    "build-storybook": "storybook build -c apps/storybook/.storybook",
+    "test": "node --test tests/service-status-client.test.js",
+    "test:browser": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@storybook/addon-a11y": "^10.6.9",
+    "@storybook/addon-docs": "^10.6.9",
+    "@storybook/web-components-vite": "^10.6.9",
+    "axe-core": "^4.14.1",
+    "lit": "^3.3.3",
+    "storybook": "^10.6.9",
+    "vite": "^8.4.0"
+  }
+}
