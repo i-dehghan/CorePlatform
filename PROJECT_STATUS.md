@@ -3,7 +3,7 @@
 ## وضعیت فعلی
 
 - مخزن `i-dehghan/CorePlatform` و شاخهٔ `feature/platform-mvp`. مبنای کار این مرحله commit `ee81dac` است.
-- نسخهٔ توسعه شامل دو سرویس مستقل Status و Tenant Access، Keycloak، PostgreSQL، صفحه‌های Status و Tenant در Admin Portal و هفت Web Component در Storybook است.
+- نسخهٔ توسعه شامل دو سرویس مستقل Status و Tenant Access، Keycloak، PostgreSQL، صفحه‌های Status و Tenant در Admin Portal و ده Web Component در Storybook است.
 - آمادگی تولید ارزیابی نشده است. جزئیات هر برش در ادامه ثبت شده‌اند.
 
 ## Status conventions
@@ -54,3 +54,9 @@ Do not treat external claims of an existing MVP as proof that this repository co
 - **پیاده‌سازی‌شده:** Button و Text Field با کنترل‌های بومی و Accordion با `details` و `summary`. در فهرست زندهٔ Storybook روی `6006` اکنون ۷ مؤلفه و ۲۷ Story وجود دارد.
 - **آزموده‌شده:** ساخت استاتیک موفق با هشدار اندازهٔ chunk. هر ۱۹ آزمون مرورگر در اجرای نهایی موفق بودند. ۶ آزمون جدید شامل رفتار فرم، اعتبارسنجی، رویداد، صفحه‌کلید، axe و سه تصویر مرجع فارسی RTL با تم تاریک. ۱۰ آزمون Node.js و بررسی تولید توکن موفق بودند.
 - **در برنامه:** سایر کنترل‌های فرم، ناوبری، overlay و مؤلفه‌های کسب‌وکار.
+
+## WCP-006d — Select، Checkbox و Dialog
+
+- **پیاده‌سازی‌شده:** سه Web Component و ۹ Story، شامل نمونهٔ فارسی RTL با تم تاریک. فهرست زنده روی `6006` ده مؤلفه و ۳۶ Story دارد.
+- **آزموده‌شده:** ساخت استاتیک موفق با هشدار اندازهٔ chunk. ۲۵ آزمون Chrome در دو اجرای جداگانه موفق بودند. ۶ آزمون جدید برای ارسال و اعتبارسنجی فرم، Escape و بازگشت تمرکز Dialog، axe و مقایسه با سه تصویر مرجع موفق بودند. ۱۰ آزمون Node.js و بررسی توکن موفق بودند.
+- **در برنامه:** سایر کنترل‌های فرم، ناوبری و مؤلفه‌های کسب‌وکار.

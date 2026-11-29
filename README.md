@@ -100,7 +100,7 @@ npm run tenant-access
 
 ## مؤلفه‌های Storybook
 
-در Storybook اکنون گروه‌های Data، Feedback، Forms و Operations وجود دارند. ماژول‌های
+در Storybook اکنون گروه‌های Data، Feedback، Forms، Operations و Overlay وجود دارند. ماژول‌های
 `packages/web-components/{badge,card,alert}.js` عناصر مستقل را ثبت می‌کنند.
 برای تم روشن و تاریک `packages/design-tokens/components.css` را اضافه کنید.
 مستندات slot، CSS Parts، رویداد و کنترل‌ها در صفحهٔ Docs هر مؤلفه آمده است.
@@ -125,3 +125,9 @@ npm run test:tokens
 - `packages/web-components/accordion.js`: عنوان را در slot به نام `summary` و محتوا را در slot پیش‌فرض قرار دهید. وضعیت باز از `open` خوانده می‌شود و تغییر کاربر رویداد `wcp-toggle` را منتشر می‌کند.
 
 نمونه‌های اجرا و دسترسی در بخش‌های Forms و Data در Storybook هستند.
+
+### Select، Checkbox و Dialog
+
+- `wcp-select` و `wcp-checkbox` کنترل بومی را در slot پیش‌فرض می‌گیرند. `label` و `hint` را در slotهای همنام قرار دهید و با `for` و `aria-describedby` به کنترل مرتبط کنید.
+- در `wcp-dialog` از slotهای `heading` و `actions` و slot پیش‌فرض برای محتوا استفاده کنید. بازکردن با `showModal()` و بستن با `close(returnValue)` انجام می‌شود. مصرف‌کننده می‌تواند نتیجه را از `wcp-close` بخواند.
+- نمونه‌های اجرا در گروه‌های Forms و Overlay قرار دارند.
