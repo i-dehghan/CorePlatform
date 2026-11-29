@@ -17,3 +17,5 @@ SDK اختیاری شامل transport مبتنی بر Fetch و clientهای Stat
 Button و Text Field کنترل‌های بومی را در light DOM فرم نگه می‌دارند. استایل بسته‌بندی‌شده در Shadow DOM اعمال می‌شود و ارسال فرم، FormData و اعتبارسنجی بومی حفظ می‌شوند. Accordion روی `details` و `summary` بومی ساخته شده است.
 
 Select و Checkbox نیز کنترل‌های بومی را برای FormData و اعتبارسنجی در light DOM حفظ می‌کنند. Dialog از `dialog.showModal()` بومی برای رفتار مودال و بازگشت تمرکز استفاده می‌کند.
+
+بستهٔ `@webnegah/web-components` ماژول‌های استاندارد ES و CSS ارائه می‌دهد. نقطهٔ ورود عمومی همهٔ عناصر موجود را ثبت می‌کند و مصرف‌کننده می‌تواند یک مؤلفه را جدا وارد کند. Flutter Web از DOM platform view و Flutter بومی روی سیستم‌های پشتیبانی‌شده از WebView استفاده می‌کند. [راهنمای ادغام](docs/integration/frontend-components.md)

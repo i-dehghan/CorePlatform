@@ -13,7 +13,9 @@
     "test:identity": "node --test tests/identity/keycloak.test.js",
     "test:postgres": "node --test tests/postgres/memberships.test.js",
     "build:tokens": "node packages/design-tokens/generate.js",
-    "test:tokens": "node packages/design-tokens/generate.js --check"
+    "test:tokens": "node packages/design-tokens/generate.js --check",
+    "build:web-components": "node scripts/build-web-components.js",
+    "pretest:browser": "npm run build:web-components"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",

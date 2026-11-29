@@ -1,0 +1,13 @@
+{
+  "name": "@webnegah/web-components",
+  "version": "0.1.0",
+  "type": "module",
+  "sideEffects": true,
+  "exports": {
+    ".": "./index.js",
+    "./theme.css": "./theme.css",
+    "./status.css": "./status.css",
+    "./*": "./*.js"
+  },
+  "files": ["*.js", "theme.css", "status.css", "README.md"]
+}

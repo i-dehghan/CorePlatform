@@ -19,3 +19,5 @@ WCP-002: ورود و خروج OIDC، قرارداد `GET /v1/tenants/{tenantId}/
 - **WCP-005a:** SDK وضعیت و عضویت Tenant و مصرف SDK در Admin Portal آزموده شدند. برای سایر سرویس‌ها، SDK هم‌زمان با API آن‌ها گسترش می‌یابد.
 - **WCP-006c:** Button، Text Field و Accordion با ۱۱ Story اضافه شدند. سایر کنترل‌های فرم، ناوبری، overlay و مؤلفه‌های کسب‌وکار طبق MASTER_INSTRUCTIONS.md باقی مانده‌اند.
 - **WCP-006d:** Select، Checkbox و Dialog با ۹ Story اضافه شدند. گسترش کنترل‌های فرم، ناوبری و مؤلفه‌های کسب‌وکار ادامه دارد.
+- **WCP-006e:** بستهٔ مستقل مرورگر و Breadcrumb، Divider و ProgressBar تحویل شدند. پوشش ۹۳ مورد مرجع و وضعیت هر گروه در [ماتریس کاتالوگ](docs/integration/component-coverage.md) آمده است.
+- **WCP-007:** نمونه‌های Flutter Web و WebView ارائه شدند. اجرای ساخت و آزمون مقصد Flutter، و بررسی مستقل frameworkهای وب باقی‌اند.

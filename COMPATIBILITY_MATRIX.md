@@ -15,3 +15,6 @@
 | Design Tokens | Node.js، Sass و TypeScript | بازتولید CSS/SCSS/JS/TS، کامپایل SCSS و بررسی TypeScript |
 | Button، Text Field و Accordion | Chrome روی Linux | ارسال فرم و FormData، اعتبارسنجی بومی، رفتار صفحه‌کلید، axe و سه تصویر مرجع |
 | Select، Checkbox و Dialog | Chrome روی Linux | اعتبارسنجی و FormData، Escape و بازگشت تمرکز، axe و سه تصویر مرجع |
+| توزیع مستقل Web Components | Chrome روی Linux، HTML بدون framework | بارگیری بسته، Breadcrumb، separator و progress به همراه تغییر مقدار |
+| React، Angular، Vue، Svelte و سایر frameworkهای وب | راهنمای ادغام | اجرای پروژهٔ نمونهٔ هر framework هنوز ثبت نشده است |
+| Flutter Web و Flutter WebView | نمونهٔ Dart | آزمون build و دستگاه مقصد هنوز ثبت نشده است |

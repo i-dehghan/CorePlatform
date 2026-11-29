@@ -12,3 +12,4 @@
 - WCP-006b: تولید CSS، SCSS، JS و TS از Design Tokens JSON و بررسی یکسان‌بودن خروجی.
 - WCP-006c: Button، Text Field و Accordion بومی با نمونه‌های فارسی، تم تاریک و آزمون‌های فرم و صفحه‌کلید در Storybook.
 - WCP-006d: Select، Checkbox و Dialog با نمونه‌های فارسی RTL، تم تاریک و آزمون فرم و تمرکز.
+- WCP-006e: Breadcrumb، Divider و ProgressBar، بستهٔ مستقل Web Components، نمونهٔ HTML و نمونه‌های Flutter Web و WebView.

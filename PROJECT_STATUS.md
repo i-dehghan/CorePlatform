@@ -3,7 +3,7 @@
 ## وضعیت فعلی
 
 - مخزن `i-dehghan/CorePlatform` و شاخهٔ `feature/platform-mvp`. مبنای کار این مرحله commit `ee81dac` است.
-- نسخهٔ توسعه شامل دو سرویس مستقل Status و Tenant Access، Keycloak، PostgreSQL، صفحه‌های Status و Tenant در Admin Portal و ده Web Component در Storybook است.
+- نسخهٔ توسعه شامل دو سرویس مستقل Status و Tenant Access، Keycloak، PostgreSQL، صفحه‌های Status و Tenant در Admin Portal و سیزده Web Component در Storybook است.
 - آمادگی تولید ارزیابی نشده است. جزئیات هر برش در ادامه ثبت شده‌اند.
 
 ## Status conventions
@@ -60,3 +60,9 @@ Do not treat external claims of an existing MVP as proof that this repository co
 - **پیاده‌سازی‌شده:** سه Web Component و ۹ Story، شامل نمونهٔ فارسی RTL با تم تاریک. فهرست زنده روی `6006` ده مؤلفه و ۳۶ Story دارد.
 - **آزموده‌شده:** ساخت استاتیک موفق با هشدار اندازهٔ chunk. ۲۵ آزمون Chrome در دو اجرای جداگانه موفق بودند. ۶ آزمون جدید برای ارسال و اعتبارسنجی فرم، Escape و بازگشت تمرکز Dialog، axe و مقایسه با سه تصویر مرجع موفق بودند. ۱۰ آزمون Node.js و بررسی توکن موفق بودند.
 - **در برنامه:** سایر کنترل‌های فرم، ناوبری و مؤلفه‌های کسب‌وکار.
+
+## WCP-006e — کاتالوگ مرجع و بستهٔ مستقل مرورگر
+
+- **پیاده‌سازی‌شده:** Breadcrumb، Divider و ProgressBar، بستهٔ ESM/CSS، صفحهٔ HTML مستقل و نمونه‌های Dart برای Flutter Web و Flutter WebView. فهرست زنده روی `6006` شامل ۱۳ مؤلفه و ۴۴ Story است.
+- **آزموده‌شده:** ساخت Storybook و بسته‌بندی dry run موفق بودند. هر ۱۰ آزمون Node.js، بررسی توکن و ۵ آزمون هدفمند روی Chrome موفق بودند. آزمون‌های Chrome صفحهٔ HTML، وضعیت نامعین ProgressBar، axe و سه تصویر مرجع را پوشش می‌دهند.
+- **در برنامه:** تکمیل پوشش ۸۱ مورد دیگر از فهرست مرجع، بررسی Flutter روی مقصد و ماتریس frameworkها. ۱۲ معادل اولیهٔ مرجع و یک مؤلفهٔ اختصاصی WCP در دسترس‌اند.

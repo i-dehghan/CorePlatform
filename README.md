@@ -131,3 +131,12 @@ npm run test:tokens
 - `wcp-select` و `wcp-checkbox` کنترل بومی را در slot پیش‌فرض می‌گیرند. `label` و `hint` را در slotهای همنام قرار دهید و با `for` و `aria-describedby` به کنترل مرتبط کنید.
 - در `wcp-dialog` از slotهای `heading` و `actions` و slot پیش‌فرض برای محتوا استفاده کنید. بازکردن با `showModal()` و بستن با `close(returnValue)` انجام می‌شود. مصرف‌کننده می‌تواند نتیجه را از `wcp-close` بخواند.
 - نمونه‌های اجرا در گروه‌های Forms و Overlay قرار دارند.
+
+## استفاده از Web Components در پروژه‌های دیگر
+
+```sh
+npm run build:web-components
+npm pack ./dist/web-components
+```
+
+خروجی در `dist/web-components/` شامل ماژول‌های مستقل مرورگر و CSS تم است. مسیرهای HTML، frameworkهای وب، Flutter Web و Flutter WebView در [راهنمای ادغام](docs/integration/frontend-components.md) آمده‌اند. [ماتریس پوشش کاتالوگ](docs/integration/component-coverage.md)
