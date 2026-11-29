@@ -8,7 +8,9 @@
     "test": "node --test tests/*.test.js",
     "test:browser": "playwright test",
     "status": "node services/status/server.js",
-    "portal": "vite --config apps/admin-portal/vite.config.js --host 127.0.0.1 --port 5173 --strictPort"
+    "portal": "vite --config apps/admin-portal/vite.config.js --host 127.0.0.1 --port 5173 --strictPort",
+    "tenant-access": "node services/tenant-access/server.js",
+    "test:identity": "node --test tests/identity/keycloak.test.js"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",
@@ -19,5 +21,9 @@
     "lit": "^3.3.3",
     "storybook": "^10.6.9",
     "vite": "^8.4.0"
+  },
+  "dependencies": {
+    "jose": "^6.2.18",
+    "oidc-client-ts": "^3.5.0"
   }
 }

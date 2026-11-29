@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <title>عضویت Tenant | WebNegah</title>
+  </head>
+  <body>
+    <main>
+      <a href="./">وضعیت سرویس</a>
+      <h1>عضویت Tenant</h1>
+      <p role="status" id="membership-result">در حال بررسی نشست…</p>
+      <button id="sign-in" type="button" hidden>ورود</button>
+      <button id="sign-out" type="button" hidden>خروج</button>
+      <form id="membership-form" hidden>
+        <label for="tenant-id">شناسهٔ Tenant</label>
+        <input id="tenant-id" dir="ltr" required maxlength="63" pattern="[a-z0-9][a-z0-9\-]{0,62}">
+        <button type="submit">بررسی عضویت</button>
+      </form>
+    </main>
+    <script type="module" src="./tenant-access-page.js"></script>
+  </body>
+</html>

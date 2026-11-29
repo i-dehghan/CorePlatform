@@ -42,3 +42,34 @@ curl -i http://127.0.0.1:8080/v1/status
 ```
 
 می‌توانید سرویس را جداگانه با `node services/status/server.js` اجرا کنید. پیش‌فرض‌ها `STATUS_HOST=127.0.0.1` و `STATUS_PORT=8080` هستند. اگر نشانی سرویس تغییر کرد، `STATUS_ORIGIN` را هنگام اجرای `npm run portal` تنظیم کنید. سرویس فعلی وضعیت همین فرایند را گزارش می‌کند. آزمون مرورگر سرویس و portal را خودش روی loopback راه‌اندازی می‌کند.
+
+## اجرای ورود و عضویت Tenant
+
+پیش‌نیاز این مسیر Docker Compose، Node.js 24 و Google Chrome برای آزمون است.
+در یک ترمینال رمز موقت ایجاد و Keycloak محلی را راه‌اندازی کنید:
+
+```sh
+export WCP_DEMO_PASSWORD="$(openssl rand -hex 24)"
+docker compose -p wcp-identity -f infrastructure/local/keycloak/compose.yaml up -d
+```
+
+در دو ترمینال دیگر، از ریشهٔ مخزن اجرا کنید:
+
+```sh
+OIDC_ISSUER=http://127.0.0.1:8182/realms/wcp-local \
+  TENANT_MEMBERSHIPS_FILE=infrastructure/local/keycloak/memberships.demo.json \
+  npm run tenant-access
+```
+
+```sh
+npm run portal -- --port 5175 --bypass-lock
+```
+
+صفحهٔ [عضویت Tenant](http://127.0.0.1:5175/apps/admin-portal/tenant-access.html)
+با حساب ساختگی `wcp-demo` و همان رمز موقت قابل آزمایش است.
+`demo-a` عضویت دارد و درخواست `demo-b` با ۴۰۳ رد می‌شود.
+Keycloak هنگام نخستین راه‌اندازی realm را وارد می‌کند. برای استفاده از کانتینر موجود، رمز همان realm را وارد کنید.
+
+پس از پاسخ موفق endpoint کشف OIDC،
+در ترمینالی که `WCP_DEMO_PASSWORD` تنظیم شده است، `npm run test:identity` را اجرا کنید.
+قرارداد در [OpenAPI](packages/contracts/tenant-access.openapi.json) قرار دارد.

@@ -17,9 +17,9 @@ export default defineConfig({
       url: 'http://127.0.0.1:6180/v1/status',
     },
     {
-      command: 'npm run portal',
+      command: 'npm run portal -- --port 6175 --bypass-lock',
       env: { STATUS_ORIGIN: 'http://127.0.0.1:6180' },
-      url: 'http://127.0.0.1:5173/apps/admin-portal/',
+      url: 'http://127.0.0.1:6175/apps/admin-portal/',
     },
   ],
 })

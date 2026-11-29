@@ -1,0 +1,43 @@
+{
+  "realm": "wcp-local",
+  "enabled": true,
+  "sslRequired": "external",
+  "accessTokenLifespan": 300,
+  "revokeRefreshToken": true,
+  "refreshTokenMaxReuse": 0,
+  "bruteForceProtected": true,
+  "clients": [{
+    "clientId": "wcp-admin-portal",
+    "enabled": true,
+    "protocol": "openid-connect",
+    "publicClient": true,
+    "standardFlowEnabled": true,
+    "directAccessGrantsEnabled": false,
+    "redirectUris": ["http://127.0.0.1:5175/apps/admin-portal/tenant-access.html"],
+    "webOrigins": ["http://127.0.0.1:5175"],
+    "attributes": {
+      "pkce.code.challenge.method": "S256",
+      "post.logout.redirect.uris": "http://127.0.0.1:5175/apps/admin-portal/tenant-access.html"
+    },
+    "protocolMappers": [{
+      "name": "Tenant Access API audience",
+      "protocol": "openid-connect",
+      "protocolMapper": "oidc-audience-mapper",
+      "config": {
+        "included.custom.audience": "wcp-tenant-access",
+        "access.token.claim": "true",
+        "id.token.claim": "false"
+      }
+    }]
+  }],
+  "users": [{
+    "id": "da71a128-270b-43a8-a491-df937fed6d16",
+    "username": "wcp-demo",
+    "firstName": "Local",
+    "lastName": "Demo",
+    "email": "demo@example.invalid",
+    "emailVerified": true,
+    "enabled": true,
+    "credentials": [{ "type": "password", "value": "${WCP_DEMO_PASSWORD}", "temporary": false }]
+  }]
+}

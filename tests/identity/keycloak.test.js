@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { chromium } from 'playwright'
+
+test('logs in with Keycloak, enforces Tenant boundaries, and signs out', async t => {
+  const password = process.env.WCP_DEMO_PASSWORD
+  assert.ok(password, 'Set WCP_DEMO_PASSWORD to the running development realm password')
+  const browser = await chromium.launch({ channel: 'chrome' })
+  t.after(() => browser.close())
+  const page = await browser.newPage()
+  const portal = 'http://127.0.0.1:5175/apps/admin-portal/tenant-access.html'
+  await page.goto(portal)
+  await page.getByRole('button', { name: 'ورود' }).click()
+  await page.waitForURL(url => url.pathname.endsWith('/protocol/openid-connect/auth'))
+  const parameters = new URL(page.url()).searchParams
+  assert.equal(parameters.get('response_type'), 'code')
+  assert.equal(parameters.get('code_challenge_method'), 'S256')
+  assert.ok(parameters.get('code_challenge'))
+  await page.locator('#username').fill('wcp-demo')
+  await page.locator('#password').fill(password)
+  await page.locator('#kc-login').click()
+  await page.getByText('وارد شده‌اید.', { exact: true }).waitFor()
+  assert.equal(page.url(), portal)
+
+  async function checkMembership(id, code) {
+    await page.locator('#tenant-id').fill(id)
+    const request = page.waitForResponse(response =>
+      new URL(response.url()).pathname === '/v1/tenants/' + id + '/membership')
+    await page.getByRole('button', { name: 'بررسی عضویت' }).click()
+    const response = await request
+    assert.equal(response.status(), code)
+  }
+
+  await checkMembership('demo-a', 200)
+  await page.getByText('عضویت تأیید شد. نقش: عضو.', { exact: true }).waitFor()
+  await checkMembership('demo-b', 403)
+  await page.getByText('به این Tenant دسترسی ندارید.', { exact: true }).waitFor()
+  await page.getByRole('button', { name: 'خروج' }).click()
+  await page.getByText('برای بررسی عضویت وارد شوید.', { exact: true }).waitFor()
+  assert.equal(new URL(page.url()).pathname, new URL(portal).pathname)
+})

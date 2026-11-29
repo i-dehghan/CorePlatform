@@ -28,5 +28,12 @@ Do not treat external claims of an existing MVP as proof that this repository co
 
 - **پیاده‌سازی‌شده:** Web Component وضعیت سرویس، توکن‌های CSS، پنج Story، قرارداد OpenAPI 3.1، سرویس مستقل Node.js برای `GET /v1/status` و صفحهٔ وضعیت Admin Portal با client مرورگر دارای timeout.
 - **آزموده‌شده:** `npm test` با Node.js 24.22.3، پنج آزمون موفق شامل client و مسیرهای HTTP واقعی. `npm run build-storybook` با Storybook 10.6.9 و Vite 8.4.0، موفق با هشدار اندازهٔ chunk. `npm run test:browser` در Google Chrome، هشت آزمون موفق در اجرای نهایی، شامل پنج سناریو با axe، دو مقایسهٔ تصویری در Linux و یک آزمون سرتاسری Admin Portal تا سرویس.
-- **در برنامه:** WCP-002، انتخاب راهکار استاندارد هویت و آزمون جداسازی Tenant. بررسی سازگاری frameworkها باقی مانده است.
+- **در برنامه:** بررسی سازگاری frameworkها باقی مانده است. وضعیت WCP-002 در بخش بعد ثبت شده است.
 - **آمادگی تولید:** ارزیابی نشده است.
+
+## WCP-002 — ورود OIDC و کنترل عضویت Tenant
+
+- **پیاده‌سازی‌شده:** Keycloak محلی، ورود و خروج Admin Portal با Authorization Code و PKCE، سرویس مستقل Tenant Access، قرارداد OpenAPI و دادهٔ ساختگی عضویت. سرویس، شناسهٔ موضوع و دسترسی به Tenant را سمت سرور بررسی می‌کند.
+- **آزموده‌شده:** `npm test` با ۷ آزمون موفق، شامل امضای JWT و جداسازی دو Tenant. ساخت Storybook موفق با هشدار اندازهٔ chunk. `npm run test:browser` با ۸ آزمون موفق در Chrome روی Linux. `npm run test:identity` با ۱ آزمون موفق روی Keycloak 26.8.2 شامل ورود PKCE، پاسخ‌های ۲۰۰ و ۴۰۳ و خروج.
+- **در برنامه:** مدیریت قابل‌تغییر اعضا و نقش‌ها در WCP-003. انتخاب ذخیره‌ساز و مسیر عملیاتی تولید باز هستند.
+- **آمادگی تولید:** ارزیابی نشده است. تنظیمات Compose برای اجرای توسعه روی loopback هستند.
