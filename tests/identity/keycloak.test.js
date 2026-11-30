@@ -9,7 +9,20 @@ test('logs in with Keycloak, enforces Tenant boundaries, and signs out', async t
   t.after(() => browser.close())
   const page = await browser.newPage()
   const portal = 'http://127.0.0.1:5175/apps/admin-portal/tenant-access.html'
-  await page.goto(portal)
+  const catalog = new URL('./api-catalog.html', portal)
+  await page.goto(catalog.href)
+  await page.getByRole('button', { name: 'اجرای درخواست وضعیت' }).click()
+  const status = page.getByLabel('پاسخ درخواست وضعیت')
+  await status.getByText(/HTTP 200/).waitFor()
+  assert.match(await status.textContent(), /"status": "healthy"/)
+  assert.match(await status.textContent(), /X-Correlation-ID:/)
+  for (const title of ['قرارداد OpenAPI وضعیت', 'قرارداد OpenAPI عضویت']) {
+    const path = await page.getByRole('link', { name: title }).getAttribute('href')
+    const response = await page.request.get(new URL(path, catalog).href)
+    assert.equal(response.ok(), true)
+    assert.equal((await response.json()).openapi, '3.1.0')
+  }
+  await page.getByRole('link', { name: 'پنل دمو', exact: true }).click()
   await page.getByRole('button', { name: 'ورود' }).click()
   await page.waitForURL(url => url.pathname.endsWith('/protocol/openid-connect/auth'))
   const parameters = new URL(page.url()).searchParams

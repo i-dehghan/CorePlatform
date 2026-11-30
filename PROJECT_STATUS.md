@@ -125,3 +125,10 @@ Do not treat external claims of an existing MVP as proof that this repository co
 - **آزموده‌شده:** `npm run test:blazor-wasm` پس از restore قفل‌شده در Chrome روی Linux گذشت. فایل runtime با MIME درست بارگیری شد و دو انتخاب صفحه‌کلید به C# رسید. دو آزمون Interactive Server، ۱۰ آزمون Node.js و بررسی توکن‌ها نیز موفق بودند.
 - **محیط اجرا:** SDK 10.0.115 و بستهٔ Blazor 10.0.15. NuGet در بسته‌های مستقیم و گذرا مورد آسیب‌پذیر گزارش نکرد. انتشار بدون workload اختیاری `wasm-tools` انجام شد.
 - **در برنامه:** Interactive Auto، Flutter بومی و مرورگرهای دیگر. آمادگی تولید ارزیابی نشده است.
+
+## WCP-008a — دموی مشتری و کاتالوگ API
+
+- **مبنای کار:** `59ee16e` در شاخهٔ `feature/platform-mvp`.
+- **پیاده‌سازی‌شده:** صفحهٔ کاتالوگ در Admin Portal با اجرای HTTP وضعیت، دو قرارداد OpenAPI، نمونه‌های cURL، مسیر OIDC Discovery و پیوند به اجرای عضویت. سناریوی دمو در [راهنما](docs/integration/customer-demo.md) ثبت شد.
+- **آزموده‌شده:** یک آزمون Chrome با سرویس‌های زنده برای دریافت پاسخ وضعیت و شناسهٔ درخواست، بررسی دو قرارداد OpenAPI، ورود PKCE، نقش عضو در `demo-a`، پاسخ ۴۰۳ برای `demo-b` و خروج. ۱۰ آزمون Node.js موفق بودند.
+- **در برنامه:** مدیریت کاربران و نقش‌ها، ACL سطح منبع، OTP و ایمیل با صندوق تحویل محلی و قراردادهای قابل‌اجرا.

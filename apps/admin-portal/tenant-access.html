@@ -4,12 +4,17 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="referrer" content="no-referrer">
+    <link rel="stylesheet" href="./demo.css">
     <title>عضویت Tenant | WebNegah</title>
   </head>
   <body>
     <main>
-      <a href="./">وضعیت سرویس</a>
-      <h1>عضویت Tenant</h1>
+      <nav aria-label="مسیرهای دمو">
+        <a href="./">وضعیت سرویس</a>
+        <a href="./api-catalog.html">کاتالوگ API</a>
+      </nav>
+      <h1>پنل دمو و عضویت Tenant</h1>
+      <p>پس از ورود، با <bdi>demo-a</bdi> نقش عضویت و با <bdi>demo-b</bdi> رد دسترسی را نمایش دهید.</p>
       <p role="status" id="membership-result">در حال بررسی نشست…</p>
       <button id="sign-in" type="button" hidden>ورود</button>
       <button id="sign-out" type="button" hidden>خروج</button>

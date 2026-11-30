@@ -31,3 +31,4 @@ WCP-002: ورود و خروج OIDC، قرارداد `GET /v1/tenants/{tenantId}/
 - **WCP-007d:** Blazor Interactive Server و رندر اولیه در Chrome آزموده شدند. Nuxt، Blazor WebAssembly و Interactive Auto، Flutter بومی و بررسی مرورگرهای دیگر باز هستند.
 - **WCP-007e:** Nuxt SSR با خروجی Nitro و آزمون Chrome تحویل شد. Blazor WebAssembly و Interactive Auto، Flutter بومی و مرورگرهای دیگر باز هستند.
 - **WCP-007f:** Blazor WebAssembly مستقل با انتشار استاتیک و آزمون Chrome تحویل شد. Interactive Auto، Flutter بومی و مرورگرهای دیگر باز هستند.
+- **WCP-008a:** مسیر دمو و کاتالوگ API برای Status، ورود و نقش عضویت تحویل شدند. WCP-008b، دموی کاربران و ACL پس از WCP-003b و دموی OTP و ایمیل پس از پیاده‌سازی سرویس‌های متناظر.

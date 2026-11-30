@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>کاتالوگ API | WebNegah</title>
+  <link rel="stylesheet" href="./demo.css">
+</head>
+<body>
+  <main>
+    <nav aria-label="مسیرهای دمو"><a href="./tenant-access.html">پنل دمو</a> <a href="./">وضعیت سرویس</a></nav>
+    <header>
+      <h1>کاتالوگ API پلتفرم WebNegah</h1>
+      <p>قرارداد، نمونهٔ درخواست و اجرای زندهٔ سرویس‌ها در محیط دمو</p>
+    </header>
+    <div class="catalog">
+      <section>
+        <h2>ورود و خروج</h2>
+        <p>ورود از طریق Keycloak با OpenID Connect و Authorization Code + PKCE انجام می‌شود.</p>
+        <ul dir="ltr">
+          <li><code>GET authorization_endpoint</code></li>
+          <li><code>POST token_endpoint</code></li>
+          <li><code>GET end_session_endpoint</code></li>
+        </ul>
+        <a id="discovery">سند OIDC Discovery</a>
+        <a href="./tenant-access.html">اجرای ورود و خروج</a>
+      </section>
+      <section>
+        <h2>نقش عضویت و کنترل دسترسی Tenant</h2>
+        <p>سرویس برای کاربر احرازشده نقش عضویت را برمی‌گرداند و Tenant دیگر را رد می‌کند.</p>
+        <pre dir="ltr"><code id="membership-request"></code></pre>
+        <p><bdi>200</bdi> عضویت معتبر، <bdi>401</bdi> توکن نامعتبر، <bdi>403</bdi> عدم عضویت</p>
+        <a href="../../packages/contracts/tenant-access.openapi.json">قرارداد OpenAPI عضویت</a>
+        <a href="./tenant-access.html#membership-form">آزمون عضویت در پنل</a>
+      </section>
+      <section>
+        <h2>وضعیت سرویس</h2>
+        <pre dir="ltr"><code id="status-request"></code></pre>
+        <a href="../../packages/contracts/service-status.openapi.json">قرارداد OpenAPI وضعیت</a>
+        <button type="button" id="run-status">اجرای درخواست وضعیت</button>
+        <pre dir="ltr"><output id="status-response" aria-label="پاسخ درخواست وضعیت" aria-live="polite"></output></pre>
+      </section>
+      <section>
+        <h2>قابلیت‌های در برنامه</h2>
+        <ul>
+          <li>مدیریت کاربران، CRUD نقش‌ها و ACL در سطح منبع</li>
+          <li>ارسال و تأیید OTP با صندوق تحویل آزمایشی</li>
+          <li>ارسال ایمیل و مشاهدهٔ وضعیت تحویل</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./api-catalog.js"></script>
+</body>
+</html>

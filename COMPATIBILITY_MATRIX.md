@@ -32,3 +32,4 @@
 | هشت کنترل بومی WCP-006f | Chrome روی Linux | FormData، اعتبارسنجی، کلیدهای جهت و Space، axe و هشت مقایسهٔ تصویری |
 | اولویت‌های مدیریت WCP-006g | Chrome روی Linux | فیلتر و مرتب‌سازی و صفحه‌بندی، رویداد DOM، صفحه‌کلید، FormData و RTL |
 | کاتالوگ WCP-006h | Chrome روی Linux، بستهٔ 0.4.0 | ثبت ۵۵ عنصر بیرون از Storybook، رندر RTL و تم تاریک، رفتارهای اصلی و آزمون هدفمند axe |
+| کاتالوگ API و پنل دمو | Chrome روی Linux، Keycloak و PostgreSQL محلی | اجرای HTTP، دریافت OpenAPI، ورود و خروج و پاسخ‌های ۲۰۰ و ۴۰۳ عضویت Tenant |

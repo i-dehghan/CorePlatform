@@ -37,3 +37,5 @@ Textarea، DatePicker، InputNumber، InputColor و Slider از قالب مشت�
 نمونهٔ Nuxt با Nitro و preset سرور Node.js اجرا می‌شود. Vue پیشوند `wcp-` را در کامپایل قالب به‌عنوان Custom Element می‌شناسد و پس از mount، ماژول مرورگری AutoComplete را وارد می‌کند.
 
 نمونهٔ مستقل Blazor WebAssembly خروجی استاتیک دارد و C# در مرورگر اجرا می‌شود. اسکریپت آماده‌سازی، بستهٔ مرورگر و اتصال رویداد نمونهٔ Interactive Server را برای خروجی WebAssembly کپی می‌کند.
+
+کاتالوگ API در Admin Portal توسعه از قراردادهای OpenAPI مخزن و مسیرهای پروکسی موجود استفاده می‌کند. اجرای عملیات محافظت‌شده از همان نشست OIDC پنل انجام می‌شود.

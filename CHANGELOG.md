@@ -22,3 +22,4 @@
 - WCP-007d: نمونهٔ .NET 10 Blazor Interactive Server و آزمون Chrome برای رندر اولیه و انتقال انتخاب AutoComplete به C#.
 - WCP-007e: نمونهٔ Nuxt SSR برای مصرف بستهٔ Web Components و پوشش HTML اولیه و تعامل AutoComplete با صفحه‌کلید در Playwright.
 - WCP-007f: نمونهٔ مستقل Blazor WebAssembly، lockfile NuGet و آزمون بارگیری runtime و دریافت انتخاب AutoComplete در C#.
+- WCP-008a: کاتالوگ تعاملی API و مسیر دموی پنل برای درخواست Status، مستندات OpenAPI و ورود و کنترل عضویت Tenant.

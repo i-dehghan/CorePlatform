@@ -24,3 +24,5 @@ Select، Checkbox و Dialog به کاتالوگ افزوده شدند. ناوب�
 Angular AOT و React SSR با نمونهٔ AutoComplete آزموده شدند. سازگاری SSR در frameworkهای دیگر جداگانه ثبت می‌شود.
 
 Next.js، Astro، Nuxt، Blazor Interactive Server و Blazor WebAssembly مستقل آزموده شده‌اند. مسیر سازگاری شامل Interactive Auto، Flutter بومی و مرورگرهای دیگر است.
+
+دموی مشتری از پنل و کاتالوگ API قابل‌اجرا شروع می‌شود. مدیریت کاربران و نقش‌ها، ACL سطح منبع، OTP و ایمیل با صندوق تحویل محلی پس از آماده‌شدن سرویس‌های متناظر به سناریو اضافه می‌شوند.

@@ -165,3 +165,7 @@ npm run test:frameworks
 همان فرمان `npm run test:frameworks` نمونه‌های Angular AOT و React SSR را هم می‌سازد و می‌آزماید. پس از build، از پورت `6195` و مسیرهای `/angular-aot/` و `/react-ssr/` استفاده کنید.
 
 برای نمونه‌های Next.js و Astro، وابستگی‌ها و فرمان آزمون جداگانه در [راهنمای ادغام frontend](docs/integration/frontend-components.md#nextjs-app-router-and-astro) ثبت شده‌اند.
+
+## دموی مشتری و کاتالوگ API
+
+مسیر اجرای زنده و مراحل ارائه در [راهنمای دموی مشتری](docs/integration/customer-demo.md) آمده است.
