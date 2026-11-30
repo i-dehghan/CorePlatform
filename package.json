@@ -22,7 +22,9 @@
     "test:blazor": "npm run build:blazor && playwright test --config playwright.blazor.config.js",
     "build:blazor-wasm": "npm run build:web-components && node examples/frontend/blazor/stage-assets.js examples/frontend/blazor-wasm/wwwroot && dotnet publish examples/frontend/blazor-wasm --nologo -p:RestoreLockedMode=true",
     "test:blazor-wasm": "npm run build:blazor-wasm && playwright test --config playwright.blazor-wasm.config.js",
-    "preview:blazor-wasm": "node tests/browser/serve-storybook.js examples/frontend/blazor-wasm/bin/Release/net10.0/publish/wwwroot 6201"
+    "preview:blazor-wasm": "node tests/browser/serve-storybook.js examples/frontend/blazor-wasm/bin/Release/net10.0/publish/wwwroot 6201",
+    "demo-operations": "node services/demo-operations/server.js",
+    "test:demo-operations": "node --test tests/identity/demo-operations.test.js"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",

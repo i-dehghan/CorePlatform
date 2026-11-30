@@ -1,3 +1,4 @@
+import { renderOperationsCatalog } from './demo-operations.js'
 import statusContract from '../../packages/contracts/service-status.openapi.json'
 import membershipContract from '../../packages/contracts/tenant-access.openapi.json'
 
@@ -32,3 +33,11 @@ button.addEventListener('click', async () => {
     button.disabled = false
   }
 })
+
+renderOperationsCatalog(document.querySelector('#operations-endpoints'))
+document.querySelector('#otp-request').textContent = [
+  'curl -i -H "Authorization: Bearer $ACCESS_TOKEN"',
+  "-H 'Content-Type: application/json'",
+  "-d '" + JSON.stringify({ to: 'demo@example.test' }) + "'",
+  new URL('/v1/demo/' + encodeURIComponent(import.meta.env.VITE_WCP_DEMO_TENANT ?? 'demo-a') + '/otp', location.origin).href,
+].join(' ')

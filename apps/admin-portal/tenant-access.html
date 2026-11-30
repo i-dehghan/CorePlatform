@@ -23,6 +23,13 @@
         <input id="tenant-id" dir="ltr" required maxlength="63" pattern="[a-z0-9][a-z0-9\-]{0,62}">
         <button type="submit">بررسی عضویت</button>
       </form>
+      <div id="demo-operations" hidden>
+        <h2>عملیات دمو</h2>
+        <p>برای تخصیص نقش، ابتدا یک نقش بسازید یا فهرست نقش‌ها را بارگیری کنید. پیام‌ها به صندوق محلی تحویل داده می‌شوند.</p>
+        <div class="catalog"></div>
+        <p id="operations-error" role="alert"></p>
+        <pre dir="ltr"><output id="operations-result" aria-label="پاسخ عملیات" aria-live="polite"></output></pre>
+      </div>
     </main>
     <script type="module" src="./tenant-access-page.js"></script>
   </body>

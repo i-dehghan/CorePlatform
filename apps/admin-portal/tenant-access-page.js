@@ -1,4 +1,5 @@
 import { UserManager } from 'oidc-client-ts'
+import { mountOperations } from './demo-operations.js'
 import { ApiError, createWcpClient } from '../../packages/sdk/index.js'
 
 const pageUrl = new URL(location.pathname, location.origin).href
@@ -23,6 +24,7 @@ function renderSession(user) {
   signIn.hidden = active
   signOut.hidden = !active
   form.hidden = !active
+  operations.hidden = !active
   result.textContent = active ? 'وارد شده‌اید.' : 'برای بررسی عضویت وارد شوید.'
 }
 
@@ -74,6 +76,9 @@ form.addEventListener('submit', async event => {
     button.disabled = false
   }
 })
+
+const operations = document.querySelector('#demo-operations')
+mountOperations(operations, () => manager.getUser())
 
 const params = new URLSearchParams(location.search)
 if (params.has('state') && (params.has('code') || params.has('error'))) {

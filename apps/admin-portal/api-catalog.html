@@ -42,12 +42,15 @@
         <pre dir="ltr"><output id="status-response" aria-label="پاسخ درخواست وضعیت" aria-live="polite"></output></pre>
       </section>
       <section>
-        <h2>قابلیت‌های در برنامه</h2>
-        <ul>
-          <li>مدیریت کاربران، CRUD نقش‌ها و ACL در سطح منبع</li>
-          <li>ارسال و تأیید OTP با صندوق تحویل آزمایشی</li>
-          <li>ارسال ایمیل و مشاهدهٔ وضعیت تحویل</li>
-        </ul>
+        <h2>عملیات مدیریت و تحویل پیام</h2>
+        <p>عملیات مدیریتی با access token مدیر Tenant اجرا می‌شوند. ایمیل و OTP در صندوق تحویل محلی دیده می‌شوند.</p>
+        <a href="../../packages/contracts/demo-operations.openapi.json">قرارداد OpenAPI عملیات دمو</a>
+        <a href="./tenant-access.html#demo-operations">اجرای عملیات در پنل</a>
+        <pre dir="ltr"><code id="otp-request"></code></pre>
+        <details>
+          <summary>مسیرهای کاربران، نقش‌ها، ACL، OTP و ایمیل</summary>
+          <ul id="operations-endpoints" dir="ltr"></ul>
+        </details>
       </section>
     </div>
   </main>
