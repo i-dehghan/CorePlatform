@@ -6,8 +6,10 @@ Run `npm run build:web-components` and serve the repository through a local HTTP
 
 ```sh
 npm pack ./dist/web-components
-npm install /absolute/path/webnegah-web-components-0.3.0.tgz
+npm install /absolute/path/webnegah-web-components-0.4.0.tgz
 ```
+
+The browser entry registers the full catalog. Component subpaths are also available, for example `@webnegah/web-components/tree-table`. New component subpaths register the related group.
 
 In a browser-side entry of React, Angular, Vue, Svelte, or an equivalent browser framework:
 
@@ -38,7 +40,7 @@ flutter run -d chrome
 
 For a smoke test, run `flutter build web`, serve `build/web` over HTTP and run
 `node scripts/check-flutter-web.js http://127.0.0.1:6199/` from the CorePlatform repository.
-Flutter 3.50.1 built this example. Chrome on Linux rendered the custom element with value 45 using the 0.3.0 browser bundle. This test checks the visible platform view and its shadow DOM.
+Flutter 3.50.1 built this example. Chrome on Linux rendered the custom element with value 45 using the 0.4.0 browser bundle. This test checks the visible platform view and its shadow DOM.
 
 ## Flutter on Android, iOS and macOS
 

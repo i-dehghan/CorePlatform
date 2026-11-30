@@ -148,3 +148,7 @@ npm pack ./dist/web-components
 ### کاتالوگ مدیریتی در نسخهٔ ۰٫۳٫۰
 
 در Storybook، `Data / Table / Users` و نمونهٔ فارسی آن سناریوی یکپارچهٔ جست‌وجو، مرتب‌سازی و صفحه‌بندی دادهٔ ساختگی را دارند. مثال‌های دیگر در بخش‌های Forms، Navigation، Overlay و Feedback قرار دارند. برای توزیع نسخهٔ تازه `npm run build:web-components` و `npm pack ./dist/web-components` را اجرا کنید.
+
+### کاتالوگ ۰٫۴٫۰
+
+Storybook شامل ۹۵ مؤلفه و ۲۲۹ Story است. ۹۳ مورد مرجع معادل اولیه دارند. برای جزئیات محدوده و مسیرهای مصرف به [ماتریس کاتالوگ](docs/integration/component-coverage.md) و [راهنمای ادغام](docs/integration/frontend-components.md) مراجعه کنید. بستهٔ نصب‌پذیر با `npm run build:web-components` و `npm pack ./dist/web-components` ساخته می‌شود.

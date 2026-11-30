@@ -3,7 +3,7 @@
 ## وضعیت فعلی
 
 - مخزن `i-dehghan/CorePlatform` و شاخهٔ `feature/platform-mvp`. مبنای کار این مرحله commit `ee81dac` است.
-- نسخهٔ توسعه شامل دو سرویس مستقل Status و Tenant Access، Keycloak، PostgreSQL، صفحه‌های Status و Tenant در Admin Portal و چهل Web Component در Storybook است.
+- نسخهٔ توسعه شامل دو سرویس مستقل Status و Tenant Access، Keycloak، PostgreSQL، صفحه‌های Status و Tenant در Admin Portal و ۹۵ Web Component در Storybook است.
 - آمادگی تولید ارزیابی نشده است. جزئیات هر برش در ادامه ثبت شده‌اند.
 
 ## Status conventions
@@ -78,3 +78,9 @@ Do not treat external claims of an existing MVP as proof that this repository co
 - **پیاده‌سازی‌شده:** AutoComplete، Paginator، Table، Tabs، Toolbar، Sidebar، Menu، Toast، ConfirmDialog، Drawer، InputPassword، InputOtp و MultiSelect. سپس Tooltip، ToggleButton، Tag، Avatar، Skeleton و ProgressSpinner اضافه شدند. فهرست زندهٔ Storybook ۴۰ مؤلفه و ۱۱۹ Story دارد. نسخهٔ بستهٔ Web Components به `0.3.0` رسید.
 - **آزموده‌شده:** ساخت استاتیک موفق بود. سناریوی کاربران در Chrome شامل فیلتر، مرتب‌سازی قبل از صفحه‌بندی، حالت خالی، حالت بارگذاری و تصویر RTL با تم تاریک است. ۱۴ آزمون اولویت‌دار و ۴ آزمون مرحلهٔ بعدی در Chrome موفق بودند. هر ۱۰ آزمون Node.js، بررسی توکن و بسته‌بندی npm نیز موفق بودند. Flutter Web 3.50.1 ساخته شد و Chrome عنصر ProgressBar را با مقدار ۴۵ با بستهٔ 0.3.0 نمایش داد. Flutter بومی هنوز آزمون دستگاه ندارد.
 - **محدوده:** پیاده‌سازی‌های فعلی معادل اولیه‌اند. InputPassword نمایش یا پنهان‌سازی مقدار را فراهم می‌کند، InputOtp از یک ورودی بومی با autofill استفاده می‌کند و MultiSelect یک listbox بومی است. ۵۵ مورد مرجع باقی مانده‌اند.
+
+## WCP-006h — پوشش اولیهٔ کاتالوگ مرجع
+
+- **پیاده‌سازی‌شده:** ۵۵ مورد باقی‌مانده، ۱۱۰ Story جدید و راهنمای هر مورد. Storybook زنده روی `6006` اکنون ۹۵ مؤلفه، ۲۲۹ Story و ۹۵ صفحهٔ Docs دارد. هر ۹۳ مورد مرجع معادل اولیه دارد.
+- **آزموده‌شده:** ساخت استاتیک Storybook موفق با هشدار اندازهٔ چند chunk. هر ۱۳۵ آزمون Chrome در دو اجرا گذشت، شامل ۷۱ آزمون کاتالوگ جدید و ۶۴ آزمون رگرسیون. هر ۱۰ آزمون Node.js و بررسی توکن نیز موفق بودند. tarball نسخهٔ `0.4.0` ساخته و در پروژهٔ موقت نصب شد. هر ۵۵ مسیر import و ثبت عناصر در HTML مستقل بررسی شدند. Flutter Web 3.50.1 روی Chrome با همین بسته ProgressBar را نمایش داد.
+- **محدوده:** پوشش اولیهٔ کاتالوگ به معنی برابری تمام APIها و رفتارهای PrimeNG نیست. Flutter بومی و buildهای جداگانهٔ frameworkهای وب همچنان در ماتریس سازگاری باز هستند.
