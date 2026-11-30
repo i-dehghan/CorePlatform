@@ -20,3 +20,4 @@
 - WCP-007b: build مستقل Angular AOT و نمونهٔ React SSR با آزمون HTML اولیه و حفظ عنصر در hydration.
 - WCP-007c: نمونه‌های مستقل Next.js و Astro، با آزمون HTML اولیه و فعال‌سازی عنصر در مرورگر.
 - WCP-007d: نمونهٔ .NET 10 Blazor Interactive Server و آزمون Chrome برای رندر اولیه و انتقال انتخاب AutoComplete به C#.
+- WCP-007e: نمونهٔ Nuxt SSR برای مصرف بستهٔ Web Components و پوشش HTML اولیه و تعامل AutoComplete با صفحه‌کلید در Playwright.

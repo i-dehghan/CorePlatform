@@ -13,5 +13,11 @@ export default defineConfig({
       command: 'node tests/browser/serve-storybook.js examples/frontend/astro/dist 6208',
       url: 'http://127.0.0.1:6208/',
     },
+    {
+      command: 'node .output/server/index.mjs',
+      cwd: './examples/frontend/nuxt',
+      env: { NODE_ENV: 'production', NITRO_HOST: '127.0.0.1', NITRO_PORT: '6209' },
+      url: 'http://127.0.0.1:6209/',
+    },
   ],
 })

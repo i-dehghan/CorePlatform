@@ -1,0 +1,14 @@
+{
+  "name": "wcp-nuxt-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "nuxt build",
+    "preview": "NODE_ENV=production NITRO_HOST=127.0.0.1 NITRO_PORT=6200 node .output/server/index.mjs"
+  },
+  "dependencies": {
+    "@webnegah/web-components": "file:../../../dist/web-components",
+    "nuxt": "4.7.0",
+    "vue": "3.5.46"
+  }
+}

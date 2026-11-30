@@ -18,7 +18,7 @@ import '@webnegah/web-components'
 import '@webnegah/web-components/theme.css'
 ```
 
-Use the HTML tags in the view. In Angular enable `CUSTOM_ELEMENTS_SCHEMA` in the consuming scope. In compiled Vue templates configure `isCustomElement` for the `wcp-` prefix. In SSR frameworks register the modules on the client. For an integration without a bundler, serve `dist/web-components/` and load `index.js` with a module script. Use native DOM listeners for custom events where framework bindings differ. Plain HTML and built examples for React 19.3.1, Vue 3.5.46, Svelte 5.59.2 and Angular 21.2.26 were verified with Chrome on Linux. Angular has JIT and AOT examples. React also has a server-rendered example that registers the custom element in the browser after hydration begins. See the [four framework examples](../../examples/frontend/frameworks/README.md). Next.js App Router and Astro have their own examples below. Nuxt and other SSR builds remain open.
+Use the HTML tags in the view. In Angular enable `CUSTOM_ELEMENTS_SCHEMA` in the consuming scope. In compiled Vue templates configure `isCustomElement` for the `wcp-` prefix. In SSR frameworks register the modules on the client. For an integration without a bundler, serve `dist/web-components/` and load `index.js` with a module script. Use native DOM listeners for custom events where framework bindings differ. Plain HTML and built examples for React 19.3.1, Vue 3.5.46, Svelte 5.59.2 and Angular 21.2.26 were verified with Chrome on Linux. Angular has JIT and AOT examples. React also has a server-rendered example that registers the custom element in the browser after hydration begins. See the [four framework examples](../../examples/frontend/frameworks/README.md). Next.js App Router, Astro, Nuxt and Blazor Interactive Server have their own examples below.
 
 ## Flutter Web
 
@@ -57,7 +57,7 @@ flutter run --dart-define=WCP_COMPONENT_PAGE=https://your-host.example/examples/
 
 Replace the example URL with your deployed page. On Android add the `android.permission.INTERNET` permission to the main application manifest. For macOS enable the network client entitlement. The native Flutter example still requires target build and device verification. Native Dart widget equivalents and a Windows/Linux WebView integration are outside the current implementation.
 
-## Next.js App Router and Astro
+## Next.js App Router, Astro and Nuxt
 
 From the repository root, build the browser package before installing these examples. The examples use the distribution as a local file dependency:
 
@@ -66,12 +66,13 @@ npm ci
 npm run build:web-components
 npm ci --prefix examples/frontend/next
 npm ci --prefix examples/frontend/astro
+npm ci --prefix examples/frontend/nuxt
 npm run test:web-frameworks
 ```
 
-Next.js renders the route on demand and registers AutoComplete from a client effect. Astro renders static HTML and registers the element from a bundled browser script. Each example passes data via the `items` property and reads the `wcp-select` event. The test checks the initial HTML without JavaScript and then verifies that the original element becomes interactive in the browser.
+Next.js renders the route on demand and registers AutoComplete from a client effect. Astro renders static HTML and registers the element from a bundled browser script. Nuxt renders the host with Nitro and imports the browser module from Vue’s mounted hook. Each example passes data via the `items` property and reads the `wcp-select` event. The test checks the initial HTML without JavaScript and then verifies that the original element becomes interactive in the browser.
 
-After running the builds, use `npm run --prefix examples/frontend/next preview` on port 6197 or `npm run --prefix examples/frontend/astro preview` on port 6198.
+After running the builds, use `npm run --prefix examples/frontend/next preview` on port 6197 or `npm run --prefix examples/frontend/astro preview` on port 6198. Use `npm run --prefix examples/frontend/nuxt preview` on port 6200. See the [Nuxt example](../../examples/frontend/nuxt/README.md).
 
 The Astro example selects WASI compiler artifacts through its local `.npmrc`. The native compiler stopped with an illegal instruction on the Linux test machine. Node.js reports a WASI experimental warning during this fixture build.
 

@@ -2,7 +2,7 @@
 
 ## وضعیت فعلی
 
-- مخزن `i-dehghan/CorePlatform` و شاخهٔ `feature/platform-mvp`. مبنای کار این مرحله commit `ee81dac` است.
+- مخزن `i-dehghan/CorePlatform` و شاخهٔ `feature/platform-mvp`. مبنای کار این مرحله commit `18b2c16` است.
 - نسخهٔ توسعه شامل دو سرویس مستقل Status و Tenant Access، Keycloak، PostgreSQL، صفحه‌های Status و Tenant در Admin Portal و ۹۵ Web Component در Storybook است.
 - آمادگی تولید ارزیابی نشده است. جزئیات هر برش در ادامه ثبت شده‌اند.
 
@@ -111,3 +111,10 @@ Do not treat external claims of an existing MVP as proof that this repository co
 - **پیاده‌سازی‌شده:** نمونهٔ مستقل `examples/frontend/blazor/`، آماده‌سازی دارایی‌ها از بستهٔ مرورگر 0.4.0، فرمان ساخت و تنظیم Playwright. رندر اولیه از ASP.NET Core و تبادل رویداد با C# از JS interop انجام می‌شود.
 - **آزموده‌شده:** `npm run test:blazor` با .NET SDK 10.0.115، ASP.NET Core 10.0.15 و Chrome روی Linux. دو آزمون برای HTML بدون JavaScript و دو انتخاب متوالی با صفحه‌کلید موفق بودند.
 - **در برنامه:** Nuxt، Blazor WebAssembly و Interactive Auto، Flutter بومی و مرورگرهای دیگر. آمادگی تولید ارزیابی نشده است.
+
+## WCP-007e — Nuxt SSR
+
+- **پیاده‌سازی‌شده:** نمونهٔ مستقل `examples/frontend/nuxt/` با Nuxt 4.7.0، Nuxt Nitro 2.14.0، Vue 3.5.46، lockfile و مصرف بستهٔ مرورگر 0.4.0. فرمان `npm run test:web-frameworks` نمونهٔ Nuxt را هم می‌سازد و آزمون می‌کند.
+- **آزموده‌شده:** build خروجی Node.js و شش آزمون Playwright برای Nuxt، Next.js و Astro با Chrome روی Linux موفق بودند. آزمون Nuxt، HTML بدون JavaScript، حفظ عنصر در hydration و دریافت انتخاب صفحه‌کلید در Vue را بررسی کرد. ۱۰ آزمون Node.js و بررسی توکن‌ها نیز موفق بودند.
+- **گزارش ابزار:** build دربارهٔ گزینهٔ منسوخ‌شدهٔ sourcemap هشدار داد. npm audit، ۹ هشدار متوسط در زنجیرهٔ وابستگی نمونه گزارش کرد که به یک advisory در minimatch می‌رسند. اصلاح پیشنهادی npm نیاز به تغییر نسخهٔ Nuxt داشت.
+- **در برنامه:** Blazor WebAssembly و Interactive Auto، Flutter بومی و مرورگرهای دیگر. آمادگی تولید ارزیابی نشده است.

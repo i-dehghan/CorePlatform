@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test'
 const examples = [
   { name: 'Next.js', url: 'http://127.0.0.1:6207/' },
   { name: 'Astro', url: 'http://127.0.0.1:6208/' },
+  { name: 'Nuxt', url: 'http://127.0.0.1:6209/' },
 ]
 
 for (const { name, url } of examples) {

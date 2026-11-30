@@ -33,3 +33,5 @@ Textarea، DatePicker، InputNumber، InputColor و Slider از قالب مشت�
 نمونهٔ Next.js با App Router و رندر پویا و نمونهٔ Astro با خروجی استاتیک ساخته می‌شوند. هردو از بستهٔ مستقل از طریق وابستگی فایل محلی استفاده می‌کنند و ثبت Custom Element را به مرورگر می‌سپارند.
 
 نمونهٔ Blazor Interactive Server از رندر اولیهٔ ASP.NET Core و JS interop استفاده می‌کند. C# دادهٔ AutoComplete را پس از رندر تعاملی به property عنصر می‌دهد و رویداد DOM را دریافت می‌کند. فرآیند ساخت نمونه، ماژول و تم را از توزیع موجود Web Components برمی‌دارد.
+
+نمونهٔ Nuxt با Nitro و preset سرور Node.js اجرا می‌شود. Vue پیشوند `wcp-` را در کامپایل قالب به‌عنوان Custom Element می‌شناسد و پس از mount، ماژول مرورگری AutoComplete را وارد می‌کند.

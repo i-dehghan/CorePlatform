@@ -14,3 +14,6 @@ playwright-report/
 /examples/frontend/blazor/bin/
 /examples/frontend/blazor/obj/
 /examples/frontend/blazor/wwwroot/wcp/
+
+/examples/frontend/nuxt/.nuxt/
+/examples/frontend/nuxt/.output/
