@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "vite build",
+    "build": "vite build && ng build angular-aot",
     "preview": "vite preview --host 127.0.0.1 --port 6195 --strictPort"
   },
   "dependencies": {
@@ -18,8 +18,12 @@
     "vue": "^3"
   },
   "devDependencies": {
+    "@angular/build": "^21.2.26",
+    "@angular/cli": "^21.2.26",
+    "@angular/compiler-cli": "^21.2.26",
     "@sveltejs/vite-plugin-svelte": "^7.3.2",
     "@vitejs/plugin-vue": "^6",
+    "typescript": "~5.9.3",
     "vite": "8.4.0"
   }
 }

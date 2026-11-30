@@ -18,7 +18,7 @@ import '@webnegah/web-components'
 import '@webnegah/web-components/theme.css'
 ```
 
-Use the HTML tags in the view. In Angular enable `CUSTOM_ELEMENTS_SCHEMA` in the consuming scope. In compiled Vue templates configure `isCustomElement` for the `wcp-` prefix. In SSR frameworks register the modules on the client. For an integration without a bundler, serve `dist/web-components/` and load `index.js` with a module script. Use native DOM listeners for custom events where framework bindings differ. Plain HTML and built examples for React 19.3.1, Vue 3.5.46, Svelte 5.59.2 and Angular 21.2.26 were verified with Chrome on Linux. Angular uses JIT in the example. See the [four framework examples](../../examples/frontend/frameworks/README.md). SSR, Angular AOT and other framework builds remain open.
+Use the HTML tags in the view. In Angular enable `CUSTOM_ELEMENTS_SCHEMA` in the consuming scope. In compiled Vue templates configure `isCustomElement` for the `wcp-` prefix. In SSR frameworks register the modules on the client. For an integration without a bundler, serve `dist/web-components/` and load `index.js` with a module script. Use native DOM listeners for custom events where framework bindings differ. Plain HTML and built examples for React 19.3.1, Vue 3.5.46, Svelte 5.59.2 and Angular 21.2.26 were verified with Chrome on Linux. Angular has JIT and AOT examples. React also has a server-rendered example that registers the custom element in the browser after hydration begins. See the [four framework examples](../../examples/frontend/frameworks/README.md). Next.js, Nuxt, Astro and other SSR builds remain open.
 
 ## Flutter Web
 

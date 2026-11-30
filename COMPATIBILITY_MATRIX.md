@@ -19,8 +19,9 @@
 | React 19.3.1 | Chrome روی Linux | ساخت Vite، تنظیم property آرایه و رویداد DOM |
 | Vue 3.5.46 | Chrome روی Linux | ساخت SFC، تنظیم property آرایه و رویداد DOM |
 | Svelte 5.59.2 | Chrome روی Linux | ساخت Svelte، تنظیم property آرایه و رویداد DOM |
-| Angular 21.2.26 | Chrome روی Linux | ساخت Vite و اجرای JIT با CUSTOM_ELEMENTS_SCHEMA. AOT ارزیابی نشده است |
-| Next.js، Nuxt، Astro، Blazor و SSR | راهنمای ادغام | آزمون مستقل ثبت نشده است |
+| Angular 21.2.26 | Chrome روی Linux | اجرای JIT با Vite و build مستقل AOT با Angular application builder و strictTemplates |
+| React SSR 19.3.1 | Node.js و Chrome روی Linux | HTML سرور بدون JavaScript، hydration بدون جایگزینی عنصر و رویداد انتخاب |
+| Next.js، Nuxt، Astro و Blazor | راهنمای ادغام | آزمون مستقل ثبت نشده است |
 | Flutter Web | Flutter 3.50.1 و Chrome روی Linux | ساخت موفق و نمایش ProgressBar با بستهٔ 0.4.0 |
 | Flutter WebView | نمونهٔ Dart | آزمون build و دستگاه مقصد هنوز ثبت نشده است |
 | هشت کنترل بومی WCP-006f | Chrome روی Linux | FormData، اعتبارسنجی، کلیدهای جهت و Space، axe و هشت مقایسهٔ تصویری |

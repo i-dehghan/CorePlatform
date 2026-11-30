@@ -161,3 +161,5 @@ npm run test:frameworks
 ```
 
 آزمون، مصرف بستهٔ Web Components در build مستقل Angular، React، Svelte و Vue را بررسی می‌کند. [راهنمای نمونه‌ها و پیش‌نمایش](examples/frontend/frameworks/README.md)
+
+همان فرمان `npm run test:frameworks` نمونه‌های Angular AOT و React SSR را هم می‌سازد و می‌آزماید. پس از build، از پورت `6195` و مسیرهای `/angular-aot/` و `/react-ssr/` استفاده کنید.

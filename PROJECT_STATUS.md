@@ -90,3 +90,10 @@ Do not treat external claims of an existing MVP as proof that this repository co
 - **پیاده‌سازی‌شده:** چهار نمونهٔ مستقل در `examples/frontend/frameworks/` و فرمان `npm run test:frameworks`. هر نمونه داده را به AutoComplete می‌دهد و رویداد انتخاب را برای به‌روزرسانی UI خودش مصرف می‌کند.
 - **آزموده‌شده:** build نمونه‌ها با Vite 8.4.0 و چهار آزمون Chrome روی Linux موفق بود. React 19.3.1، Vue 3.5.46، Svelte 5.59.2 و Angular 21.2.26 در ماتریس ثبت شدند. ۱۰ آزمون Node.js هم گذشتند. Angular با JIT اجرا شد و Vite دربارهٔ اندازهٔ فایل نمونهٔ Angular هشدار داد.
 - **در برنامه:** Angular AOT، SSR، مرورگرهای دیگر، frameworkهای دیگر و Flutter بومی.
+
+## WCP-007b — Angular AOT و React SSR
+
+- **پیاده‌سازی‌شده:** نمونهٔ Angular با application builder رسمی و `strictTemplates`. نمونهٔ React رندر HTML در Node.js و hydration در مرورگر را اجرا می‌کند. در SSR، ثبت Custom Element سمت مرورگر انجام می‌شود.
+- **آزموده‌شده:** `npm run test:frameworks` با ۸ آزمون موفق در Chrome روی Linux، شامل build AOT، انتخاب از AutoComplete، دریافت HTML با JavaScript غیرفعال و حفظ همان عنصر بعد از hydration. `npm test` با ۱۰ آزمون و بررسی توکن موفق بود. Angular runtime نسخهٔ 21.2.26 و ابزار build نسخهٔ 21.2.31 استفاده شدند.
+- **گزارش وابستگی:** بررسی runtime نمونه‌ها صفر مورد گزارش کرد. پس از اصلاح‌های سازگار، ۱۶ هشدار متوسط در ابزار ساخت CLI باقی ماندند. build نمونهٔ JIT هنوز هشدار اندازهٔ chunk دارد.
+- **در برنامه:** SSR در Next.js و Nuxt، Astro، Blazor، آزمون Flutter بومی و مرورگرهای دیگر.

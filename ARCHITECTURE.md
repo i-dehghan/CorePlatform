@@ -27,3 +27,5 @@ Textarea، DatePicker، InputNumber، InputColor و Slider از قالب مشت�
 مؤلفه‌های جدید در گروه‌های فرم، داده، پنل، overlay، منو، رسانه و ابزارهای DOM تفکیک شده‌اند. بستهٔ مرورگر entrypoint عمومی و subpath دارد. عناصر از slotها و رویدادهای استاندارد استفاده می‌کنند و منبع داده، اجرای فرمان یا مقصد upload در برنامهٔ میزبان تعیین می‌شود.
 
 نمونه‌های framework در workspace نمونه وابستگی و lockfile جداگانه دارند. build آن‌ها بستهٔ تولیدشدهٔ مرورگر را مصرف می‌کند و Web Components وابستگی runtime به framework ندارد.
+
+نمونهٔ Angular AOT با Angular application builder و strictTemplates ساخته می‌شود. در React SSR، Node.js ابتدا light DOM را تولید می‌کند و browser همان عنصر را hydrate و سپس ثبت می‌کند.

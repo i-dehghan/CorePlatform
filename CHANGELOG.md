@@ -17,3 +17,4 @@
 - WCP-006g: ۱۹ مؤلفهٔ تازه، سناریوی جدول کاربران و بستهٔ Web Components نسخهٔ `0.3.0`.
 - WCP-006h: ۵۵ مؤلفه و ۱۱۰ Story برای پوشش اولیهٔ فهرست مرجع. بستهٔ Web Components نسخهٔ `0.4.0`.
 - WCP-007a: نمونه‌های build مستقل Angular، React، Svelte و Vue و آزمون Chrome برای property و CustomEvent.
+- WCP-007b: build مستقل Angular AOT و نمونهٔ React SSR با آزمون HTML اولیه و حفظ عنصر در hydration.

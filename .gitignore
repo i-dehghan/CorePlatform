@@ -6,3 +6,4 @@ playwright-report/
 /dist/web-components/
 
 /examples/frontend/frameworks/dist/
+/examples/frontend/frameworks/.angular/
