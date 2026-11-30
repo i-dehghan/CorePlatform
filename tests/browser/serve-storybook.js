@@ -3,7 +3,8 @@ import { createReadStream } from 'node:fs'
 import { stat } from 'node:fs/promises'
 import { extname, resolve, sep } from 'node:path'
 
-const root = resolve('storybook-static')
+const root = resolve(process.argv[2] ?? 'storybook-static')
+const port = Number(process.argv[3] ?? 6106)
 const types = {
   '.html': 'text/html',
   '.js': 'text/javascript',
@@ -26,4 +27,4 @@ createServer(async (request, response) => {
   } catch {
     response.writeHead(404).end()
   }
-}).listen(6106, '127.0.0.1')
+}).listen(port, '127.0.0.1')

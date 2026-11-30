@@ -22,3 +22,5 @@ Select، Checkbox و Dialog به کاتالوگ افزوده شدند. ناوب�
 آزمون نماینده برای مصرف بسته در React، Vue، Svelte و Angular JIT روی Chrome ثبت شد. AOT، SSR و Flutter بومی در مسیر سازگاری باقی‌اند.
 
 Angular AOT و React SSR با نمونهٔ AutoComplete آزموده شدند. سازگاری SSR در frameworkهای دیگر جداگانه ثبت می‌شود.
+
+پس از ادغام Next.js و Astro، مسیر سازگاری شامل Nuxt، Blazor، Flutter بومی و مرورگرهای دیگر است.

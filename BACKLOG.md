@@ -27,3 +27,4 @@ WCP-002: ورود و خروج OIDC، قرارداد `GET /v1/tenants/{tenantId}/
 - **WCP-006h:** هر ۵۵ مورد باقی‌مانده معادل اولیه و Story دارند. گسترش قابلیت‌ها و آزمون cross-browser در [ماتریس پوشش](docs/integration/component-coverage.md) پیگیری می‌شود.
 - **WCP-007a:** ادغام AutoComplete در چهار build وب آزموده شد. AOT، SSR، مرورگرهای دیگر و Flutter بومی باز هستند.
 - **WCP-007b:** Angular AOT و React SSR آزموده شدند. Next.js، Nuxt، Astro، Blazor و Flutter بومی برای آزمون مقصد باز هستند.
+- **WCP-007c:** نمونهٔ Next.js App Router و Astro استاتیک اضافه شدند. بررسی Nuxt، Blazor، Flutter بومی و مرورگرهای دیگر باز است.

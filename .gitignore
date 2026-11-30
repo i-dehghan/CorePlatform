@@ -7,3 +7,6 @@ playwright-report/
 
 /examples/frontend/frameworks/dist/
 /examples/frontend/frameworks/.angular/
+/examples/frontend/next/.next/
+/examples/frontend/astro/.astro/
+/examples/frontend/astro/dist/

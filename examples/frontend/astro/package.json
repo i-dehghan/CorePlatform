@@ -1,0 +1,13 @@
+{
+  "name": "wcp-astro-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "astro build",
+    "preview": "astro preview --host 127.0.0.1 --port 6198"
+  },
+  "dependencies": {
+    "@webnegah/web-components": "file:../../../dist/web-components",
+    "astro": "^7.4.13"
+  }
+}

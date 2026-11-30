@@ -29,3 +29,5 @@ Textarea، DatePicker، InputNumber، InputColor و Slider از قالب مشت�
 نمونه‌های framework در workspace نمونه وابستگی و lockfile جداگانه دارند. build آن‌ها بستهٔ تولیدشدهٔ مرورگر را مصرف می‌کند و Web Components وابستگی runtime به framework ندارد.
 
 نمونهٔ Angular AOT با Angular application builder و strictTemplates ساخته می‌شود. در React SSR، Node.js ابتدا light DOM را تولید می‌کند و browser همان عنصر را hydrate و سپس ثبت می‌کند.
+
+نمونهٔ Next.js با App Router و رندر پویا و نمونهٔ Astro با خروجی استاتیک ساخته می‌شوند. هردو از بستهٔ مستقل از طریق وابستگی فایل محلی استفاده می‌کنند و ثبت Custom Element را به مرورگر می‌سپارند.

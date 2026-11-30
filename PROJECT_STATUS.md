@@ -97,3 +97,10 @@ Do not treat external claims of an existing MVP as proof that this repository co
 - **آزموده‌شده:** `npm run test:frameworks` با ۸ آزمون موفق در Chrome روی Linux، شامل build AOT، انتخاب از AutoComplete، دریافت HTML با JavaScript غیرفعال و حفظ همان عنصر بعد از hydration. `npm test` با ۱۰ آزمون و بررسی توکن موفق بود. Angular runtime نسخهٔ 21.2.26 و ابزار build نسخهٔ 21.2.31 استفاده شدند.
 - **گزارش وابستگی:** بررسی runtime نمونه‌ها صفر مورد گزارش کرد. پس از اصلاح‌های سازگار، ۱۶ هشدار متوسط در ابزار ساخت CLI باقی ماندند. build نمونهٔ JIT هنوز هشدار اندازهٔ chunk دارد.
 - **در برنامه:** SSR در Next.js و Nuxt، Astro، Blazor، آزمون Flutter بومی و مرورگرهای دیگر.
+
+## WCP-007c — Next.js App Router و Astro
+
+- **پیاده‌سازی‌شده:** نمونهٔ Next.js با مسیر SSR پویا و ثبت مرورگری، نمونهٔ Astro با خروجی استاتیک، lockfile مستقل و فرمان تکرارپذیر `npm run test:web-frameworks`.
+- **آزموده‌شده:** Next.js 16.4.6 و Astro 7.4.13 با بستهٔ محلی `0.4.0` ساخته شدند. چهار آزمون Chrome و پنج آزمون رگرسیون Storybook و بسته روی Linux گذشتند. HTML اولیه با JavaScript غیرفعال قابل دریافت بود و پس از فعال‌سازی، همان عنصر انتخاب کاربر را گزارش کرد. هر ۱۰ آزمون Node.js و بررسی توکن نیز موفق بودند.
+- **محیط اجرا:** پیش‌نمایش Next.js روی `6197` و Astro روی `6198` فعال‌اند. Astro در این نمونه از WASI استفاده می‌کند، چون کامپایلر بومی روی ماشین آزمون با Illegal instruction متوقف شد. Node.js هشدار آزمایشی WASI را گزارش کرد. نصب نهایی هر دو workspace صفر مورد audit گزارش کرد.
+- **در برنامه:** Nuxt، Blazor، Flutter بومی و مرورگرهای دیگر.
