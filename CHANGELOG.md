@@ -16,3 +16,4 @@
 - WCP-006f: هشت مؤلفه و ۲۴ Story برای کنترل‌های فرم و Fieldset. بستهٔ مرورگر نسخهٔ `0.2.0`.
 - WCP-006g: ۱۹ مؤلفهٔ تازه، سناریوی جدول کاربران و بستهٔ Web Components نسخهٔ `0.3.0`.
 - WCP-006h: ۵۵ مؤلفه و ۱۱۰ Story برای پوشش اولیهٔ فهرست مرجع. بستهٔ Web Components نسخهٔ `0.4.0`.
+- WCP-007a: نمونه‌های build مستقل Angular، React، Svelte و Vue و آزمون Chrome برای property و CustomEvent.

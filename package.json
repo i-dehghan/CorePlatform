@@ -15,7 +15,8 @@
     "build:tokens": "node packages/design-tokens/generate.js",
     "test:tokens": "node packages/design-tokens/generate.js --check",
     "build:web-components": "node scripts/build-web-components.js",
-    "pretest:browser": "npm run build:web-components"
+    "pretest:browser": "npm run build:web-components",
+    "test:frameworks": "npm run build:web-components && npm run --prefix examples/frontend/frameworks build && playwright test --config playwright.frameworks.config.js"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",

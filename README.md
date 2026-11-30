@@ -152,3 +152,12 @@ npm pack ./dist/web-components
 ### کاتالوگ ۰٫۴٫۰
 
 Storybook شامل ۹۵ مؤلفه و ۲۲۹ Story است. ۹۳ مورد مرجع معادل اولیه دارند. برای جزئیات محدوده و مسیرهای مصرف به [ماتریس کاتالوگ](docs/integration/component-coverage.md) و [راهنمای ادغام](docs/integration/frontend-components.md) مراجعه کنید. بستهٔ نصب‌پذیر با `npm run build:web-components` و `npm pack ./dist/web-components` ساخته می‌شود.
+
+### آزمون ادغام frameworkها
+
+```sh
+npm ci --prefix examples/frontend/frameworks
+npm run test:frameworks
+```
+
+آزمون، مصرف بستهٔ Web Components در build مستقل Angular، React، Svelte و Vue را بررسی می‌کند. [راهنمای نمونه‌ها و پیش‌نمایش](examples/frontend/frameworks/README.md)
