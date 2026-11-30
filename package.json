@@ -19,7 +19,10 @@
     "test:frameworks": "npm run build:web-components && npm run --prefix examples/frontend/frameworks build && playwright test --config playwright.frameworks.config.js",
     "test:web-frameworks": "npm run build:web-components && npm run --prefix examples/frontend/next build && npm run --prefix examples/frontend/astro build && npm run --prefix examples/frontend/nuxt build && playwright test --config playwright.web-frameworks.config.js",
     "build:blazor": "npm run build:web-components && node examples/frontend/blazor/stage-assets.js && dotnet publish examples/frontend/blazor --nologo",
-    "test:blazor": "npm run build:blazor && playwright test --config playwright.blazor.config.js"
+    "test:blazor": "npm run build:blazor && playwright test --config playwright.blazor.config.js",
+    "build:blazor-wasm": "npm run build:web-components && node examples/frontend/blazor/stage-assets.js examples/frontend/blazor-wasm/wwwroot && dotnet publish examples/frontend/blazor-wasm --nologo -p:RestoreLockedMode=true",
+    "test:blazor-wasm": "npm run build:blazor-wasm && playwright test --config playwright.blazor-wasm.config.js",
+    "preview:blazor-wasm": "node tests/browser/serve-storybook.js examples/frontend/blazor-wasm/bin/Release/net10.0/publish/wwwroot 6201"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",

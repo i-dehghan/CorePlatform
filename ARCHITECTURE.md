@@ -35,3 +35,5 @@ Textarea، DatePicker، InputNumber، InputColor و Slider از قالب مشت�
 نمونهٔ Blazor Interactive Server از رندر اولیهٔ ASP.NET Core و JS interop استفاده می‌کند. C# دادهٔ AutoComplete را پس از رندر تعاملی به property عنصر می‌دهد و رویداد DOM را دریافت می‌کند. فرآیند ساخت نمونه، ماژول و تم را از توزیع موجود Web Components برمی‌دارد.
 
 نمونهٔ Nuxt با Nitro و preset سرور Node.js اجرا می‌شود. Vue پیشوند `wcp-` را در کامپایل قالب به‌عنوان Custom Element می‌شناسد و پس از mount، ماژول مرورگری AutoComplete را وارد می‌کند.
+
+نمونهٔ مستقل Blazor WebAssembly خروجی استاتیک دارد و C# در مرورگر اجرا می‌شود. اسکریپت آماده‌سازی، بستهٔ مرورگر و اتصال رویداد نمونهٔ Interactive Server را برای خروجی WebAssembly کپی می‌کند.

@@ -25,7 +25,8 @@
 | Astro 7.4.13 | Node.js 24.22.3 با WASI و Chrome روی Linux | build استاتیک، HTML اولیه و ثبت و دریافت رویداد در مرورگر |
 | Blazor Interactive Server | .NET SDK 10.0.115، ASP.NET Core 10.0.15 و Chrome روی Linux | HTML اولیه بدون JavaScript و انتقال انتخاب صفحه‌کلید به C# |
 | Nuxt 4.7.0 SSR | Nitro 2.14.0، Vue 3.5.46، Node.js 24.22.3 و Chrome روی Linux | HTML اولیه، حفظ عنصر در hydration و انتخاب صفحه‌کلید |
-| Blazor WebAssembly و Interactive Auto | در برنامه | آزمون مستقل ثبت نشده است |
+| Blazor WebAssembly مستقل | .NET SDK 10.0.115، بستهٔ Blazor 10.0.15 و Chrome روی Linux | خروجی استاتیک، بارگیری runtime در مرورگر و انتقال انتخاب به C# |
+| Blazor Interactive Auto | در برنامه | آزمون مستقل ثبت نشده است |
 | Flutter Web | Flutter 3.50.1 و Chrome روی Linux | ساخت موفق و نمایش ProgressBar با بستهٔ 0.4.0 |
 | Flutter WebView | نمونهٔ Dart | آزمون build و دستگاه مقصد هنوز ثبت نشده است |
 | هشت کنترل بومی WCP-006f | Chrome روی Linux | FormData، اعتبارسنجی، کلیدهای جهت و Space، axe و هشت مقایسهٔ تصویری |

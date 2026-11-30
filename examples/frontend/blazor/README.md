@@ -13,6 +13,6 @@ dotnet WebNegah.BlazorExample.dll --urls http://127.0.0.1:6199
 
 Open http://127.0.0.1:6199, type `da`, then press Arrow Down and Enter. The C# component displays Dana. Run `npm run test:blazor` from the repository root with Google Chrome installed. The tests use port 6210.
 
-The verified render mode is Interactive Server with prerendering. Blazor WebAssembly and Interactive Auto have pending verification.
+The verified render mode is Interactive Server with prerendering. See the [standalone WebAssembly example](../blazor-wasm/README.md) for its verified browser build. Interactive Auto remains a separate verification target.
 
 [ASP.NET Core Blazor lifecycle](https://learn.microsoft.com/aspnet/core/blazor/components/lifecycle?view=aspnetcore-10.0)

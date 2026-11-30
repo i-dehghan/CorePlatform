@@ -79,3 +79,11 @@ The Astro example selects WASI compiler artifacts through its local `.npmrc`. Th
 ## Blazor Interactive Server
 
 The [Blazor example](../../examples/frontend/blazor/README.md) builds with the .NET 10 SDK. Run `npm run test:blazor` from the repository root to build the Web Components distribution, publish the sample and run the Chrome tests. Razor prerenders the Custom Element. `OnAfterRenderAsync` then imports the browser module, passes component data as a DOM property and subscribes to `wcp-select`. The event updates a Razor-rendered output through JS interop.
+
+## Blazor WebAssembly
+
+The [standalone Blazor WebAssembly example](../../examples/frontend/blazor-wasm/README.md)
+runs C# in the browser and uses the same AutoComplete event binding as the
+Interactive Server example. Run `npm run build:blazor-wasm` to publish the
+static files and `npm run preview:blazor-wasm` to serve them on port 6201.
+The host must serve `.wasm` files as `application/wasm`.
