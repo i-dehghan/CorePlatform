@@ -10,3 +10,7 @@ playwright-report/
 /examples/frontend/next/.next/
 /examples/frontend/astro/.astro/
 /examples/frontend/astro/dist/
+
+/examples/frontend/blazor/bin/
+/examples/frontend/blazor/obj/
+/examples/frontend/blazor/wwwroot/wcp/

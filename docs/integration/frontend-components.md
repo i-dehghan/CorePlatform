@@ -74,3 +74,7 @@ Next.js renders the route on demand and registers AutoComplete from a client eff
 After running the builds, use `npm run --prefix examples/frontend/next preview` on port 6197 or `npm run --prefix examples/frontend/astro preview` on port 6198.
 
 The Astro example selects WASI compiler artifacts through its local `.npmrc`. The native compiler stopped with an illegal instruction on the Linux test machine. Node.js reports a WASI experimental warning during this fixture build.
+
+## Blazor Interactive Server
+
+The [Blazor example](../../examples/frontend/blazor/README.md) builds with the .NET 10 SDK. Run `npm run test:blazor` from the repository root to build the Web Components distribution, publish the sample and run the Chrome tests. Razor prerenders the Custom Element. `OnAfterRenderAsync` then imports the browser module, passes component data as a DOM property and subscribes to `wcp-select`. The event updates a Razor-rendered output through JS interop.

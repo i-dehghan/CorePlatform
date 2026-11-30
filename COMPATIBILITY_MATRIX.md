@@ -23,7 +23,8 @@
 | React SSR 19.3.1 | Node.js و Chrome روی Linux | HTML سرور بدون JavaScript، hydration بدون جایگزینی عنصر و رویداد انتخاب |
 | Next.js 16.4.6 App Router | Node.js 24.22.3 و Chrome روی Linux | مسیر پویا، HTML اولیه بدون JavaScript و تعامل روی همان عنصر پس از hydration |
 | Astro 7.4.13 | Node.js 24.22.3 با WASI و Chrome روی Linux | build استاتیک، HTML اولیه و ثبت و دریافت رویداد در مرورگر |
-| Nuxt و Blazor | راهنمای ادغام | آزمون مستقل ثبت نشده است |
+| Blazor Interactive Server | .NET SDK 10.0.115، ASP.NET Core 10.0.15 و Chrome روی Linux | HTML اولیه بدون JavaScript و انتقال انتخاب صفحه‌کلید به C# |
+| Nuxt، Blazor WebAssembly و Interactive Auto | در برنامه | آزمون مستقل ثبت نشده است |
 | Flutter Web | Flutter 3.50.1 و Chrome روی Linux | ساخت موفق و نمایش ProgressBar با بستهٔ 0.4.0 |
 | Flutter WebView | نمونهٔ Dart | آزمون build و دستگاه مقصد هنوز ثبت نشده است |
 | هشت کنترل بومی WCP-006f | Chrome روی Linux | FormData، اعتبارسنجی، کلیدهای جهت و Space، axe و هشت مقایسهٔ تصویری |

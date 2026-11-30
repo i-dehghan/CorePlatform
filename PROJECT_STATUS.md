@@ -104,3 +104,10 @@ Do not treat external claims of an existing MVP as proof that this repository co
 - **آزموده‌شده:** Next.js 16.4.6 و Astro 7.4.13 با بستهٔ محلی `0.4.0` ساخته شدند. چهار آزمون Chrome و پنج آزمون رگرسیون Storybook و بسته روی Linux گذشتند. HTML اولیه با JavaScript غیرفعال قابل دریافت بود و پس از فعال‌سازی، همان عنصر انتخاب کاربر را گزارش کرد. هر ۱۰ آزمون Node.js و بررسی توکن نیز موفق بودند.
 - **محیط اجرا:** پیش‌نمایش Next.js روی `6197` و Astro روی `6198` فعال‌اند. Astro در این نمونه از WASI استفاده می‌کند، چون کامپایلر بومی روی ماشین آزمون با Illegal instruction متوقف شد. Node.js هشدار آزمایشی WASI را گزارش کرد. نصب نهایی هر دو workspace صفر مورد audit گزارش کرد.
 - **در برنامه:** Nuxt، Blazor، Flutter بومی و مرورگرهای دیگر.
+
+## WCP-007d — Blazor Interactive Server
+
+- **مبنای کار:** شاخهٔ `feature/platform-mvp` و commit محلی `cc5bb73`.
+- **پیاده‌سازی‌شده:** نمونهٔ مستقل `examples/frontend/blazor/`، آماده‌سازی دارایی‌ها از بستهٔ مرورگر 0.4.0، فرمان ساخت و تنظیم Playwright. رندر اولیه از ASP.NET Core و تبادل رویداد با C# از JS interop انجام می‌شود.
+- **آزموده‌شده:** `npm run test:blazor` با .NET SDK 10.0.115، ASP.NET Core 10.0.15 و Chrome روی Linux. دو آزمون برای HTML بدون JavaScript و دو انتخاب متوالی با صفحه‌کلید موفق بودند.
+- **در برنامه:** Nuxt، Blazor WebAssembly و Interactive Auto، Flutter بومی و مرورگرهای دیگر. آمادگی تولید ارزیابی نشده است.

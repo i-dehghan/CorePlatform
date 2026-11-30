@@ -31,3 +31,5 @@ Textarea، DatePicker، InputNumber، InputColor و Slider از قالب مشت�
 نمونهٔ Angular AOT با Angular application builder و strictTemplates ساخته می‌شود. در React SSR، Node.js ابتدا light DOM را تولید می‌کند و browser همان عنصر را hydrate و سپس ثبت می‌کند.
 
 نمونهٔ Next.js با App Router و رندر پویا و نمونهٔ Astro با خروجی استاتیک ساخته می‌شوند. هردو از بستهٔ مستقل از طریق وابستگی فایل محلی استفاده می‌کنند و ثبت Custom Element را به مرورگر می‌سپارند.
+
+نمونهٔ Blazor Interactive Server از رندر اولیهٔ ASP.NET Core و JS interop استفاده می‌کند. C# دادهٔ AutoComplete را پس از رندر تعاملی به property عنصر می‌دهد و رویداد DOM را دریافت می‌کند. فرآیند ساخت نمونه، ماژول و تم را از توزیع موجود Web Components برمی‌دارد.

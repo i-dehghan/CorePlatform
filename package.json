@@ -17,7 +17,9 @@
     "build:web-components": "node scripts/build-web-components.js",
     "pretest:browser": "npm run build:web-components",
     "test:frameworks": "npm run build:web-components && npm run --prefix examples/frontend/frameworks build && playwright test --config playwright.frameworks.config.js",
-    "test:web-frameworks": "npm run build:web-components && npm run --prefix examples/frontend/next build && npm run --prefix examples/frontend/astro build && playwright test --config playwright.web-frameworks.config.js"
+    "test:web-frameworks": "npm run build:web-components && npm run --prefix examples/frontend/next build && npm run --prefix examples/frontend/astro build && playwright test --config playwright.web-frameworks.config.js",
+    "build:blazor": "npm run build:web-components && node examples/frontend/blazor/stage-assets.js && dotnet publish examples/frontend/blazor --nologo",
+    "test:blazor": "npm run build:blazor && playwright test --config playwright.blazor.config.js"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",

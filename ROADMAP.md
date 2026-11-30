@@ -23,4 +23,4 @@ Select، Checkbox و Dialog به کاتالوگ افزوده شدند. ناوب�
 
 Angular AOT و React SSR با نمونهٔ AutoComplete آزموده شدند. سازگاری SSR در frameworkهای دیگر جداگانه ثبت می‌شود.
 
-پس از ادغام Next.js و Astro، مسیر سازگاری شامل Nuxt، Blazor، Flutter بومی و مرورگرهای دیگر است.
+Next.js، Astro و Blazor Interactive Server آزموده شده‌اند. مسیر سازگاری شامل Nuxt، Blazor WebAssembly و Interactive Auto، Flutter بومی و مرورگرهای دیگر است.
