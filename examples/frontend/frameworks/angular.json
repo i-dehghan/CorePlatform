@@ -44,7 +44,8 @@
             "tsConfig": "angular-demo/tsconfig.json",
             "styles": [
               "../../../dist/web-components/theme.css",
-              "../../../apps/admin-portal/demo.css"
+              "../../../apps/admin-portal/demo.css",
+              "angular-demo/styles.css"
             ],
             "baseHref": "/examples/frontend/frameworks/dist/angular-demo/",
             "aot": true,

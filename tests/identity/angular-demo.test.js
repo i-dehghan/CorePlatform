@@ -15,7 +15,23 @@ test('opens the Angular dashboard after real OTP confirmation and changes resour
   const origin = 'http://127.0.0.1:5175'
   const demo = origin + '/examples/frontend/frameworks/dist/angular-demo/'
   const api = '/v1/demo/demo-a/'
+  const desktop = { width: 1366, height: 900 }
+  const mobile = { width: 375, height: 812 }
+  async function checkLayout(name) {
+    for (const [label, viewport] of [['desktop', desktop], ['mobile', mobile]]) {
+      await page.setViewportSize(viewport)
+      await page.evaluate(() => document.fonts.ready)
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+        name + ' must fit the ' + label + ' viewport')
+      if (process.env.WCP_DEMO_SCREENSHOTS) {
+        await page.screenshot({path: process.env.WCP_DEMO_SCREENSHOTS + '/' + name + '-' + label + '.png', fullPage: true})
+      }
+    }
+    await page.setViewportSize(desktop)
+  }
   await page.goto(demo)
+  await page.getByRole('heading', { name: 'ورود مدیر دمو' }).waitFor()
+  await checkLayout('login')
   await page.getByRole('button', { name: 'ورود با Keycloak' }).click()
   await page.locator('#username').fill('wcp-demo')
   await page.locator('#password').fill(password)
@@ -38,6 +54,7 @@ test('opens the Angular dashboard after real OTP confirmation and changes resour
     assert.equal(await page.getByRole('heading', { name: 'داشبورد کاربران' }).count(), 0)
   } finally { proceed() }
   await page.getByRole('heading', { name: 'داشبورد کاربران' }).waitFor()
+  await checkLayout('dashboard')
   const headers = { Authorization: (await verification.allHeaders()).authorization }
   const suffix = Date.now().toString(36)
   const roleResponse = await page.request.post(origin + api + 'roles', { headers, data: { name: 'نقش ' + suffix } })
