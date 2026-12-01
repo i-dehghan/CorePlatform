@@ -43,11 +43,24 @@ npm run demo-operations
 
 از ریشهٔ مخزن `npm run build:angular-demo` را اجرا کنید. در نصب تازه ابتدا `npm ci` و `npm ci --prefix examples/frontend/frameworks` لازم‌اند. سپس با اجرای پنل روی پورت ۵۱۷۵، سرویس عملیات روی ۸۱۸۳ و Keycloak روی ۸۱۸۲، [دموی Angular](http://127.0.0.1:5175/examples/frontend/frameworks/dist/angular-demo/) را باز کنید. Storybook روی ۶۰۰۶ نمونه‌های همان InputOtp و Table را نمایش می‌دهد.
 
-1. با `wcp-demo` در Keycloak وارد شوید.
-2. «دریافت کد و ورود» را بزنید. Angular کد همان challenge را از صندوق محلی می‌خواند، در InputOtp نمایش می‌دهد و به سرور برای تأیید می‌فرستد.
+1. روی «ورود با Keycloak» بزنید. نام کاربری `wcp-demo` پیش‌پر می‌شود. در صورت ذخیرهٔ قبلی رمز برای همین مبدأ، مدیر رمز مرورگر می‌تواند آن را پر کند.
+2. بعد از بازگشت از Keycloak، Angular خودکار کد همان challenge را از صندوق محلی می‌خواند، در InputOtp نمایش می‌دهد و به سرور برای تأیید می‌فرستد. دکمهٔ «دریافت کد و ورود» برای تلاش مجدد در دسترس است.
 3. کاربران Tenant را در Table ببینید. برای افزودن مجوز، نقش و شناسهٔ منبع را وارد کنید. همان مجوز از فهرست حذف می‌شود. ایجاد پروفایل و نقش از پنل دمو انجام می‌شود.
 4. با متغیر `WCP_DEMO_PASSWORD`، فرمان `npm run test:angular-demo` را اجرا کنید. برای درخواست OTP مجدد، فاصلهٔ ۳۰ ثانیهٔ سرور را رعایت کنید.
 
 این گردش‌کار برای ارائهٔ محلی است. Keycloak احراز هویت مدیر را انجام می‌دهد و OTP از صندوق همان دمو پر می‌شود.
 
 دموی Angular برای ارائه روی دسکتاپ و موبایل چیدمان جداگانه دارد و پس از ورود، تعداد کاربران، نقش‌ها و مجوزها را از دادهٔ واقعی نشان می‌دهد.
+
+### پورت‌های ارائه
+
+| بخش | پورت | داده |
+| --- | --- | --- |
+| Angular و Admin Portal | 5175 | پروکسی API مرورگر |
+| Storybook | 6006 | Sidebar، Menu، Button، InputOtp و Table |
+| Keycloak | 8182 | نشست و احراز هویت |
+| Tenant Access | 8181 | عضویت از PostgreSQL |
+| PostgreSQL | 54329 | جدول‌های subjects، tenants و memberships |
+| Demo Operations | 8183 | کاربران دمو، نقش‌ها، ACL، OTP و صندوق از SQLite محلی |
+
+برای نمایش نحوهٔ ایجاد PostgreSQL، از دستورهای Compose و migration در [راهنمای راه‌اندازی](../../README.md#postgresql-برای-عضویت-tenant) استفاده کنید. فایل migration [اینجاست](../../services/tenant-access/migrations/001-memberships.sql). SQLite سرویس عملیات هنگام شروع از مسیر `WCP_DEMO_DATABASE` باز می‌شود و به پورت جداگانه نیاز ندارد.

@@ -32,11 +32,6 @@ test('opens the Angular dashboard after real OTP confirmation and changes resour
   await page.goto(demo)
   await page.getByRole('heading', { name: 'ورود مدیر دمو' }).waitFor()
   await checkLayout('login')
-  await page.getByRole('button', { name: 'ورود با Keycloak' }).click()
-  await page.locator('#username').fill('wcp-demo')
-  await page.locator('#password').fill(password)
-  await page.locator('#kc-login').click()
-  await page.waitForURL(demo)
   const verifyUrl = url => /^\/v1\/demo\/demo-a\/otp\/[0-9a-f-]+$/.test(url.pathname)
   const request = page.waitForRequest(item => verifyUrl(new URL(item.url())))
   let proceed
@@ -45,7 +40,13 @@ test('opens the Angular dashboard after real OTP confirmation and changes resour
     await pauseVerification
     await route.continue()
   })
-  await page.getByRole('button', { name: 'دریافت کد و ورود' }).click()
+  await page.getByRole('button', { name: 'ورود با Keycloak' }).click()
+  const username = page.locator('#username')
+  await username.waitFor()
+  assert.equal(await username.inputValue(), 'wcp-demo')
+  await page.locator('#password').fill(password)
+  await page.locator('#kc-login').click()
+  await page.waitForURL(demo)
   const verification = await request
   const { code } = verification.postDataJSON()
   try {
@@ -55,6 +56,11 @@ test('opens the Angular dashboard after real OTP confirmation and changes resour
   } finally { proceed() }
   await page.getByRole('heading', { name: 'داشبورد کاربران' }).waitFor()
   await checkLayout('dashboard')
+  const rail = page.locator('wcp-sidebar')
+  const table = page.locator('wcp-table')
+  assert.ok((await rail.boundingBox()).x > (await table.boundingBox()).x)
+  await rail.getByRole('link', { name: 'دسترسی منابع' }).click()
+  assert.equal(new URL(page.url()).hash, '#access')
   const headers = { Authorization: (await verification.allHeaders()).authorization }
   const suffix = Date.now().toString(36)
   const roleResponse = await page.request.post(origin + api + 'roles', { headers, data: { name: 'نقش ' + suffix } })

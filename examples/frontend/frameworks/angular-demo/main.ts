@@ -3,6 +3,9 @@ import { bootstrapApplication } from '@angular/platform-browser'
 import { UserManager } from 'oidc-client-ts'
 import '@webnegah/web-components/input-otp'
 import '@webnegah/web-components/table'
+import '@webnegah/web-components/sidebar'
+import '@webnegah/web-components/menu'
+import '@webnegah/web-components/button'
 
 type User = { id: string; name: string; roleId: string; active: boolean }
 type Role = { id: string; name: string }
@@ -44,9 +47,13 @@ class Demo {
       this.stage.set('login')
       this.code.set('')
     })
+    const autoVerify = location.hash === '#verify'
+    if (autoVerify) history.replaceState(null, '', location.pathname + location.search)
     void this.run(async () => {
       const user = await manager.getUser()
       this.stage.set(user && !user.expired ? 'otp' : 'login')
+    }).then(() => {
+      if (autoVerify && this.stage() === 'otp') this.authenticate()
     })
   }
 
@@ -55,7 +62,7 @@ class Demo {
   }
 
   login(): void {
-    void this.run(() => manager.signinRedirect({ state: 'angular-demo' }))
+    void this.run(() => manager.signinRedirect({ state: 'angular-demo', login_hint: 'wcp-demo' }))
   }
 
   logout(): void {

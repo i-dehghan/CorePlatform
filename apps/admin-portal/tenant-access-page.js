@@ -86,7 +86,7 @@ if (params.has('state') && (params.has('code') || params.has('error'))) {
     const user = await manager.signinRedirectCallback()
     renderSession(user)
     if (user.state === 'angular-demo') {
-      location.replace('/examples/frontend/frameworks/dist/angular-demo/')
+      location.replace('/examples/frontend/frameworks/dist/angular-demo/#verify')
     }
   } catch {
     renderSession(null)
