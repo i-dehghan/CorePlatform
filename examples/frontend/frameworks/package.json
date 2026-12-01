@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "build": "vite build && ng build angular-aot",
-    "preview": "vite preview --host 127.0.0.1 --port 6195 --strictPort"
+    "preview": "vite preview --host 127.0.0.1 --port 6195 --strictPort",
+    "build:demo": "ng build angular-demo"
   },
   "dependencies": {
     "@angular/common": "^21.2.26",

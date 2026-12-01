@@ -38,3 +38,14 @@ npm run demo-operations
 `npm test` مسیر HTTP، دسترسی JWT، پایداری، مصرف یک‌باره و محدودیت‌های OTP را اجرا می‌کند. برای آزمون مرورگری، پس از راه‌اندازی پنل، Keycloak و سرویس عملیات، `npm run test:demo-operations` را با متغیر محیطی `WCP_DEMO_PASSWORD` اجرا کنید.
 
 فونت نصب‌شدهٔ B Yekan در اولویت است. در صورت نبود آن، پنل نسخهٔ Yekan دارای مجوز OFL را بارگیری می‌کند. مجوز همراه فایل فونت آمده است. [منبع فونت](https://github.com/DediData/Yekan-Font)
+
+## دموی Angular
+
+از ریشهٔ مخزن `npm run build:angular-demo` را اجرا کنید. در نصب تازه ابتدا `npm ci` و `npm ci --prefix examples/frontend/frameworks` لازم‌اند. سپس با اجرای پنل روی پورت ۵۱۷۵، سرویس عملیات روی ۸۱۸۳ و Keycloak روی ۸۱۸۲، [دموی Angular](http://127.0.0.1:5175/examples/frontend/frameworks/dist/angular-demo/) را باز کنید. Storybook روی ۶۰۰۶ نمونه‌های همان InputOtp و Table را نمایش می‌دهد.
+
+1. با `wcp-demo` در Keycloak وارد شوید.
+2. «دریافت کد و ورود» را بزنید. Angular کد همان challenge را از صندوق محلی می‌خواند، در InputOtp نمایش می‌دهد و به سرور برای تأیید می‌فرستد.
+3. کاربران Tenant را در Table ببینید. برای افزودن مجوز، نقش و شناسهٔ منبع را وارد کنید. همان مجوز از فهرست حذف می‌شود. ایجاد پروفایل و نقش از پنل دمو انجام می‌شود.
+4. با متغیر `WCP_DEMO_PASSWORD`، فرمان `npm run test:angular-demo` را اجرا کنید. برای درخواست OTP مجدد، فاصلهٔ ۳۰ ثانیهٔ سرور را رعایت کنید.
+
+این گردش‌کار برای ارائهٔ محلی است. Keycloak احراز هویت مدیر را انجام می‌دهد و OTP از صندوق همان دمو پر می‌شود.

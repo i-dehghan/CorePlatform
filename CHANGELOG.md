@@ -24,3 +24,4 @@
 - WCP-007f: نمونهٔ مستقل Blazor WebAssembly، lockfile NuGet و آزمون بارگیری runtime و دریافت انتخاب AutoComplete در C#.
 - WCP-008a: کاتالوگ تعاملی API و مسیر دموی پنل برای درخواست Status، مستندات OpenAPI و ورود و کنترل عضویت Tenant.
 - WCP-008b: سرویس و پنل کاربران، نقش‌ها، ACL، OTP و ایمیل با صندوق تحویل محلی، قرارداد OpenAPI و قلم فارسی Yekan.
+- WCP-008c: پروژهٔ Angular AOT با InputOtp و Table، تأیید خودکار OTP محلی و داشبورد کاربران و ACL.

@@ -10,18 +10,58 @@
         "build": {
           "builder": "@angular/build:application",
           "options": {
-            "outputPath": { "base": "dist/angular-aot", "browser": "" },
+            "outputPath": {
+              "base": "dist/angular-aot",
+              "browser": ""
+            },
             "index": "angular-aot/index.html",
             "browser": "angular-aot/main.ts",
             "tsConfig": "angular-aot/tsconfig.json",
-            "styles": ["../../../dist/web-components/theme.css"],
+            "styles": [
+              "../../../dist/web-components/theme.css"
+            ],
             "baseHref": "/angular-aot/",
             "aot": true,
             "optimization": true
           }
         }
       }
+    },
+    "angular-demo": {
+      "projectType": "application",
+      "root": "angular-demo",
+      "sourceRoot": "angular-demo",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "outputPath": {
+              "base": "dist/angular-demo",
+              "browser": ""
+            },
+            "index": "angular-demo/index.html",
+            "browser": "angular-demo/main.ts",
+            "tsConfig": "angular-demo/tsconfig.json",
+            "styles": [
+              "../../../dist/web-components/theme.css",
+              "../../../apps/admin-portal/demo.css"
+            ],
+            "baseHref": "/examples/frontend/frameworks/dist/angular-demo/",
+            "aot": true,
+            "optimization": {
+              "scripts": true,
+              "styles": {
+                "minify": true,
+                "inlineCritical": false
+              },
+              "fonts": false
+            }
+          }
+        }
+      }
     }
   },
-  "cli": { "analytics": false }
+  "cli": {
+    "analytics": false
+  }
 }

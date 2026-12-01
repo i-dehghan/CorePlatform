@@ -24,7 +24,9 @@
     "test:blazor-wasm": "npm run build:blazor-wasm && playwright test --config playwright.blazor-wasm.config.js",
     "preview:blazor-wasm": "node tests/browser/serve-storybook.js examples/frontend/blazor-wasm/bin/Release/net10.0/publish/wwwroot 6201",
     "demo-operations": "node services/demo-operations/server.js",
-    "test:demo-operations": "node --test tests/identity/demo-operations.test.js"
+    "test:demo-operations": "node --test tests/identity/demo-operations.test.js",
+    "build:angular-demo": "npm run build:web-components && npm run --prefix examples/frontend/frameworks build:demo",
+    "test:angular-demo": "npm run build:angular-demo && node --test tests/identity/angular-demo.test.js"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",

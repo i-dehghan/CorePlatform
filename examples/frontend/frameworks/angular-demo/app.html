@@ -1,0 +1,57 @@
+<main>
+  <nav aria-label="راهنمای دمو">
+    <a href="/apps/admin-portal/api-catalog.html">کاتالوگ API</a>
+    <a href="/apps/admin-portal/tenant-access.html">مدیریت پروفایل و نقش</a>
+    <a href="http://127.0.0.1:6006/">Storybook</a>
+  </nav>
+  <header><h1>دموی Angular وب‌نگاه</h1></header>
+  @if (error()) { <p role="alert">{{ error() }}</p> }
+  @if (stage() === 'loading') { <p role="status">در حال بررسی نشست…</p> }
+  @if (stage() === 'login') {
+    <section>
+      <h2>ورود مدیر دمو</h2>
+      <button type="button" [disabled]="busy()" (click)="login()">ورود با Keycloak</button>
+    </section>
+  }
+  @if (stage() === 'otp') {
+    <section>
+      <h2>ورود آزمایشی با OTP</h2>
+      <p>کد از صندوق محلی خوانده و خودکار تأیید می‌شود.</p>
+      <wcp-input-otp>
+        <label for="otp-code">کد یک‌بارمصرف</label>
+        <input id="otp-code" [value]="code()" inputmode="numeric" dir="ltr" readonly>
+      </wcp-input-otp>
+      <button type="button" [disabled]="busy()" (click)="authenticate()">دریافت کد و ورود</button>
+      <p role="status">{{ progress() }}</p>
+    </section>
+  }
+  @if (stage() === 'dashboard') {
+    <div class="catalog">
+      <section>
+        <h2>داشبورد کاربران</h2>
+        <button type="button" (click)="reload()" [disabled]="busy()">به‌روزرسانی</button>
+        <wcp-table [columns]="columns" [rows]="rows()" lang="fa"><span slot="caption">کاربران Tenant</span></wcp-table>
+      </section>
+      <section>
+        <h2>ACL منابع</h2>
+        <form (submit)="addGrant($event, role.value, resource.value)">
+          <label for="role">نقش</label>
+          <select #role id="role" required>
+            @for (item of roles(); track item.id) { <option [value]="item.id">{{ item.name }}</option> }
+          </select>
+          <label for="resource">شناسهٔ منبع</label>
+          <input #resource id="resource" dir="ltr" required maxlength="63" pattern="[a-z0-9][a-z0-9\-]{0,62}">
+          <button type="submit" [disabled]="busy() || !roles().length">افزودن مجوز</button>
+        </form>
+        <ul aria-label="مجوزهای منابع">
+          @for (grant of grants(); track grant.id) {
+            <li>{{ roleName(grant.roleId) }} — <bdi>{{ grant.resource }}</bdi>
+              <button type="button" [disabled]="busy()" (click)="removeGrant(grant.id)">حذف مجوز</button>
+            </li>
+          } @empty { <li>مجوزی ثبت نشده است.</li> }
+        </ul>
+      </section>
+    </div>
+    <button type="button" (click)="logout()" [disabled]="busy()">خروج</button>
+  }
+</main>

@@ -83,7 +83,11 @@ mountOperations(operations, () => manager.getUser())
 const params = new URLSearchParams(location.search)
 if (params.has('state') && (params.has('code') || params.has('error'))) {
   try {
-    renderSession(await manager.signinRedirectCallback())
+    const user = await manager.signinRedirectCallback()
+    renderSession(user)
+    if (user.state === 'angular-demo') {
+      location.replace('/examples/frontend/frameworks/dist/angular-demo/')
+    }
   } catch {
     renderSession(null)
     result.textContent = 'ورود تکمیل نشد.'

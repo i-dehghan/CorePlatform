@@ -34,3 +34,4 @@
 | کاتالوگ WCP-006h | Chrome روی Linux، بستهٔ 0.4.0 | ثبت ۵۵ عنصر بیرون از Storybook، رندر RTL و تم تاریک، رفتارهای اصلی و آزمون هدفمند axe |
 | کاتالوگ API و پنل دمو | Chrome روی Linux، Keycloak و PostgreSQL محلی | اجرای HTTP، دریافت OpenAPI، ورود و خروج و پاسخ‌های ۲۰۰ و ۴۰۳ عضویت Tenant |
 | عملیات دموی مدیر | Node.js 24 و Chrome روی Linux، Keycloak محلی، SQLite | گردش‌کار پروفایل، نقش، ACL، OTP، صندوق ایمیل با Yekan فارسی و RTL |
+| دموی Angular AOT | Angular 21 و Chrome روی Linux، Keycloak و Demo Operations محلی | InputOtp، Table، ورود با OTP دمو و درخواست‌های واقعی ACL |
