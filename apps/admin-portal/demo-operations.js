@@ -1,5 +1,3 @@
-import contract from '../../packages/contracts/demo-operations.openapi.json'
-
 const tenant = import.meta.env.VITE_WCP_DEMO_TENANT ?? 'demo-a'
 const api = '/v1/demo/' + encodeURIComponent(tenant)
 
@@ -201,14 +199,5 @@ export function mountOperations(root, getUser) {
         }
       })
     }
-  }
-}
-
-export function renderOperationsCatalog(root) {
-  for (const [path, methods] of Object.entries(contract.paths)) {
-    const entry = element('li')
-    const command = element('code', Object.keys(methods).map(method => method.toUpperCase()).join(' / ') + ' ' + path)
-    entry.append(command)
-    root.append(entry)
   }
 }

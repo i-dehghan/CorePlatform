@@ -6,54 +6,44 @@
   <meta name="referrer" content="no-referrer">
   <title>کاتالوگ API | WebNegah</title>
   <link rel="stylesheet" href="./demo.css">
+  <link rel="stylesheet" href="./api-catalog.css">
 </head>
 <body>
-  <main>
-    <nav aria-label="مسیرهای دمو"><a href="./tenant-access.html">پنل دمو</a> <a href="./">وضعیت سرویس</a></nav>
-    <header>
-      <h1>کاتالوگ API پلتفرم WebNegah</h1>
-      <p>قرارداد، نمونهٔ درخواست و اجرای زندهٔ سرویس‌ها در محیط دمو</p>
-    </header>
-    <div class="catalog">
-      <section>
-        <h2>ورود و خروج</h2>
-        <p>ورود از طریق Keycloak با OpenID Connect و Authorization Code + PKCE انجام می‌شود.</p>
-        <ul dir="ltr">
-          <li><code>GET authorization_endpoint</code></li>
-          <li><code>POST token_endpoint</code></li>
-          <li><code>GET end_session_endpoint</code></li>
-        </ul>
-        <a id="discovery">سند OIDC Discovery</a>
-        <a href="./tenant-access.html">اجرای ورود و خروج</a>
-      </section>
-      <section>
-        <h2>نقش عضویت و کنترل دسترسی Tenant</h2>
-        <p>سرویس برای کاربر احرازشده نقش عضویت را برمی‌گرداند و Tenant دیگر را رد می‌کند.</p>
-        <pre dir="ltr"><code id="membership-request"></code></pre>
-        <p><bdi>200</bdi> عضویت معتبر، <bdi>401</bdi> توکن نامعتبر، <bdi>403</bdi> عدم عضویت</p>
-        <a href="../../packages/contracts/tenant-access.openapi.json">قرارداد OpenAPI عضویت</a>
-        <a href="./tenant-access.html#membership-form">آزمون عضویت در پنل</a>
-      </section>
-      <section>
-        <h2>وضعیت سرویس</h2>
-        <pre dir="ltr"><code id="status-request"></code></pre>
+  <header class="catalog-header">
+    <div class="catalog-wrap top">
+      <a class="wordmark" href="#getServiceStatus"><span aria-hidden="true">و</span> وب‌نگاه <small>مرجع API</small></a>
+      <nav aria-label="مسیرهای دمو">
+        <a href="./tenant-access.html">پنل دمو</a>
+        <a href="/examples/frontend/frameworks/dist/angular-demo/">دموی Angular</a>
+        <a href="http://127.0.0.1:6006/">Storybook</a>
+      </nav>
+    </div>
+  </header>
+  <main class="catalog-wrap api-layout">
+    <aside class="api-rail">
+      <label for="api-search">جست‌وجوی عملیات</label>
+      <input id="api-search" type="search" placeholder="نام، مسیر یا متد">
+      <nav id="operations-nav" aria-label="عملیات API"></nav>
+    </aside>
+    <div class="api-content">
+      <div class="api-hero">
+        <h1>کاتالوگ API پلتفرم WebNegah</h1>
+        <p>عملیات را انتخاب کنید و ورودی‌ها، نمونهٔ درخواست، ساختار پاسخ و خطاهای آن را ببینید.</p>
+      </div>
+      <article id="operation" aria-labelledby="operation-title"></article>
+      <footer class="contract-links" aria-label="قراردادهای API">
         <a href="../../packages/contracts/service-status.openapi.json">قرارداد OpenAPI وضعیت</a>
-        <button type="button" id="run-status">اجرای درخواست وضعیت</button>
-        <pre dir="ltr"><output id="status-response" aria-label="پاسخ درخواست وضعیت" aria-live="polite"></output></pre>
-      </section>
-      <section>
-        <h2>عملیات مدیریت و تحویل پیام</h2>
-        <p>عملیات مدیریتی با access token مدیر Tenant اجرا می‌شوند. ایمیل و OTP در صندوق تحویل محلی دیده می‌شوند.</p>
+        <a href="../../packages/contracts/tenant-access.openapi.json">قرارداد OpenAPI عضویت</a>
         <a href="../../packages/contracts/demo-operations.openapi.json">قرارداد OpenAPI عملیات دمو</a>
-        <a href="./tenant-access.html#demo-operations">اجرای عملیات در پنل</a>
-        <pre dir="ltr"><code id="otp-request"></code></pre>
-        <details>
-          <summary>مسیرهای کاربران، نقش‌ها، ACL، OTP و ایمیل</summary>
-          <ul id="operations-endpoints" dir="ltr"></ul>
-        </details>
-      </section>
+      </footer>
     </div>
   </main>
+  <template id="live-status">
+    <div class="live-status">
+      <button type="button" class="solid" id="run-status">اجرای درخواست وضعیت</button>
+      <pre dir="ltr"><output id="status-response" aria-label="پاسخ درخواست وضعیت" aria-live="polite"></output></pre>
+    </div>
+  </template>
   <script type="module" src="./api-catalog.js"></script>
 </body>
 </html>

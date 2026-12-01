@@ -22,6 +22,17 @@ test('logs in with Keycloak, enforces Tenant boundaries, and signs out', async t
     assert.equal(response.ok(), true)
     assert.equal((await response.json()).openapi, '3.1.0')
   }
+  await page.getByRole('searchbox', { name: 'جست‌وجوی عملیات' }).fill('verifyOtp')
+  await page.getByRole('link', { name: /تأیید OTP/ }).click()
+  assert.equal(new URL(page.url()).hash, '#verifyOtp')
+  await page.getByRole('heading', { name: 'تأیید OTP' }).waitFor()
+  await page.locator('#operation').getByRole('cell', { name: 'challengeId', exact: true }).waitFor()
+  await page.locator('#operation').getByRole('cell', { name: '422', exact: true }).waitFor()
+  await page.locator('#operation').getByRole('cell', { name: 'verified', exact: true }).waitFor()
+  for (const width of [375, 1366]) {
+    await page.setViewportSize({ width, height: 900 })
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))
+  }
   await page.getByRole('link', { name: 'پنل دمو', exact: true }).click()
   await page.getByRole('button', { name: 'ورود' }).click()
   await page.waitForURL(url => url.pathname.endsWith('/protocol/openid-connect/auth'))
