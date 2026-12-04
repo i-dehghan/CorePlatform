@@ -1,0 +1,751 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "WCP Demo Operations",
+    "version": "0.1.0",
+    "description": "Loopback development service. Operations require the configured administrator unless explicitly stated. Delivery is to the demo inbox."
+  },
+  "security": [{"bearerAuth": []}],
+  "paths": {
+    "/v1/demo/{tenant}/roles": {
+      "get": {
+        "operationId": "listRoles",
+        "parameters": [{"$ref": "#/components/parameters/Tenant"}],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["id", "name"],
+                    "properties": {
+                      "id": {"type": "string", "format": "uuid"},
+                      "name": {"type": "string", "minLength": 1, "maxLength": 80}
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {"$ref": "#/components/responses/Unauthorized"},
+          "403": {"$ref": "#/components/responses/Forbidden"},
+          "404": {"$ref": "#/components/responses/NotFound"},
+          "503": {"$ref": "#/components/responses/IdentityUnavailable"}
+        }
+      },
+      "post": {
+        "operationId": "createRoles",
+        "parameters": [{"$ref": "#/components/parameters/Tenant"}],
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["id", "name"],
+                  "properties": {
+                    "id": {"type": "string", "format": "uuid"},
+                    "name": {"type": "string", "minLength": 1, "maxLength": 80}
+                  }
+                }
+              }
+            }
+          },
+          "401": {"$ref": "#/components/responses/Unauthorized"},
+          "403": {"$ref": "#/components/responses/Forbidden"},
+          "404": {"$ref": "#/components/responses/NotFound"},
+          "503": {"$ref": "#/components/responses/IdentityUnavailable"},
+          "400": {
+            "description": "Invalid input",
+            "content": {"application/problem+json": {"schema": {"$ref": "#/components/schemas/Problem"}}}
+          },
+          "409": {
+            "description": "Duplicate or capacity reached",
+            "content": {"application/problem+json": {"schema": {"$ref": "#/components/schemas/Problem"}}}
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["name"],
+                "properties": {"name": {"type": "string", "minLength": 1, "maxLength": 80}}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/demo/{tenant}/roles/{recordId}": {
+      "put": {
+        "operationId": "updateRoles",
+        "parameters": [
+          {"$ref": "#/components/parameters/Tenant"},
+          {"name": "recordId", "in": "path", "required": true, "schema": {"type": "string", "format": "uuid"}}
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["id", "name"],
+                  "properties": {
+                    "id": {"type": "string", "format": "uuid"},
+                    "name": {"type": "string", "minLength": 1, "maxLength": 80}
+                  }
+                }
+              }
+            }
+          },
+          "401": {"$ref": "#/components/responses/Unauthorized"},
+          "403": {"$ref": "#/components/responses/Forbidden"},
+          "404": {"$ref": "#/components/responses/NotFound"},
+          "503": {"$ref": "#/components/responses/IdentityUnavailable"},
+          "400": {
+            "description": "Invalid input",
+            "content": {"application/problem+json": {"schema": {"$ref": "#/components/schemas/Problem"}}}
+          },
+          "409": {
+            "description": "Duplicate",
+            "content": {"application/problem+json": {"schema": {"$ref": "#/components/schemas/Problem"}}}
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["name"],
+                "properties": {"name": {"type": "string", "minLength": 1, "maxLength": 80}}
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteRoles",
+        "parameters": [
+          {"$ref": "#/components/parameters/Tenant"},
+          {"name": "recordId", "in": "path", "required": true, "schema": {"type": "string", "format": "uuid"}}
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {"type": "object", "required": ["deleted"], "properties": {"deleted": {"type": "boolean"}}}
+              }
+            }
+          },
+          "401": {"$ref": "#/components/responses/Unauthorized"},
+          "403": {"$ref": "#/components/responses/Forbidden"},
+          "404": {"$ref": "#/components/responses/NotFound"},
+          "503": {"$ref": "#/components/responses/IdentityUnavailable"},
+          "409": {
+            "description": "Role is still in use",
+            "content": {"application/problem+json": {"schema": {"$ref": "#/components/schemas/Problem"}}}
+          }
+        }
+      }
+    },
+    "/v1/demo/{tenant}/users": {
+      "get": {
+        "operationId": "listUsers",
+        "parameters": [{"$ref": "#/components/parameters/Tenant"}],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["id", "subject", "name", "active", "roleId"],
+                    "properties": {
+                      "id": {"type": "string", "format": "uuid"},
+                      "subject": {"type": "string", "pattern": "^[A-Za-z0-9_.:@-]{1,128}$"},
+                      "name": {"type": "string", "minLength": 1, "maxLength": 80},
+                      "active": {"type": "boolean"},
+                      "roleId": {"type": "string", "format": "uuid"}
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {"$ref": "#/components/responses/Unauthorized"},
+          "403": {"$ref": "#/components/responses/Forbidden"},
+          "404": {"$ref": "#/components/responses/NotFound"},
+          "503": {"$ref": "#/components/responses/IdentityUnavailable"}
+        }
+      },
+      "post": {
+        "operationId": "createUsers",
+        "parameters": [{"$ref": "#/components/parameters/Tenant"}],
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["id", "subject", "name", "active", "roleId"],
+                  "properties": {
+                    "id": {"type": "string", "format": "uuid"},
+                    "subject": {"type": "string", "pattern": "^[A-Za-z0-9_.:@-]{1,128}$"},
+                    "name": {"type": "string", "minLength": 1, "maxLength": 80},
+                    "active": {"type": "boolean"},
+                    "roleId": {"type": "string", "format": "uuid"}
+                  }
+                }
+              }
+            }
+          },
+          "401": {"$ref": "#/components/responses/Unauthorized"},
+          "403": {"$ref": "#/components/responses/Forbidden"},
+          "404": {"$ref": "#/components/responses/NotFound"},
+          "503": {"$ref": "#/components/responses/IdentityUnavailable"},
+          "400": {
+            "description": "Invalid input",
+            "content": {"application/problem+json": {"schema": {"$ref": "#/components/schemas/Problem"}}}
+          },
+          "409": {
+            "description": "Duplicate or capacity reached",
+            "content": {"application/problem+json": {"schema": {"$ref": "#/components/schemas/Problem"}}}
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["subject", "name", "active", "roleId"],
+                "properties": {
+                  "subject": {"type": "string", "pattern": "^[A-Za-z0-9_.:@-]{1,128}$"},
+                  "name": {"type": "string", "minLength": 1, "maxLength": 80},
+                  "active": {"type": "boolean"},
+                  "roleId": {"type": "string", "format": "uuid"}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/demo/{tenant}/users/{recordId}": {
+      "put": {
+        "operationId": "updateUsers",
+        "parameters": [
+          {"$ref": "#/components/parameters/Tenant"},
+          {"name": "recordId", "in": "path", "required": true, "schema": {"type": "string", "format": "uuid"}}
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["id", "subject", "name", "active", "roleId"],
+                  "properties": {
+                    "id": {"type": "string", "format": "uuid"},
+                    "subject": {"type": "string", "pattern": "^[A-Za-z0-9_.:@-]{1,128}$"},
+                    "name": {"type": "string", "minLength": 1, "maxLength": 80},
+                    "active": {"type": "boolean"},
+                    "roleId": {"type": "string", "format": "uuid"}
+                  }
+                }
+              }
+            }
+          },
+          "401": {"$ref": "#/components/responses/Unauthorized"},
+          "403": {"$ref": "#/components/responses/Forbidden"},
+          "404": {"$ref": "#/components/responses/NotFound"},
+          "503": {"$ref": "#/components/responses/IdentityUnavailable"},
+          "400": {
+            "description": "Invalid input",
+            "content": {"application/problem+json": {"schema": {"$ref": "#/components/schemas/Problem"}}}
+          },
+          "409": {
+            "description": "Duplicate",
+            "content": {"application/problem+json": {"schema": {"$ref": "#/components/schemas/Problem"}}}
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["subject", "name", "active", "roleId"],
+                "properties": {
+                  "subject": {"type": "string", "pattern": "^[A-Za-z0-9_.:@-]{1,128}$"},
+                  "name": {"type": "string", "minLength": 1, "maxLength": 80},
+                  "active": {"type": "boolean"},
+                  "roleId": {"type": "string", "format": "uuid"}
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteUsers",
+        "parameters": [
+          {"$ref": "#/components/parameters/Tenant"},
+          {"name": "recordId", "in": "path", "required": true, "schema": {"type": "string", "format": "uuid"}}
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {"type": "object", "required": ["deleted"], "properties": {"deleted": {"type": "boolean"}}}
+              }
+            }
+          },
+          "401": {"$ref": "#/components/responses/Unauthorized"},
+          "403": {"$ref": "#/components/responses/Forbidden"},
+          "404": {"$ref": "#/components/responses/NotFound"},
+          "503": {"$ref": "#/components/responses/IdentityUnavailable"},
+          "409": {
+            "description": "Role is still in use",
+            "content": {"application/problem+json": {"schema": {"$ref": "#/components/schemas/Problem"}}}
+          }
+        }
+      }
+    },
+    "/v1/demo/{tenant}/grants": {
+      "get": {
+        "operationId": "listGrants",
+        "parameters": [{"$ref": "#/components/parameters/Tenant"}],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["id", "resource", "roleId"],
+                    "properties": {
+                      "id": {"type": "string", "format": "uuid"},
+                      "resource": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"},
+                      "roleId": {"type": "string", "format": "uuid"}
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {"$ref": "#/components/responses/Unauthorized"},
+          "403": {"$ref": "#/components/responses/Forbidden"},
+          "404": {"$ref": "#/components/responses/NotFound"},
+          "503": {"$ref": "#/components/responses/IdentityUnavailable"}
+        }
+      },
+      "post": {
+        "operationId": "createGrants",
+        "parameters": [{"$ref": "#/components/parameters/Tenant"}],
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["id", "resource", "roleId"],
+                  "properties": {
+                    "id": {"type": "string", "format": "uuid"},
+                    "resource": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"},
+                    "roleId": {"type": "string", "format": "uuid"}
+                  }
+                }
+              }
+            }
+          },
+          "401": {"$ref": "#/components/responses/Unauthorized"},
+          "403": {"$ref": "#/components/responses/Forbidden"},
+          "404": {"$ref": "#/components/responses/NotFound"},
+          "503": {"$ref": "#/components/responses/IdentityUnavailable"},
+          "400": {
+            "description": "Invalid input",
+            "content": {"application/problem+json": {"schema": {"$ref": "#/components/schemas/Problem"}}}
+          },
+          "409": {
+            "description": "Duplicate or capacity reached",
+            "content": {"application/problem+json": {"schema": {"$ref": "#/components/schemas/Problem"}}}
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["resource", "roleId"],
+                "properties": {
+                  "resource": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"},
+                  "roleId": {"type": "string", "format": "uuid"}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/demo/{tenant}/grants/{recordId}": {
+      "delete": {
+        "operationId": "deleteGrants",
+        "parameters": [
+          {"$ref": "#/components/parameters/Tenant"},
+          {"name": "recordId", "in": "path", "required": true, "schema": {"type": "string", "format": "uuid"}}
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {"type": "object", "required": ["deleted"], "properties": {"deleted": {"type": "boolean"}}}
+              }
+            }
+          },
+          "401": {"$ref": "#/components/responses/Unauthorized"},
+          "403": {"$ref": "#/components/responses/Forbidden"},
+          "404": {"$ref": "#/components/responses/NotFound"},
+          "503": {"$ref": "#/components/responses/IdentityUnavailable"},
+          "409": {
+            "description": "Role is still in use",
+            "content": {"application/problem+json": {"schema": {"$ref": "#/components/schemas/Problem"}}}
+          }
+        }
+      }
+    },
+    "/v1/demo/{tenant}/resources/{resource}": {
+      "get": {
+        "operationId": "readResource",
+        "parameters": [
+          {"$ref": "#/components/parameters/Tenant"},
+          {
+            "name": "resource",
+            "in": "path",
+            "required": true,
+            "schema": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["tenant", "resource", "allowed"],
+                  "properties": {
+                    "tenant": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"},
+                    "resource": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"},
+                    "allowed": {"type": "boolean"}
+                  }
+                }
+              }
+            }
+          },
+          "401": {"$ref": "#/components/responses/Unauthorized"},
+          "403": {"$ref": "#/components/responses/Forbidden"},
+          "404": {"$ref": "#/components/responses/NotFound"},
+          "503": {"$ref": "#/components/responses/IdentityUnavailable"}
+        }
+      }
+    },
+    "/v1/demo/{tenant}/decisions": {
+      "post": {
+        "operationId": "previewResourceAccess",
+        "parameters": [{"$ref": "#/components/parameters/Tenant"}],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["subject", "resource", "allowed"],
+                  "properties": {
+                    "subject": {"type": "string", "pattern": "^[A-Za-z0-9_.:@-]{1,128}$"},
+                    "resource": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"},
+                    "allowed": {"type": "boolean"}
+                  }
+                }
+              }
+            }
+          },
+          "401": {"$ref": "#/components/responses/Unauthorized"},
+          "403": {"$ref": "#/components/responses/Forbidden"},
+          "404": {"$ref": "#/components/responses/NotFound"},
+          "503": {"$ref": "#/components/responses/IdentityUnavailable"},
+          "400": {
+            "description": "Invalid input",
+            "content": {"application/problem+json": {"schema": {"$ref": "#/components/schemas/Problem"}}}
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["subject", "resource"],
+                "properties": {
+                  "subject": {"type": "string", "pattern": "^[A-Za-z0-9_.:@-]{1,128}$"},
+                  "resource": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/demo/{tenant}/otp": {
+      "post": {
+        "operationId": "issueOtp",
+        "parameters": [{"$ref": "#/components/parameters/Tenant"}],
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["challengeId", "expiresAt"],
+                  "properties": {
+                    "challengeId": {"type": "string", "format": "uuid"},
+                    "expiresAt": {"type": "string", "format": "date-time"}
+                  }
+                }
+              }
+            }
+          },
+          "401": {"$ref": "#/components/responses/Unauthorized"},
+          "403": {"$ref": "#/components/responses/Forbidden"},
+          "404": {"$ref": "#/components/responses/NotFound"},
+          "503": {"$ref": "#/components/responses/IdentityUnavailable"},
+          "400": {
+            "description": "Invalid address",
+            "content": {"application/problem+json": {"schema": {"$ref": "#/components/schemas/Problem"}}}
+          },
+          "429": {
+            "description": "Resend cooldown",
+            "content": {"application/problem+json": {"schema": {"$ref": "#/components/schemas/Problem"}}}
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["to"],
+                "properties": {
+                  "to": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._+-]{0,62}@[eE][xX][aA][mM][pP][lL][eE]\\.[tT][eE][sS][tT]$"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/demo/{tenant}/otp/{challengeId}": {
+      "post": {
+        "operationId": "verifyOtp",
+        "parameters": [
+          {"$ref": "#/components/parameters/Tenant"},
+          {
+            "name": "challengeId",
+            "in": "path",
+            "required": true,
+            "schema": {"type": "string", "format": "uuid"}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {"type": "object", "required": ["verified"], "properties": {"verified": {"type": "boolean"}}}
+              }
+            }
+          },
+          "401": {"$ref": "#/components/responses/Unauthorized"},
+          "403": {"$ref": "#/components/responses/Forbidden"},
+          "404": {"$ref": "#/components/responses/NotFound"},
+          "503": {"$ref": "#/components/responses/IdentityUnavailable"},
+          "400": {
+            "description": "Malformed code",
+            "content": {"application/problem+json": {"schema": {"$ref": "#/components/schemas/Problem"}}}
+          },
+          "409": {
+            "description": "Challenge unavailable",
+            "content": {"application/problem+json": {"schema": {"$ref": "#/components/schemas/Problem"}}}
+          },
+          "422": {
+            "description": "Incorrect code",
+            "content": {"application/problem+json": {"schema": {"$ref": "#/components/schemas/Problem"}}}
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["code"],
+                "properties": {"code": {"type": "string", "pattern": "^[0-9]{6}$"}}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/demo/{tenant}/emails": {
+      "post": {
+        "operationId": "sendDemoEmail",
+        "parameters": [{"$ref": "#/components/parameters/Tenant"}],
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["id", "status"],
+                  "properties": {
+                    "id": {"type": "string", "format": "uuid"},
+                    "status": {"type": "string", "const": "delivered_to_demo_inbox"}
+                  }
+                }
+              }
+            }
+          },
+          "401": {"$ref": "#/components/responses/Unauthorized"},
+          "403": {"$ref": "#/components/responses/Forbidden"},
+          "404": {"$ref": "#/components/responses/NotFound"},
+          "503": {"$ref": "#/components/responses/IdentityUnavailable"},
+          "400": {
+            "description": "Invalid message",
+            "content": {"application/problem+json": {"schema": {"$ref": "#/components/schemas/Problem"}}}
+          },
+          "429": {
+            "description": "Inbox capacity reached",
+            "content": {"application/problem+json": {"schema": {"$ref": "#/components/schemas/Problem"}}}
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["to", "subject", "body"],
+                "properties": {
+                  "to": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._+-]{0,62}@[eE][xX][aA][mM][pP][lL][eE]\\.[tT][eE][sS][tT]$"
+                  },
+                  "subject": {"type": "string", "minLength": 1, "maxLength": 120},
+                  "body": {"type": "string", "minLength": 1, "maxLength": 2000}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/demo/{tenant}/inbox": {
+      "get": {
+        "operationId": "listDemoInbox",
+        "parameters": [{"$ref": "#/components/parameters/Tenant"}],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["id", "kind", "to", "subject", "body", "expiresAt"],
+                    "properties": {
+                      "id": {"type": "string", "format": "uuid"},
+                      "kind": {"type": "string", "enum": ["email", "otp"]},
+                      "to": {
+                        "type": "string",
+                        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._+-]{0,62}@[eE][xX][aA][mM][pP][lL][eE]\\.[tT][eE][sS][tT]$"
+                      },
+                      "subject": {"type": "string"},
+                      "body": {"type": "string"},
+                      "expiresAt": {"type": "integer", "description": "Unix timestamp in milliseconds"}
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {"$ref": "#/components/responses/Unauthorized"},
+          "403": {"$ref": "#/components/responses/Forbidden"},
+          "404": {"$ref": "#/components/responses/NotFound"},
+          "503": {"$ref": "#/components/responses/IdentityUnavailable"}
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {"bearerAuth": {"type": "http", "scheme": "bearer", "bearerFormat": "JWT"}},
+    "parameters": {
+      "Tenant": {
+        "name": "tenant",
+        "in": "path",
+        "required": true,
+        "schema": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"}
+      }
+    },
+    "schemas": {
+      "Problem": {
+        "type": "object",
+        "required": ["type", "status", "title"],
+        "properties": {"type": {"type": "string"}, "status": {"type": "integer"}, "title": {"type": "string"}}
+      }
+    },
+    "responses": {
+      "Unauthorized": {
+        "description": "Invalid access token",
+        "content": {"application/problem+json": {"schema": {"$ref": "#/components/schemas/Problem"}}}
+      },
+      "Forbidden": {
+        "description": "Access denied",
+        "content": {"application/problem+json": {"schema": {"$ref": "#/components/schemas/Problem"}}}
+      },
+      "NotFound": {
+        "description": "Unknown record or Tenant",
+        "content": {"application/problem+json": {"schema": {"$ref": "#/components/schemas/Problem"}}}
+      },
+      "IdentityUnavailable": {
+        "description": "Identity provider unavailable",
+        "content": {"application/problem+json": {"schema": {"$ref": "#/components/schemas/Problem"}}}
+      }
+    }
+  }
+}

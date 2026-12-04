@@ -1,0 +1,36 @@
+{
+  "openapi": "3.1.0",
+  "info": { "title": "WCP Tenant Access", "version": "0.1.0" },
+  "paths": {
+    "/v1/tenants/{tenantId}/membership": {
+      "get": {
+        "operationId": "getMyTenantMembership",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{
+          "name": "tenantId", "in": "path", "required": true,
+          "schema": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,62}$" }
+        }],
+        "responses": {
+          "200": {
+            "description": "Membership of the authenticated subject",
+            "content": { "application/json": { "schema": {
+              "type": "object", "required": ["tenantId", "role"],
+              "properties": {
+                "tenantId": { "type": "string" },
+                "role": { "enum": ["member", "admin"] }
+              }
+            } } }
+          },
+          "401": { "description": "Missing or invalid access token" },
+          "403": { "description": "No membership for the requested Tenant" },
+          "503": { "description": "Identity provider or membership store unavailable" }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": { "type": "http", "scheme": "bearer", "bearerFormat": "JWT" }
+    }
+  }
+}

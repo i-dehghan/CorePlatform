@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>کاتالوگ API | WebNegah</title>
+  <link rel="stylesheet" href="./demo.css">
+  <link rel="stylesheet" href="./api-catalog.css">
+</head>
+<body>
+  <header class="catalog-header">
+    <div class="catalog-wrap top">
+      <a class="wordmark" href="#getServiceStatus"><span aria-hidden="true">و</span> وب‌نگاه <small>مرجع API</small></a>
+      <nav aria-label="مسیرهای دمو">
+        <a href="./tenant-access.html">پنل دمو</a>
+        <a href="/examples/frontend/frameworks/dist/angular-demo/">دموی Angular</a>
+        <a href="http://127.0.0.1:6006/">Storybook</a>
+      </nav>
+    </div>
+  </header>
+  <main class="catalog-wrap api-layout">
+    <aside class="api-rail">
+      <label for="api-search">جست‌وجوی عملیات</label>
+      <input id="api-search" type="search" placeholder="نام، مسیر یا متد">
+      <nav id="operations-nav" aria-label="عملیات API"></nav>
+    </aside>
+    <div class="api-content">
+      <div class="api-hero">
+        <h1>کاتالوگ API پلتفرم WebNegah</h1>
+        <p>عملیات را انتخاب کنید و ورودی‌ها، نمونهٔ درخواست، ساختار پاسخ و خطاهای آن را ببینید.</p>
+      </div>
+      <article id="operation" aria-labelledby="operation-title"></article>
+      <footer class="contract-links" aria-label="قراردادهای API">
+        <a href="../../packages/contracts/service-status.openapi.json">قرارداد OpenAPI وضعیت</a>
+        <a href="../../packages/contracts/tenant-access.openapi.json">قرارداد OpenAPI عضویت</a>
+        <a href="../../packages/contracts/demo-operations.openapi.json">قرارداد OpenAPI عملیات دمو</a>
+      </footer>
+    </div>
+  </main>
+  <template id="live-status">
+    <div class="live-status">
+      <button type="button" class="solid" id="run-status">اجرای درخواست وضعیت</button>
+      <pre dir="ltr"><output id="status-response" aria-label="پاسخ درخواست وضعیت" aria-live="polite"></output></pre>
+    </div>
+  </template>
+  <script type="module" src="./api-catalog.js"></script>
+</body>
+</html>

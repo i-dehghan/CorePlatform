@@ -1,0 +1,28 @@
+---
+import '@webnegah/web-components/theme.css'
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WCP Astro example</title>
+</head>
+<body>
+  <main>
+    <h1>Astro</h1>
+    <wcp-auto-complete>Find a user</wcp-auto-complete>
+    <output aria-label="Selected user"></output>
+  </main>
+  <script>
+    import '@webnegah/web-components/auto-complete'
+
+    const search = document.querySelector('wcp-auto-complete') as HTMLElement & { items: string[] }
+    const selected = document.querySelector('output')
+    search.items = ['Aria', 'Dana', 'Nima']
+    search.addEventListener('wcp-select', event => {
+      if (event instanceof CustomEvent && selected) selected.value = event.detail.value
+    })
+  </script>
+</body>
+</html>

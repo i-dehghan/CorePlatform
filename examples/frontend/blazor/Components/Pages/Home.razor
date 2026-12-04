@@ -1,0 +1,52 @@
+@page "/"
+@rendermode InteractiveServer
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+
+<main>
+    <h1>Blazor</h1>
+    <wcp-auto-complete @ref="search">Find a user</wcp-auto-complete>
+    <output aria-label="Selected user">@selected</output>
+</main>
+
+@code {
+    private ElementReference search;
+    private IJSObjectReference? module;
+    private DotNetObjectReference<Home>? callback;
+    private string selected = string.Empty;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender)
+            return;
+
+        module = await JS.InvokeAsync<IJSObjectReference>("import", "./interop.js");
+        callback = DotNetObjectReference.Create(this);
+        await module.InvokeVoidAsync(
+            "bindSearch", search, new[] { "Aria", "Dana", "Nima" }, callback);
+    }
+
+    [JSInvokable]
+    public Task SelectUser(string value) => InvokeAsync(() =>
+    {
+        selected = value;
+        StateHasChanged();
+    });
+
+    public async ValueTask DisposeAsync()
+    {
+        try
+        {
+            if (module is not null)
+                await module.DisposeAsync();
+        }
+        catch (JSDisconnectedException)
+        {
+            // The interactive server circuit may already be closed.
+        }
+        finally
+        {
+            callback?.Dispose();
+        }
+    }
+}

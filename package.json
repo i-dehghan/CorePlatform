@@ -1,0 +1,46 @@
+{
+  "name": "webnegah-core-platform",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "storybook": "storybook dev -c apps/storybook/.storybook -p 6006",
+    "build-storybook": "storybook build -c apps/storybook/.storybook",
+    "test": "node --test tests/*.test.js",
+    "test:browser": "playwright test",
+    "status": "node services/status/server.js",
+    "portal": "vite --config apps/admin-portal/vite.config.js --host 127.0.0.1 --port 5173 --strictPort",
+    "tenant-access": "node services/tenant-access/server.js",
+    "test:identity": "node --test tests/identity/keycloak.test.js",
+    "test:postgres": "node --test tests/postgres/memberships.test.js",
+    "build:tokens": "node packages/design-tokens/generate.js",
+    "test:tokens": "node packages/design-tokens/generate.js --check",
+    "build:web-components": "node scripts/build-web-components.js",
+    "pretest:browser": "npm run build:web-components",
+    "test:frameworks": "npm run build:web-components && npm run --prefix examples/frontend/frameworks build && playwright test --config playwright.frameworks.config.js",
+    "test:web-frameworks": "npm run build:web-components && npm run --prefix examples/frontend/next build && npm run --prefix examples/frontend/astro build && npm run --prefix examples/frontend/nuxt build && playwright test --config playwright.web-frameworks.config.js",
+    "build:blazor": "npm run build:web-components && node examples/frontend/blazor/stage-assets.js && dotnet publish examples/frontend/blazor --nologo",
+    "test:blazor": "npm run build:blazor && playwright test --config playwright.blazor.config.js",
+    "build:blazor-wasm": "npm run build:web-components && node examples/frontend/blazor/stage-assets.js examples/frontend/blazor-wasm/wwwroot && dotnet publish examples/frontend/blazor-wasm --nologo -p:RestoreLockedMode=true",
+    "test:blazor-wasm": "npm run build:blazor-wasm && playwright test --config playwright.blazor-wasm.config.js",
+    "preview:blazor-wasm": "node tests/browser/serve-storybook.js examples/frontend/blazor-wasm/bin/Release/net10.0/publish/wwwroot 6201",
+    "demo-operations": "node services/demo-operations/server.js",
+    "test:demo-operations": "node --test tests/identity/demo-operations.test.js",
+    "build:angular-demo": "npm run build:web-components && npm run --prefix examples/frontend/frameworks build:demo",
+    "test:angular-demo": "npm run build:angular-demo && node --test tests/identity/angular-demo.test.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@storybook/addon-a11y": "^10.6.9",
+    "@storybook/addon-docs": "^10.6.9",
+    "@storybook/web-components-vite": "^10.6.9",
+    "axe-core": "^4.14.1",
+    "lit": "^3.3.3",
+    "storybook": "^10.6.9",
+    "vite": "^8.4.0"
+  },
+  "dependencies": {
+    "jose": "^6.2.18",
+    "oidc-client-ts": "^3.5.0",
+    "pg": "^8.23.1"
+  }
+}

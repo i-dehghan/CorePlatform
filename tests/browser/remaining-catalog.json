@@ -1,0 +1,222 @@
+[
+  {
+    "title": "Forms/Cascade Select",
+    "tag": "wcp-cascade-select"
+  },
+  {
+    "title": "Forms/Float Label",
+    "tag": "wcp-float-label"
+  },
+  {
+    "title": "Forms/Icon Field",
+    "tag": "wcp-icon-field"
+  },
+  {
+    "title": "Forms/Ifta Label",
+    "tag": "wcp-ifta-label"
+  },
+  {
+    "title": "Forms/Input Group",
+    "tag": "wcp-input-group"
+  },
+  {
+    "title": "Forms/Input Mask",
+    "tag": "wcp-input-mask"
+  },
+  {
+    "title": "Forms/Input Tags",
+    "tag": "wcp-input-tags"
+  },
+  {
+    "title": "Forms/Key Filter",
+    "tag": "wcp-key-filter"
+  },
+  {
+    "title": "Forms/Knob",
+    "tag": "wcp-knob"
+  },
+  {
+    "title": "Forms/Label",
+    "tag": "wcp-label"
+  },
+  {
+    "title": "Forms/Listbox",
+    "tag": "wcp-listbox"
+  },
+  {
+    "title": "Forms/Rating",
+    "tag": "wcp-rating"
+  },
+  {
+    "title": "Forms/Select Button",
+    "tag": "wcp-select-button"
+  },
+  {
+    "title": "Forms/Tree Select",
+    "tag": "wcp-tree-select"
+  },
+  {
+    "title": "Data/Data View",
+    "tag": "wcp-data-view"
+  },
+  {
+    "title": "Data/Order List",
+    "tag": "wcp-order-list"
+  },
+  {
+    "title": "Data/Org Chart",
+    "tag": "wcp-org-chart"
+  },
+  {
+    "title": "Data/Pick List",
+    "tag": "wcp-pick-list"
+  },
+  {
+    "title": "Data/Timeline",
+    "tag": "wcp-timeline"
+  },
+  {
+    "title": "Data/Tree",
+    "tag": "wcp-tree"
+  },
+  {
+    "title": "Data/Tree Table",
+    "tag": "wcp-tree-table"
+  },
+  {
+    "title": "Data/Virtual Scroller",
+    "tag": "wcp-virtual-scroller"
+  },
+  {
+    "title": "Panel/Panel",
+    "tag": "wcp-panel"
+  },
+  {
+    "title": "Panel/Scroll Area",
+    "tag": "wcp-scroll-area"
+  },
+  {
+    "title": "Panel/Splitter",
+    "tag": "wcp-splitter"
+  },
+  {
+    "title": "Panel/Stepper",
+    "tag": "wcp-stepper"
+  },
+  {
+    "title": "Buttons/Speed Dial",
+    "tag": "wcp-speed-dial"
+  },
+  {
+    "title": "Buttons/Split Button",
+    "tag": "wcp-split-button"
+  },
+  {
+    "title": "Overlay/Confirm Popup",
+    "tag": "wcp-confirm-popup"
+  },
+  {
+    "title": "Overlay/Dynamic Dialog",
+    "tag": "wcp-dynamic-dialog"
+  },
+  {
+    "title": "Overlay/Popover",
+    "tag": "wcp-popover"
+  },
+  {
+    "title": "Navigation/Context Menu",
+    "tag": "wcp-context-menu"
+  },
+  {
+    "title": "Navigation/Command Menu",
+    "tag": "wcp-command-menu"
+  },
+  {
+    "title": "Navigation/Dock",
+    "tag": "wcp-dock"
+  },
+  {
+    "title": "Navigation/Mega Menu",
+    "tag": "wcp-mega-menu"
+  },
+  {
+    "title": "Navigation/Menubar",
+    "tag": "wcp-menubar"
+  },
+  {
+    "title": "Navigation/Tiered Menu",
+    "tag": "wcp-tiered-menu"
+  },
+  {
+    "title": "Media/Carousel",
+    "tag": "wcp-carousel"
+  },
+  {
+    "title": "Media/Gallery",
+    "tag": "wcp-gallery"
+  },
+  {
+    "title": "Media/Compare",
+    "tag": "wcp-compare"
+  },
+  {
+    "title": "File/File Upload",
+    "tag": "wcp-file-upload"
+  },
+  {
+    "title": "Utilities/Animate On Scroll",
+    "tag": "wcp-animate-on-scroll"
+  },
+  {
+    "title": "Utilities/Auto Focus",
+    "tag": "wcp-auto-focus"
+  },
+  {
+    "title": "Utilities/Bind",
+    "tag": "wcp-bind"
+  },
+  {
+    "title": "Utilities/Block UI",
+    "tag": "wcp-block-ui"
+  },
+  {
+    "title": "Data/Chip",
+    "tag": "wcp-chip"
+  },
+  {
+    "title": "Utilities/Class Names",
+    "tag": "wcp-class-names"
+  },
+  {
+    "title": "Utilities/Fluid",
+    "tag": "wcp-fluid"
+  },
+  {
+    "title": "Utilities/Focus Trap",
+    "tag": "wcp-focus-trap"
+  },
+  {
+    "title": "Utilities/Inplace",
+    "tag": "wcp-inplace"
+  },
+  {
+    "title": "Data/Meter Group",
+    "tag": "wcp-meter-group"
+  },
+  {
+    "title": "Utilities/Ripple",
+    "tag": "wcp-ripple"
+  },
+  {
+    "title": "Utilities/Scroll Top",
+    "tag": "wcp-scroll-top"
+  },
+  {
+    "title": "Utilities/Style Class",
+    "tag": "wcp-style-class"
+  },
+  {
+    "title": "Utilities/Terminal",
+    "tag": "wcp-terminal"
+  }
+]
