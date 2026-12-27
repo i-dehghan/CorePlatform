@@ -1,0 +1,832 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "CorePlatform workflow",
+    "version": "0.1.0",
+    "description": "Route and permission inventory generated from actual NestJS controllers. Body/query details are documented in the service guide; this is not yet a full schema-generated client contract."
+  },
+  "paths": {
+    "/health/live": {
+      "get": {
+        "security": [],
+        "summary": "Liveness",
+        "responses": {
+          "200": {
+            "description": "Process alive"
+          }
+        }
+      }
+    },
+    "/health/ready": {
+      "get": {
+        "security": [],
+        "summary": "Database readiness",
+        "responses": {
+          "200": {
+            "description": "Ready"
+          },
+          "503": {
+            "description": "Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/workflow/definitions": {
+      "post": {
+        "operationId": "workflow_define_post",
+        "summary": "define",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-imbria-permission": "workflow.define",
+        "parameters": [
+          {
+            "name": "X-Imbria-Resource",
+            "in": "header",
+            "required": false,
+            "description": "Configured service audience; required when server serves multiple tenant resources.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Request-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Validation failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication failed"
+          },
+          "403": {
+            "description": "Permission or audience denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "429": {
+            "description": "Rate limit"
+          },
+          "503": {
+            "description": "Identity or downstream unavailable"
+          }
+        },
+        "requestBody": {
+          "description": "See linked service API documentation and domain validation for exact fields.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "workflow_definitions_get",
+        "summary": "definitions",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-imbria-permission": "workflow.read",
+        "parameters": [
+          {
+            "name": "X-Imbria-Resource",
+            "in": "header",
+            "required": false,
+            "description": "Configured service audience; required when server serves multiple tenant resources.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Request-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Validation failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication failed"
+          },
+          "403": {
+            "description": "Permission or audience denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "429": {
+            "description": "Rate limit"
+          },
+          "503": {
+            "description": "Identity or downstream unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/workflow/instances": {
+      "post": {
+        "operationId": "workflow_start_post",
+        "summary": "start",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-imbria-permission": "workflow.start",
+        "parameters": [
+          {
+            "name": "X-Imbria-Resource",
+            "in": "header",
+            "required": false,
+            "description": "Configured service audience; required when server serves multiple tenant resources.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Request-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Validation failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication failed"
+          },
+          "403": {
+            "description": "Permission or audience denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "429": {
+            "description": "Rate limit"
+          },
+          "503": {
+            "description": "Identity or downstream unavailable"
+          }
+        },
+        "requestBody": {
+          "description": "See linked service API documentation and domain validation for exact fields.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "workflow_instances_get",
+        "summary": "instances",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-imbria-permission": "workflow.read",
+        "parameters": [
+          {
+            "name": "X-Imbria-Resource",
+            "in": "header",
+            "required": false,
+            "description": "Configured service audience; required when server serves multiple tenant resources.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Request-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Validation failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication failed"
+          },
+          "403": {
+            "description": "Permission or audience denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "429": {
+            "description": "Rate limit"
+          },
+          "503": {
+            "description": "Identity or downstream unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/workflow/instances/{id}": {
+      "get": {
+        "operationId": "workflow_instance_get",
+        "summary": "instance",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-imbria-permission": "workflow.read",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Imbria-Resource",
+            "in": "header",
+            "required": false,
+            "description": "Configured service audience; required when server serves multiple tenant resources.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Request-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Validation failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication failed"
+          },
+          "403": {
+            "description": "Permission or audience denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "429": {
+            "description": "Rate limit"
+          },
+          "503": {
+            "description": "Identity or downstream unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/workflow/instances/{id}/transition": {
+      "post": {
+        "operationId": "workflow_transition_post",
+        "summary": "transition",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-imbria-permission": "workflow.transition",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Imbria-Resource",
+            "in": "header",
+            "required": false,
+            "description": "Configured service audience; required when server serves multiple tenant resources.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Request-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Validation failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication failed"
+          },
+          "403": {
+            "description": "Permission or audience denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "429": {
+            "description": "Rate limit"
+          },
+          "503": {
+            "description": "Identity or downstream unavailable"
+          }
+        },
+        "requestBody": {
+          "description": "See linked service API documentation and domain validation for exact fields.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/workflow/instances/{id}/approve": {
+      "post": {
+        "operationId": "workflow_approve_post",
+        "summary": "approve",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-imbria-permission": "workflow.approve",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Imbria-Resource",
+            "in": "header",
+            "required": false,
+            "description": "Configured service audience; required when server serves multiple tenant resources.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Request-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Validation failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication failed"
+          },
+          "403": {
+            "description": "Permission or audience denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "429": {
+            "description": "Rate limit"
+          },
+          "503": {
+            "description": "Identity or downstream unavailable"
+          }
+        },
+        "requestBody": {
+          "description": "See linked service API documentation and domain validation for exact fields.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/workflow/instances/{id}/reject": {
+      "post": {
+        "operationId": "workflow_reject_post",
+        "summary": "reject",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-imbria-permission": "workflow.reject",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Imbria-Resource",
+            "in": "header",
+            "required": false,
+            "description": "Configured service audience; required when server serves multiple tenant resources.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Request-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Validation failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication failed"
+          },
+          "403": {
+            "description": "Permission or audience denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "429": {
+            "description": "Rate limit"
+          },
+          "503": {
+            "description": "Identity or downstream unavailable"
+          }
+        },
+        "requestBody": {
+          "description": "See linked service API documentation and domain validation for exact fields.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/workflow/instances/{id}/history": {
+      "get": {
+        "operationId": "workflow_history_get",
+        "summary": "history",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-imbria-permission": "workflow.read",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Imbria-Resource",
+            "in": "header",
+            "required": false,
+            "description": "Configured service audience; required when server serves multiple tenant resources.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Request-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Validation failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication failed"
+          },
+          "403": {
+            "description": "Permission or audience denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "429": {
+            "description": "Rate limit"
+          },
+          "503": {
+            "description": "Identity or downstream unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/workflow/work": {
+      "get": {
+        "operationId": "workflow_work_get",
+        "summary": "work",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-imbria-permission": "workflow.read",
+        "parameters": [
+          {
+            "name": "X-Imbria-Resource",
+            "in": "header",
+            "required": false,
+            "description": "Configured service audience; required when server serves multiple tenant resources.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Request-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Validation failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication failed"
+          },
+          "403": {
+            "description": "Permission or audience denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "429": {
+            "description": "Rate limit"
+          },
+          "503": {
+            "description": "Identity or downstream unavailable"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Imbria opaque OAuth access token scoped to this resource; never an ID/refresh token."
+      }
+    },
+    "schemas": {
+      "Problem": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "requestId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "title",
+          "status"
+        ]
+      }
+    }
+  },
+  "x-imbria-permissions": [
+    "workflow.approve",
+    "workflow.define",
+    "workflow.read",
+    "workflow.reject",
+    "workflow.start",
+    "workflow.transition"
+  ]
+}

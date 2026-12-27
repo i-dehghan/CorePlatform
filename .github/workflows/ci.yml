@@ -1,0 +1,85 @@
+name: CorePlatform validation
+on:
+  push:
+    branches: [main, "feature/**"]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  local:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run openapi && git diff --exit-code -- docs/openapi
+      - run: npm audit --omit=dev --audit-level=high
+  postgres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17.12-bookworm
+        env:
+          POSTGRES_USER: wcp_ci
+          POSTGRES_PASSWORD: ci-only-disposable
+          POSTGRES_DB: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd 'pg_isready -U wcp_ci -d postgres'
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: node --test --test-concurrency=1 tests/*.test.mjs
+        env:
+          WCP_TEST_NATIVE_POSTGRES: "1"
+          WCP_TEST_POSTGRES_ADMIN_URL: postgresql://wcp_ci:ci-only-disposable@127.0.0.1:5432/postgres
+  imbria-integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: i-dehghan/IAM
+          ref: e3a231081e1f2f82a02da6601f49ada351088a5e
+          path: .imbria-ci
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npm ci && npm run build
+        working-directory: .imbria-ci
+      - run: npm run build && npm run test:imbria
+        env:
+          IMBRIA_REPO_DIR: .imbria-ci
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t wcp-ci:local .
+      - name: Independent service boot without production credentials
+        run: |
+          for service in notification gateway files audit workflow payment billing ticketing; do
+            docker run --rm -d --name "wcp-$service" -e SERVICE_NAME="$service" -e IMBRIA_ISSUER=http://127.0.0.1:8080/oidc -e 'IMBRIA_RESOURCES={"service-ci":"00000000-0000-4000-8000-000000000001"}' wcp-ci:local
+            for i in $(seq 1 50); do
+              if docker exec "wcp-$service" node -e "fetch('http://127.0.0.1:8090/health/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"; then break; fi
+              sleep 1
+            done
+            docker exec "wcp-$service" node -e "fetch('http://127.0.0.1:8090/health/ready').then(async r=>{if(!r.ok|| (await r.json()).service!=='$service')process.exit(1)})"
+            docker stop "wcp-$service"
+          done

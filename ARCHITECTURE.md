@@ -1,0 +1,24 @@
+# Architecture
+
+This monorepo contains independently deployable capability services. Reusing the Nest runtime and build image is source/build sharing, not a distributed monolith or shared runtime. Each service starts in its own process/container with a separate store and credentials. Existing `i-dehghan/IAM` remains the identity, directory, SSO and authorization system. No service imports IAM code or accesses its database at runtime; only the acceptance fixture provisions isolated synthetic IAM records.
+
+```
+Products (.NET / NestJS / Laravel / etc.)
+    | OIDC Code+PKCE / OAuth Client Credentials
+    v
+Imbria — trusted issuer, membership, ACL, scoped token
+    | online profile or service/check (fail closed)
+    v
+Gateway | Notification | Files | Audit | Workflow | Payment | Billing | Ticketing
+  db G       db N         db F    db A    db W       db P     db B      db T
+```
+
+Tenant isolation: `organizationId` is obtained from Imbria, never the request body. Each configured resource maps to its own organization. The runtime verifies active machine scope and exact `urn:imbria:api:<resource>` audience, or active user profile issuer/application/organization/expiry/effective permission. The token must be issued for the requested resource even when two products share an organization. User actor subject comes from verified central profile; machine actor is a distinct client identity. No security-sensitive cache. Identity outage fails closed. HTTPS required for non-loopback environments. Service-level authorization and data queries use the authoritative actor's tenant.
+
+Routes are explicit Nest controllers with permission metadata, validation and RFC 9457-style error envelope. Runtime denies unannotated routes; health endpoints are intentionally public and disclose minimal status. Every service uses versioned paths, bounded request body, parameters, correlation IDs, no-store responses, explicit scopes, transactional concurrency and idempotency where appropriate. Database migrations are additive and owner-guarded. Separate stores mean no cross-service distributed transactions; payment and billing are not connected by an unverified writable status. Notification sandbox worker uses PostgreSQL SKIP LOCKED transactional dispatch and avoids fake real delivery claims.
+
+## Service boundaries
+
+Each capability owns its business tables, controllers and repository/application implementation. Domain/service separation varies with complexity; the initial slice is not yet a full hexagonal refactor. Gateway forwards only registered JSON calls to operator-approved upstreams and never forwards incoming tokens. It is not yet a transparent universal edge or service mesh. Audit accepts structured append-only events; integration of producers via transactional outbox and OpenTelemetry remains planned. Workflow uses validated graph/state transitions, not arbitrary scripts. Payment is sandbox only; paid subscriptions fail closed pending real provider verification. File storage is bounded database bytes for the first slice; object storage, malware scanning and retention are future. No automatic cross-service network business mutations yet; connect via versioned event contracts and idempotent inbox/outbox in the next stage.
+
+See ADRs for decisions and service docs for exact scope and assumptions.
