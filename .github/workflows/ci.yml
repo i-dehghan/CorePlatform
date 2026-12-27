@@ -65,7 +65,7 @@ jobs:
         with:
           repository: i-dehghan/IAM
           ref: e3a231081e1f2f82a02da6601f49ada351088a5e
-          path: .imbria-ci
+          path: imbria-ci
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -73,10 +73,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm ci && npm run build
-        working-directory: .imbria-ci
+        working-directory: imbria-ci
       - run: npm run build && npm run test:imbria && npm run test:events
         env:
-          IMBRIA_REPO_DIR: .imbria-ci
+          IMBRIA_REPO_DIR: imbria-ci
           WCP_TEST_NATIVE_POSTGRES: "1"
           WCP_TEST_POSTGRES_ADMIN_URL: postgresql://wcp_ci:ci-only-disposable@127.0.0.1:5432/postgres
   portal-browser:
@@ -90,7 +90,7 @@ jobs:
         with:
           repository: i-dehghan/IAM
           ref: e3a231081e1f2f82a02da6601f49ada351088a5e
-          path: .imbria-ci
+          path: imbria-ci
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -98,12 +98,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm ci && npm run build
-        working-directory: .imbria-ci
+        working-directory: imbria-ci
       - run: npm exec -- playwright-core install --with-deps chromium
       - run: npm run build && npm run build:portal && npm run build:storybook
       - run: npm run test:portal
         env:
-          IMBRIA_REPO_DIR: .imbria-ci
+          IMBRIA_REPO_DIR: imbria-ci
           WCP_BROWSER_ARTIFACTS: browser-artifacts
       - uses: actions/upload-artifact@v4
         if: success()

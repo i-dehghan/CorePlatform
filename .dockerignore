@@ -8,5 +8,5 @@ dist
 
 apps/admin-portal/dist
 storybook-static
-.imbria-ci
+imbria-ci
 browser-artifacts

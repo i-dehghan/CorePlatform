@@ -10,4 +10,4 @@ dist/
 /storybook-static/
 
 /browser-artifacts/
-/.imbria-ci/
+/imbria-ci/
