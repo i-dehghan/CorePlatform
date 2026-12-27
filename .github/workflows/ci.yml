@@ -48,6 +48,17 @@ jobs:
   imbria-integration:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17.12-bookworm
+        env:
+          POSTGRES_USER: wcp_ci
+          POSTGRES_PASSWORD: ci-only-disposable
+          POSTGRES_DB: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U wcp_ci -d postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -63,9 +74,42 @@ jobs:
       - run: npm ci
       - run: npm ci && npm run build
         working-directory: .imbria-ci
-      - run: npm run build && npm run test:imbria
+      - run: npm run build && npm run test:imbria && npm run test:events
         env:
           IMBRIA_REPO_DIR: .imbria-ci
+          WCP_TEST_NATIVE_POSTGRES: "1"
+          WCP_TEST_POSTGRES_ADMIN_URL: postgresql://wcp_ci:ci-only-disposable@127.0.0.1:5432/postgres
+  portal-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      STORYBOOK_DISABLE_TELEMETRY: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: i-dehghan/IAM
+          ref: e3a231081e1f2f82a02da6601f49ada351088a5e
+          path: .imbria-ci
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npm ci && npm run build
+        working-directory: .imbria-ci
+      - run: npm exec -- playwright-core install --with-deps chromium
+      - run: npm run build && npm run build:portal && npm run build:storybook
+      - run: npm run test:portal
+        env:
+          IMBRIA_REPO_DIR: .imbria-ci
+          WCP_BROWSER_ARTIFACTS: browser-artifacts
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: portal-browser-visuals
+          path: browser-artifacts/*.png
   container:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -83,3 +127,13 @@ jobs:
             docker exec "wcp-$service" node -e "fetch('http://127.0.0.1:8090/health/ready').then(async r=>{if(!r.ok|| (await r.json()).service!=='$service')process.exit(1)})"
             docker stop "wcp-$service"
           done
+
+      - name: Portal image static boot
+        run: |
+          docker run --rm -d --name wcp-portal -e IMBRIA_ISSUER=http://127.0.0.1:8080/oidc -e PORTAL_ORIGIN=http://127.0.0.1:8090 -e 'PORTAL_TENANTS=[{"id":"00000000-0000-4000-8000-000000000001","label":"CI only","services":{"notification":{"clientId":"service-ci","clientSecret":"ci-only-not-a-real-client-secret-1234","baseUrl":"http://127.0.0.1:8100/"}}}]' wcp-ci:local node dist/scripts/portal-start.js
+          for i in $(seq 1 50); do
+            if docker exec wcp-portal node -e "fetch('http://127.0.0.1:8090/health/live').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"; then break; fi
+            sleep 1
+          done
+          docker exec wcp-portal node -e "fetch('http://127.0.0.1:8090/').then(async r=>{if(!r.ok||!(await r.text()).includes('CorePlatform'))process.exit(1)})"
+          docker stop wcp-portal

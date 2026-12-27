@@ -225,7 +225,7 @@ class Tickets {
     requestHash?: string,
   ) {
     const p = principal(actor);
-    return (
+    const event = (
       await q.query<EventRow>(
         `INSERT INTO ticket_events
         (organization_id,id,ticket_id,event_type,actor_kind,actor_id,actor_client_id,data,idempotency_key,request_hash)
@@ -244,6 +244,27 @@ class Tickets {
         ],
       )
     )[0];
+    // Minimal durable event per sink, in the same transaction as the ticket.
+    // Message, title, recipient and authenticated actor details never enter the outbox.
+    const sinks =
+      eventType === "created" ||
+      eventType === "reply" ||
+      eventType === "status_changed"
+        ? ["audit", "notification"]
+        : ["audit"];
+    for (const sink of sinks)
+      await q.query(
+        `INSERT INTO ticket_outbox(organization_id,event_id,ticket_id,event_type,sink,occurred_at) VALUES($1,$2,$3,$4,$5,$6)`,
+        [
+          actor.organizationId,
+          event.id,
+          ticket.id,
+          eventType,
+          sink,
+          event.created_at,
+        ],
+      );
+    return event;
   }
   async create(actor: Actor, input: z.infer<typeof createBody>) {
     const p = principal(actor);
@@ -752,5 +773,13 @@ CREATE TABLE IF NOT EXISTS ticket_events (
   CHECK ((idempotency_key IS NULL) = (request_hash IS NULL))
 );
 CREATE INDEX IF NOT EXISTS ticket_events_ticket_idx ON ticket_events(organization_id,ticket_id,seq);
+CREATE TABLE IF NOT EXISTS ticket_outbox(
+ organization_id uuid NOT NULL,event_id uuid NOT NULL,ticket_id uuid NOT NULL,event_type text NOT NULL,
+ sink text NOT NULL CHECK(sink IN ('audit','notification')),occurred_at timestamptz NOT NULL,
+ state text NOT NULL DEFAULT 'pending' CHECK(state IN ('pending','leased','delivered','dead')),
+ attempts integer NOT NULL DEFAULT 0,target_digest text,last_error text,available_at timestamptz NOT NULL DEFAULT now(),lease_id uuid,lease_until timestamptz,delivered_at timestamptz,
+ PRIMARY KEY(organization_id,event_id,sink),FOREIGN KEY(organization_id,event_id) REFERENCES ticket_events(organization_id,id)
+);
+CREATE INDEX IF NOT EXISTS ticket_outbox_pending_idx ON ticket_outbox(organization_id,sink,available_at) WHERE state IN ('pending','leased');
 `,
 };

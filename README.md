@@ -1,6 +1,6 @@
 # WebNegah Core Platform
 
-Reusable product infrastructure, independent of the Imbria IAM repository. **0.1.0 is a functional Sandbox/MVP backend**, not an approved production installation. Eight independently runnable NestJS/TypeScript services; each owns its PostgreSQL database and delegates authorization to Imbria's existing OIDC/OAuth API. PGlite is available for local development without Docker.
+Reusable product infrastructure, independent of the Imbria IAM repository. **0.2.0 is a functional Sandbox platform with administration portal**, not an approved production installation. Eight independently runnable NestJS/TypeScript services; each owns its PostgreSQL database and delegates authorization to Imbria's existing OIDC/OAuth API. PGlite is available for local development without Docker.
 
 | Service | API root | Implementation guide |
 |---|---|---|
@@ -43,3 +43,7 @@ npm run test:imbria              # IMBRIA_REPO_DIR defaults to ../iam-lifecycle
 The native PostgreSQL tests require an isolated loopback test instance with administrator user `wcp_ci`, `/postgres` database, and create/delete uniquely named disposable `*_ci` test databases only. `WCP_TEST_NATIVE_POSTGRES=1 WCP_TEST_POSTGRES_ADMIN_URL=postgresql://wcp_ci@127.0.0.1:15433/postgres node --test --test-concurrency=1 tests/*.test.mjs`. Never set these variables against a real deployment.
 
 See [architecture](ARCHITECTURE.md), [status](PROJECT_STATUS.md), [roadmap](ROADMAP.md), [backlog](BACKLOG.md), [compatibility](COMPATIBILITY_MATRIX.md), [estimates](ESTIMATES.md). Production is gated on independently reviewed security, real provider adapters, operations, data retention and real product pilot.
+
+## Shared administration and service integration (0.2)
+
+`npm run build:portal && npm run start:portal` starts the independent Persian RTL portal using configured Imbria resource clients; see [portal setup](docs/admin-portal.md). `npm run build:storybook` builds the framework-neutral Design System documentation. `npm run worker:ticket-outbox` dispatches ticket events to isolated Audit/Notification APIs using OAuth machine tokens and durable retries; see [outbox setup](docs/ticket-outbox.md). Both remain Sandbox capabilities; real provider and HA rollout are not authorized. The API v1 route inventory is unchanged, so existing clients do not need a breaking migration.

@@ -10,9 +10,9 @@
 | WCP-006 | P2 | MVP implemented | Workflow graph/approval; durable scheduler/outbox, task assignment and SoD |
 | WCP-007 | P2 | MVP implemented | Payment sandbox; authorized real provider and secure webhook/settlement reconciliation |
 | WCP-008 | P2 | MVP implemented | Billing ledger; confirmed payment event + subscription lifecycle, tax/pricing policy approval |
-| WCP-009 | P2 | MVP implemented | Ticketing; escalation, notifications, attachments integration |
-| WCP-010 | P1 | Planned | Universal Web Components and design tokens, Storybook RTL/a11y, reusable frameworks |
-| WCP-011 | P1 | Planned | Admin portal & tenant developer management; integrate Imbria separate client sessions |
+| WCP-009 | P2 | MVP + outbox implemented | Ticketing; Audit + sandbox notification delivered, escalation and attachments remain |
+| WCP-010 | P1 | Foundation implemented | Universal Web Components and design tokens, Storybook RTL/a11y, reusable frameworks |
+| WCP-011 | P1 | MVP operator portal implemented | Admin portal & tenant developer management; integrate Imbria separate client sessions |
 | WCP-012 | P1 | Partial | OpenAPI body/query schemas, optional SDK clients, interoperability matrix |
 | WCP-013 | P1 | Planned | Independent Sandbox deployment, per-service secrets/roles, backup/restore, capacity/security verification |
 | WCP-014 | P2 | Planned | First product integration, formal rollout and release |

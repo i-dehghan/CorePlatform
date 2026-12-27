@@ -5,3 +5,8 @@ dist
 .env
 .env.*
 *.log
+
+apps/admin-portal/dist
+storybook-static
+.imbria-ci
+browser-artifacts

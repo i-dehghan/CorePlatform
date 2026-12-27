@@ -1,6 +1,6 @@
 {
   "name": "webnegah-core-platform",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -12,24 +12,44 @@
     "start": "node --env-file-if-exists=.env dist/scripts/start.js",
     "worker:notification": "node --env-file-if-exists=.env dist/scripts/notification-worker.js",
     "test:imbria": "node scripts/imbria-acceptance.mjs",
-    "openapi": "node dist/scripts/openapi.js"
+    "openapi": "node dist/scripts/openapi.js",
+    "build:portal": "tsc -p apps/admin-portal/tsconfig.json && vite build apps/admin-portal",
+    "start:portal": "node --env-file-if-exists=.env dist/scripts/portal-start.js",
+    "storybook": "storybook dev -p 6006",
+    "build:storybook": "storybook build --output-dir storybook-static",
+    "test:portal": "node scripts/portal-acceptance.mjs",
+    "worker:ticket-outbox": "node --env-file-if-exists=.env dist/scripts/ticket-outbox-worker.js",
+    "test:events": "node scripts/event-acceptance.mjs"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.4",
+    "@fontsource/vazirmatn": "^6.0.1",
     "@nestjs/common": "^11.1.0",
     "@nestjs/core": "^11.1.0",
     "@nestjs/platform-express": "^11.1.0",
+    "express": "^5.1.0",
     "helmet": "^8.1.0",
+    "lit": "^3.3.3",
+    "lucide-react": "^0.468.0",
+    "openid-client": "^6.9.1",
     "pg": "^8.16.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.2",
-    "zod": "^4.0.0",
-    "express": "^5.1.0"
+    "zod": "^4.0.0"
   },
   "devDependencies": {
+    "@storybook/web-components-vite": "^11.1.0",
     "@types/express": "^5.0.0",
     "@types/node": "^24.0.0",
     "@types/pg": "^8.15.0",
-    "typescript": "^5.9.0"
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "playwright-core": "^1.66.1",
+    "storybook": "^11.1.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.3.8"
   }
 }

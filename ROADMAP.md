@@ -2,7 +2,7 @@
 
 0.1 — Working backend slices (eight services), shared identity boundary and portable API. Validate local PostgreSQL, API and actual Imbria. No provider traffic.
 
-0.2 — Operator/developer experience: complete OpenAPI schemas, shared Web Components/tokens, Storybook and RTL administration portal. Gate: real browser end-to-end each service with Imbria and tenant isolation.
+0.2 — Delivered initial portal, Web Components/tokens and Storybook, with actual eight-resource browser SSO and ticketing-to-audit/notification integration. Full OpenAPI body/response contracts and broader component catalog remain next enhancements.
 
 0.3 — Business/infrastructure interoperability: durable event contracts, outbox/inbox, background scheduler, Notification providers (sandbox first), object storage scanning, telemetry, safe downstream service identity, ticket notifications. Real provider credentials and sends require approval.
 

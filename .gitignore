@@ -5,3 +5,9 @@ dist/
 .env.*
 !.env.example
 *.log
+
+/apps/admin-portal/dist/
+/storybook-static/
+
+/browser-artifacts/
+/.imbria-ci/

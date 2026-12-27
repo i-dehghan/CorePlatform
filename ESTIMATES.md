@@ -5,8 +5,8 @@ Actual time for this first MVP is tracked by implementation/acceptance rather th
 | Area | Rough effort | Key dependency |
 |---|---:|---|
 | Full contract schemas + SDK | 3–6 days | stable domain APIs |
-| Universal Design System + Storybook + admin portal | 12–20 days | approved UI and portal SSO |
-| Event bus/outbox, worker scheduling and observability | 6–12 days | operational broker/telemetry |
+| Remaining Design System components + operator experience | 8–14 days | approved UI and portal SSO |
+| Generalized event bus/outbox, scheduling and observability | 5–10 days | operational broker/telemetry |
 | Real notification and object storage/scanning | 5–10 days | approved provider accounts |
 | Payment/billing provider reconciliation | 6–12 days | approved gateway and business policy |
 | Gateway, HA, security/load, backup and pilot | 8–15 days | target infrastructure and security reviewer |

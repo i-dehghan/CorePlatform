@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0] - 2026-12-27
+- Fixed PostgreSQL runner health-command quoting; previous 0.1.0 CI 4/4 green.
+- Independent RTL React admin portal, secure per-resource OIDC BFF sessions, actual administration of eight services, responsive UI and theme controls.
+- Portable Lit Design System foundation and Storybook RTL/LTR.
+- Ticket outbox connects Audit and Notification using dedicated machine identities, explicit tenant verification, idempotency, leases and retries. Native PostgreSQL worker tested.
+- Added real Chromium portal and Storybook CI; extended Docker image and real integration CI. No production deployment or real provider sends.
+
 ## [0.1.0] - 2026-12-27
 - First functional sandbox backend release of eight independent capability services aligned with the CEO roadmap.
 - Imbria authorization runtime, separate PostgreSQL ownership guard, local PGlite, uniform API and versioned routes, optional HTTP client and generated route/scope OpenAPI inventories.

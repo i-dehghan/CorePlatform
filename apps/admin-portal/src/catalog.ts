@@ -1,0 +1,457 @@
+export type Field = {
+  key: string;
+  label: string;
+  type?: "text" | "number" | "textarea" | "json" | "select" | "file" | "date";
+  initial?: string;
+  choices?: string[];
+  optional?: boolean;
+  path?: boolean;
+};
+export type Operation = {
+  title: string;
+  description: string;
+  method: "GET" | "POST" | "PATCH" | "DELETE";
+  path: string;
+  permission: string;
+  fields: Field[];
+  danger?: boolean;
+  download?: boolean;
+};
+export type Service = {
+  name: string;
+  en: string;
+  description: string;
+  accent: string;
+  views: Operation[];
+  actions: Operation[];
+};
+const f = (
+  key: string,
+  label: string,
+  type: Field["type"] = "text",
+  initial?: string,
+  optional = false,
+): Field => ({ key, label, type, initial, optional });
+const sel = (
+  key: string,
+  label: string,
+  choices: string[],
+  initial = choices[0],
+): Field => ({ key, label, type: "select", choices, initial });
+const id = (key = "id", label = "شناسه"): Field => ({ key, label, path: true });
+const idem = () =>
+  f("idempotencyKey", "کلید جلوگیری از تکرار", "text", "@uuid");
+const json = (key: string, label: string, initial: string) =>
+  f(key, label, "json", initial);
+const op = (
+  title: string,
+  method: Operation["method"],
+  path: string,
+  permission: string,
+  fields: Field[] = [],
+  description = "",
+  danger = false,
+  download = false,
+): Operation => ({
+  title,
+  method,
+  path,
+  permission,
+  fields,
+  description,
+  danger,
+  download,
+});
+const graph = JSON.stringify(
+  [
+    {
+      id: "review",
+      terminal: false,
+      dueInMinutes: 60,
+      transitions: [
+        { action: "accept", to: "approved", kind: "approve" },
+        { action: "decline", to: "rejected", kind: "reject" },
+      ],
+    },
+    { id: "approved", terminal: true, transitions: [] },
+    { id: "rejected", terminal: true, transitions: [] },
+  ],
+  null,
+  2,
+);
+export const catalog: Record<string, Service> = {
+  notification: {
+    name: "اعلان‌ها",
+    en: "Notification Hub",
+    description: "قالب پیام، صف ارسال و وضعیت تحویل در محیط آزمایشی",
+    accent: "#55c7eb",
+    views: [
+      op("قالب‌ها", "GET", "/templates", "notification.templates.read"),
+      op("تاریخچه ارسال", "GET", "/messages", "notification.read"),
+      op(
+        "صندوق آزمایشی",
+        "GET",
+        "/sandbox/inbox/{id}",
+        "notification.sandbox.read",
+        [id()],
+      ),
+    ],
+    actions: [
+      op("تعریف قالب", "POST", "/templates", "notification.templates.write", [
+        f("code", "کد قالب"),
+        sel("channel", "کانال", ["sms", "email", "push"]),
+        f("subject", "موضوع ایمیل", "text", "", true),
+        f("body", "متن پیام", "textarea", "سلام {{name}}"),
+      ]),
+      op("ثبت پیام", "POST", "/messages", "notification.send", [
+        f("template", "کد قالب"),
+        f("version", "نسخه", "number", "1"),
+        f("recipient", "گیرنده آزمایشی", "text"),
+        json("variables", "متغیرها", '{"name":"کاربر تست"}'),
+        idem(),
+        f("delaySeconds", "تأخیر (ثانیه)", "number", "0"),
+      ]),
+      op(
+        "پردازش آزمایشی",
+        "POST",
+        "/sandbox/dispatch",
+        "notification.sandbox.dispatch",
+        [
+          f("limit", "تعداد", "number", "20"),
+          sel("outcome", "نتیجه", ["delivered", "failed"]),
+        ],
+        "هیچ پیام واقعی ارسال نمی‌شود.",
+      ),
+    ],
+  },
+  gateway: {
+    name: "درگاه API",
+    en: "API Gateway",
+    description: "مدیریت مسیرهای نسخه‌دار و محدودیت درخواست",
+    accent: "#9e8cff",
+    views: [
+      op("مسیرها", "GET", "/routes", "gateway.read"),
+      op("جزئیات مسیر", "GET", "/routes/{key}/{version}", "gateway.read", [
+        id("key", "کلید مسیر"),
+        id("version", "نسخه"),
+      ]),
+    ],
+    actions: [
+      op("ایجاد مسیر", "POST", "/routes", "gateway.write", [
+        f("key", "کلید مسیر"),
+        f("version", "نسخه", "number", "1"),
+        f("upstream", "نام مقصد مجاز"),
+        sel("method", "متد", ["GET", "POST", "PUT", "PATCH", "DELETE"]),
+        f("requestsPerMinute", "حد درخواست در دقیقه", "number", "60"),
+        json("enabled", "فعال", "true"),
+      ]),
+      op(
+        "ویرایش محدودیت",
+        "PATCH",
+        "/routes/{key}/{version}",
+        "gateway.write",
+        [
+          id("key", "کلید مسیر"),
+          id("version", "نسخه"),
+          f("revision", "Revision", "number", "1"),
+          f("requestsPerMinute", "حد درخواست در دقیقه", "number", "60"),
+        ],
+      ),
+      op(
+        "غیرفعال‌سازی مسیر",
+        "DELETE",
+        "/routes/{key}/{version}",
+        "gateway.write",
+        [
+          id("key", "کلید مسیر"),
+          id("version", "نسخه"),
+          f("revision", "Revision", "number", "1"),
+        ],
+        "مسیر غیرفعال می‌شود.",
+        true,
+      ),
+    ],
+  },
+  files: {
+    name: "مدیریت فایل",
+    en: "File Service",
+    description: "ذخیره‌سازی خصوصی، سهمیه و لینک یک‌بارمصرف",
+    accent: "#4cd5a5",
+    views: [
+      op("فایل‌ها", "GET", "/", "files.read"),
+      op("سهمیه", "GET", "/quota", "files.read"),
+      op("جزئیات فایل", "GET", "/{id}", "files.read", [id()]),
+    ],
+    actions: [
+      op("بارگذاری فایل", "POST", "/", "files.write", [
+        f("file", "انتخاب فایل (حداکثر 256 KiB)", "file"),
+        idem(),
+      ]),
+      op(
+        "دانلود فایل",
+        "GET",
+        "/{id}/content",
+        "files.read",
+        [id()],
+        "",
+        false,
+        true,
+      ),
+      op("ساخت دسترسی موقت", "POST", "/{id}/grants", "files.share", [
+        id(),
+        f("expiresIn", "اعتبار (ثانیه)", "number", "120"),
+      ]),
+      op(
+        "دریافت با لینک موقت",
+        "POST",
+        "/{id}/grants/redeem",
+        "files.redeem",
+        [id(), f("token", "کد یک‌بارمصرف")],
+        "",
+        false,
+        true,
+      ),
+      op(
+        "حذف فایل",
+        "DELETE",
+        "/{id}",
+        "files.write",
+        [id()],
+        "محتوا حذف و سهمیه آزاد می‌شود.",
+        true,
+      ),
+    ],
+  },
+  audit: {
+    name: "ممیزی و پایش",
+    en: "Audit & Observability",
+    description: "رویدادهای تغییرناپذیر و جست‌وجو با شناسه رهگیری",
+    accent: "#f2af75",
+    views: [
+      op("رویدادها", "GET", "/events", "audit.read"),
+      op("آمار", "GET", "/stats", "audit.read"),
+      op("رهگیری", "GET", "/traces/{correlationId}", "audit.read", [
+        id("correlationId", "Correlation ID"),
+      ]),
+      op("درخواست", "GET", "/requests/{requestId}", "audit.read", [
+        id("requestId", "Request ID"),
+      ]),
+    ],
+    actions: [
+      op("ثبت رویداد", "POST", "/events", "audit.ingest", [
+        f("eventId", "شناسه رویداد", "text", "@uuid"),
+        f("source", "منبع", "text", "portal"),
+        f("action", "عملیات", "text", "request.completed"),
+        sel("category", "نوع", [
+          "operation",
+          "security",
+          "administration",
+          "authentication",
+          "business",
+        ]),
+        sel("severity", "شدت", ["info", "warn", "error", "critical"]),
+        sel("outcome", "نتیجه", ["success", "failure", "denied", "unknown"]),
+        f("occurredAt", "زمان ISO", "text", "@now"),
+      ]),
+    ],
+  },
+  workflow: {
+    name: "گردش کار",
+    en: "Workflow Engine",
+    description: "تعریف فرایند نسخه‌دار، کارهای جاری، تأیید و رد",
+    accent: "#f9ce70",
+    views: [
+      op("تعریف‌ها", "GET", "/definitions", "workflow.read"),
+      op("نمونه‌ها", "GET", "/instances", "workflow.read"),
+      op("کارهای موعددار", "GET", "/work", "workflow.read"),
+      op("تاریخچه", "GET", "/instances/{id}/history", "workflow.read", [id()]),
+    ],
+    actions: [
+      op("تعریف فرایند", "POST", "/definitions", "workflow.define", [
+        f("key", "کلید فرایند"),
+        f("version", "نسخه", "number", "1"),
+        f("name", "عنوان"),
+        f("initial", "وضعیت شروع", "text", "review"),
+        json("states", "نمودار وضعیت‌ها", graph),
+      ]),
+      op("شروع فرایند", "POST", "/instances", "workflow.start", [
+        f("key", "کلید فرایند"),
+        f("version", "نسخه", "number", "1"),
+        f("reference", "شناسه مرجع"),
+        idem(),
+      ]),
+      ...["approve", "reject", "transition"].map((a) =>
+        op(
+          a === "approve" ? "تأیید" : a === "reject" ? "رد" : "تغییر وضعیت",
+          "POST",
+          "/instances/{id}/" + a,
+          "workflow." + a,
+          [
+            id(),
+            f(
+              "action",
+              "نام Action",
+              "text",
+              a === "approve" ? "accept" : a === "reject" ? "decline" : "",
+            ),
+            f("expectedRevision", "Revision", "number", "0"),
+            idem(),
+            f("note", "توضیحات", "textarea", "", true),
+          ],
+        ),
+      ),
+    ],
+  },
+  payment: {
+    name: "پرداخت",
+    en: "Payment Hub",
+    description: "ایجاد درخواست و تسویه آزمایشی بدون انتقال وجه",
+    accent: "#5fa9ff",
+    views: [
+      op("درخواست‌های پرداخت", "GET", "/intents", "payment.read"),
+      op("جزئیات پرداخت", "GET", "/intents/{id}", "payment.read", [id()]),
+    ],
+    actions: [
+      op("ثبت درخواست پرداخت", "POST", "/intents", "payment.write", [
+        idem(),
+        f("amount", "مبلغ دقیق ریالی"),
+        sel("currency", "ارز", ["IRR", "USD", "EUR"]),
+        f("reference", "شناسه فاکتور"),
+      ]),
+      op(
+        "نتیجه پرداخت آزمایشی",
+        "POST",
+        "/intents/{id}/sandbox-settlement",
+        "payment.sandbox.settle",
+        [id(), idem(), sel("outcome", "نتیجه", ["succeeded", "failed"])],
+        "تنها در محیط Sandbox؛ هیچ پولی جابه‌جا نمی‌شود.",
+      ),
+    ],
+  },
+  billing: {
+    name: "اشتراک و صورتحساب",
+    en: "Subscription & Billing",
+    description: "پلن، فاکتور، دوره اشتراک و کنترل مصرف",
+    accent: "#c9a8ff",
+    views: [
+      op("پلن‌ها", "GET", "/plans", "billing.read"),
+      op("اشتراک‌ها", "GET", "/subscriptions", "billing.read"),
+      op("فاکتورها", "GET", "/invoices", "billing.read"),
+      op("مصرف اشتراک", "GET", "/subscriptions/{id}/usage", "billing.read", [
+        id(),
+      ]),
+    ],
+    actions: [
+      op("تعریف پلن", "POST", "/plans", "billing.write", [
+        f("code", "کد پلن"),
+        f("version", "نسخه", "number", "1"),
+        f("name", "عنوان"),
+        f("price", "مبلغ دقیق", "text", "0"),
+        sel("currency", "ارز", ["IRR", "USD", "EUR"]),
+        f("periodDays", "مدت (روز)", "number", "30"),
+        json("quotas", "سهمیه‌ها", '{"api.calls":"1000"}'),
+      ]),
+      op("ایجاد اشتراک", "POST", "/subscriptions", "billing.write", [
+        idem(),
+        f("customerRef", "شناسه مشتری"),
+        f("planId", "شناسه پلن"),
+        f("startsAt", "شروع ISO", "text", "@now"),
+      ]),
+      op(
+        "ثبت مصرف",
+        "POST",
+        "/subscriptions/{id}/usage",
+        "billing.usage.write",
+        [
+          id(),
+          idem(),
+          f("metric", "معیار", "text", "api.calls"),
+          f("quantity", "مقدار", "text", "1"),
+        ],
+      ),
+    ],
+  },
+  ticketing: {
+    name: "پشتیبانی",
+    en: "Ticketing",
+    description: "صف درخواست، تخصیص کارشناس، پاسخ و SLA",
+    accent: "#ff8eaf",
+    views: [
+      op("تیکت‌های من", "GET", "/tickets", "ticketing.read"),
+      op("صف کارشناسان", "GET", "/support/tickets", "ticketing.support.read"),
+      op("تاریخچه تیکت", "GET", "/tickets/{id}/history", "ticketing.read", [
+        id(),
+      ]),
+      op(
+        "تاریخچه پشتیبانی",
+        "GET",
+        "/support/tickets/{id}/history",
+        "ticketing.support.read",
+        [id()],
+      ),
+    ],
+    actions: [
+      op("ایجاد تیکت", "POST", "/tickets", "ticketing.write", [
+        idem(),
+        f("title", "عنوان"),
+        f("message", "شرح", "textarea"),
+        f("category", "دسته‌بندی", "text", "", true),
+        sel("priority", "اولویت", ["normal", "low", "high", "urgent"]),
+      ]),
+      op("پاسخ مشتری", "POST", "/tickets/{id}/replies", "ticketing.write", [
+        id(),
+        idem(),
+        f("message", "پاسخ", "textarea"),
+      ]),
+      op(
+        "پذیرش تیکت",
+        "POST",
+        "/support/tickets/{id}/claim",
+        "ticketing.support.assign",
+        [id(), f("version", "نسخه", "number", "1")],
+      ),
+      op(
+        "پاسخ کارشناس",
+        "POST",
+        "/support/tickets/{id}/replies",
+        "ticketing.support.reply",
+        [id(), idem(), f("message", "پاسخ", "textarea")],
+      ),
+      op(
+        "تغییر وضعیت",
+        "POST",
+        "/support/tickets/{id}/status",
+        "ticketing.support.transition",
+        [
+          id(),
+          f("version", "نسخه", "number", "1"),
+          sel("status", "وضعیت", [
+            "in_progress",
+            "waiting_customer",
+            "resolved",
+          ]),
+        ],
+      ),
+      op(
+        "آزادسازی تیکت",
+        "POST",
+        "/support/tickets/{id}/release",
+        "ticketing.support.assign",
+        [id(), f("version", "نسخه", "number", "1")],
+      ),
+      op("بازگشایی تیکت", "POST", "/tickets/{id}/reopen", "ticketing.write", [
+        id(),
+        f("version", "نسخه", "number", "1"),
+      ]),
+      op(
+        "بستن تیکت",
+        "POST",
+        "/tickets/{id}/close",
+        "ticketing.write",
+        [id(), f("version", "نسخه", "number", "1")],
+        "تیکت بسته می‌شود.",
+        true,
+      ),
+    ],
+  },
+};
