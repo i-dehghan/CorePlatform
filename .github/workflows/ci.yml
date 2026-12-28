@@ -17,6 +17,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - run: npm run build:sdk && npm pack --dry-run --json ./packages/sdk
+      - run: npx tsc -p examples/react-sdk/tsconfig.json
       - run: npm run openapi && git diff --exit-code -- docs/openapi
       - run: npm audit --omit=dev --audit-level=high
   postgres:
@@ -60,6 +62,8 @@ jobs:
             ref: 6edcdb4d36ba8c5266902388495589810834f972
           - name: event-bus-0.22
             ref: c11e3a5948d7104a7595eabfccc05e8f9c7c33fe
+          - name: configuration-0.23
+            ref: df5bfda516a4f7d4399d712b296b0434530be73f
     services:
       postgres:
         image: postgres:17.12-bookworm
@@ -88,19 +92,27 @@ jobs:
         working-directory: imbria-ci
       - run: npm run build && npm run test:imbria && npm run test:events
         env:
+          WCP_IMBRIA_ACCEPTANCE_NATIVE: ${{ matrix.name == 'configuration-0.23' && '1' || '0' }}
           IMBRIA_REPO_DIR: imbria-ci
           WCP_TEST_NATIVE_POSTGRES: "1"
           WCP_TEST_POSTGRES_ADMIN_URL: postgresql://wcp_ci:ci-only-disposable@127.0.0.1:5432/postgres
       - name: Real protected Billing fulfillment, native PostgreSQL
-        if: matrix.name == 'fulfillment-0.21' || matrix.name == 'event-bus-0.22'
+        if: matrix.name == 'fulfillment-0.21' || matrix.name == 'event-bus-0.22' || matrix.name == 'configuration-0.23'
         run: npm run test:billing-fulfillment
         env:
           IMBRIA_REPO_DIR: imbria-ci
           WCP_TEST_NATIVE_POSTGRES: "1"
           WCP_TEST_POSTGRES_ADMIN_URL: postgresql://wcp_ci:ci-only-disposable@127.0.0.1:5432/postgres
       - name: Real event bus and signed webhook, native PostgreSQL
-        if: matrix.name == 'event-bus-0.22'
+        if: matrix.name == 'event-bus-0.22' || matrix.name == 'configuration-0.23'
         run: npm run test:event-bus
+        env:
+          IMBRIA_REPO_DIR: imbria-ci
+          WCP_TEST_NATIVE_POSTGRES: "1"
+          WCP_TEST_POSTGRES_ADMIN_URL: postgresql://wcp_ci:ci-only-disposable@127.0.0.1:5432/postgres
+      - name: Real protected product/environment configuration, native PostgreSQL
+        if: matrix.name == 'configuration-0.23'
+        run: npm run test:configuration
         env:
           IMBRIA_REPO_DIR: imbria-ci
           WCP_TEST_NATIVE_POSTGRES: "1"
@@ -120,6 +132,8 @@ jobs:
             ref: 6edcdb4d36ba8c5266902388495589810834f972
           - name: event-bus-0.22
             ref: c11e3a5948d7104a7595eabfccc05e8f9c7c33fe
+          - name: configuration-0.23
+            ref: df5bfda516a4f7d4399d712b296b0434530be73f
     env:
       STORYBOOK_DISABLE_TELEMETRY: "1"
     steps:
@@ -140,6 +154,7 @@ jobs:
       - run: npm exec -- playwright-core install --with-deps chromium
       - run: npm run build && npm run build:portal && npm run build:storybook
       - run: npm run test:portal
+      - run: node scripts/sdk-react-browser.mjs
         env:
           IMBRIA_REPO_DIR: imbria-ci
           WCP_BROWSER_ARTIFACTS: browser-artifacts
@@ -156,7 +171,7 @@ jobs:
       - run: docker build -t wcp-ci:local .
       - name: Independent service boot without production credentials
         run: |
-          for service in notification gateway files audit workflow payment billing ticketing events; do
+          for service in notification gateway files audit workflow payment billing ticketing events configuration; do
             docker run --rm -d --name "wcp-$service" -e SERVICE_NAME="$service" -e IMBRIA_ISSUER=http://127.0.0.1:8080/oidc -e 'IMBRIA_RESOURCES={"service-ci":"00000000-0000-4000-8000-000000000001"}' wcp-ci:local
             for i in $(seq 1 50); do
               if docker exec "wcp-$service" node -e "fetch('http://127.0.0.1:8090/health/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"; then break; fi

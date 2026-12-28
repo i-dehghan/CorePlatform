@@ -1,7 +1,7 @@
 export type Field = {
   key: string;
   label: string;
-  type?: "text" | "number" | "textarea" | "json" | "select" | "file" | "date";
+  type?: "text" | "number" | "textarea" | "json" | "select" | "boolean" | "file" | "date";
   initial?: string;
   choices?: string[];
   optional?: boolean;
@@ -62,6 +62,19 @@ const op = (
   danger,
   download,
 });
+const configurationScope = (): Field[] => [
+  id("product","کد محصول"),
+  {key:"environment",label:"محیط",type:"select",choices:["dev","sandbox","production"],initial:"sandbox",path:true},
+];
+const configurationItem = (): Field[] => [...configurationScope(),id("key","کلید")];
+const configBool = (): Field => ({key:"enabled",label:"فعال",type:"boolean",choices:["false","true"],initial:"false"});
+const versionFields = (): Field[] => [idem(),f("expectedVersion","نسخه فعلی (۰ برای ایجاد)","number","0")];
+const rollbackFields = (): Field[] => [
+  ...configurationItem(), idem(), f("expectedVersion","نسخه فعلی","number","2"),
+  f("targetVersion","نسخه مقصد","number","1"),
+  sel("reason","دلیل بازگشت",["configuration_error","release_rollback","operator_reviewed"]),
+];
+const configPath="/products/{product}/environments/{environment}";
 const graph = JSON.stringify(
   [
     {
@@ -301,6 +314,43 @@ export const catalog: Record<string, Service> = {
         id("id", "شناسه تحویل"), idem(),
         sel("reason", "دلیل بازپخش", ["receiver_recovered", "configuration_restored", "operator_reviewed"]),
       ], "فقط تحویل وب‌هوک ناموفق و اشتراک فعال قابل بازپخش است. این عملیات در سوابق ثبت می‌شود.", true),
+    ],
+  },
+  configuration: {
+    name: "تنظیمات و Feature Flag",
+    en: "Feature Flags & Configuration",
+    description: "کنترل قابلیت‌ها و تنظیمات غیرمحرمانه به تفکیک محصول و محیط",
+    accent: "#b7a2ff",
+    views: [
+      op("محصول‌ها و محیط‌ها","GET","/products","configuration.read"),
+      op("قابلیت‌ها","GET",configPath+"/flags","configuration.read",configurationScope()),
+      op("تاریخچه قابلیت","GET",configPath+"/flags/{key}/history","configuration.read",configurationItem()),
+      op("تنظیمات","GET",configPath+"/settings","configuration.read",configurationScope()),
+      op("تاریخچه تنظیم","GET",configPath+"/settings/{key}/history","configuration.read",configurationItem()),
+    ],
+    actions: [
+      op("تعریف یا ویرایش قابلیت","POST",configPath+"/flags/{key}/revisions","configuration.manage",[
+        ...configurationItem(),...versionFields(),configBool(),
+        f("rolloutPercent","درصد انتشار (۰ تا ۱۰۰)","number","0"),
+        json("allowlist","فهرست مجاز شناسه‌های پایدار","[]"),
+        json("denylist","فهرست مسدود شناسه‌های پایدار","[]"),
+        f("channels","کانال‌های مجاز (JSON)","json",undefined,true),
+        f("minClientVersion","حداقل نسخه برنامه (مثل 1.0.0)","text",undefined,true),
+      ],"قابلیت به‌تنهایی مجوز دسترسی کاربر نیست؛ ACL و پلن مستقل اعمال می‌شوند."),
+      op("پیش‌نمایش قابلیت","POST",configPath+"/flags/{key}/preview","configuration.read",[
+        ...configurationItem(),f("subjectRef","شناسه پایدار (غیرحساس)","text","@uuid"),
+        sel("channel","کانال",["web","mobile","service"]),
+        f("clientVersion","نسخه برنامه","text","1.0.0",true),
+      ],"شبیه‌سازی تصمیم انتشار برای شناسه مشخص؛ پیش‌نمایش مجوز امنیتی نیست."),
+      op("بازگشت نسخه قابلیت","POST",configPath+"/flags/{key}/rollback","configuration.rollback",rollbackFields(),
+        "نسخه جدید بر اساس نسخه قبلی ثبت می‌شود و تاریخچه حذف نمی‌شود.",true),
+      op("تعریف یا ویرایش تنظیم","POST",configPath+"/settings/{key}/revisions","configuration.manage",[
+        ...configurationItem(),...versionFields(),configBool(),
+        sel("type","نوع مقدار",["boolean","integer","string","string_list"]),
+        json("value","مقدار JSON غیرمحرمانه","false"),
+      ],"نوع مقدار بعد از ایجاد تغییر نمی‌کند. رمز، توکن و کلیدها در این سرویس ذخیره نمی‌شوند."),
+      op("بازگشت نسخه تنظیم","POST",configPath+"/settings/{key}/rollback","configuration.rollback",rollbackFields(),
+        "تنظیم قبلی به‌صورت نسخه جدید و قابل ممیزی ثبت می‌شود.",true),
     ],
   },
   workflow: {

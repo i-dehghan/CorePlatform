@@ -1,0 +1,1187 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "CorePlatform configuration",
+    "version": "0.1.0",
+    "description": "Route and permission inventory generated from actual NestJS controllers. Body/query details are documented in the service guide; this is not yet a full schema-generated client contract."
+  },
+  "paths": {
+    "/health/live": {
+      "get": {
+        "security": [],
+        "summary": "Liveness",
+        "responses": {
+          "200": {
+            "description": "Process alive"
+          }
+        }
+      }
+    },
+    "/health/ready": {
+      "get": {
+        "security": [],
+        "summary": "Database readiness",
+        "responses": {
+          "200": {
+            "description": "Ready"
+          },
+          "503": {
+            "description": "Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/configuration/products": {
+      "get": {
+        "operationId": "configuration_products_get",
+        "summary": "products",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-imbria-permission": "configuration.read",
+        "parameters": [
+          {
+            "name": "X-Imbria-Resource",
+            "in": "header",
+            "required": false,
+            "description": "Configured service audience; required when server serves multiple tenant resources.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Request-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Validation failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication failed"
+          },
+          "403": {
+            "description": "Permission or audience denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "429": {
+            "description": "Rate limit"
+          },
+          "503": {
+            "description": "Identity or downstream unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/configuration/products/{product}/environments/{environment}/flags": {
+      "get": {
+        "operationId": "configuration_flags_get",
+        "summary": "flags",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-imbria-permission": "configuration.read",
+        "parameters": [
+          {
+            "name": "product",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "environment",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Imbria-Resource",
+            "in": "header",
+            "required": false,
+            "description": "Configured service audience; required when server serves multiple tenant resources.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Request-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Validation failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication failed"
+          },
+          "403": {
+            "description": "Permission or audience denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "429": {
+            "description": "Rate limit"
+          },
+          "503": {
+            "description": "Identity or downstream unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/configuration/products/{product}/environments/{environment}/flags/{key}/history": {
+      "get": {
+        "operationId": "configuration_flagHistory_get",
+        "summary": "flag History",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-imbria-permission": "configuration.read",
+        "parameters": [
+          {
+            "name": "product",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "environment",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Imbria-Resource",
+            "in": "header",
+            "required": false,
+            "description": "Configured service audience; required when server serves multiple tenant resources.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Request-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Validation failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication failed"
+          },
+          "403": {
+            "description": "Permission or audience denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "429": {
+            "description": "Rate limit"
+          },
+          "503": {
+            "description": "Identity or downstream unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/configuration/products/{product}/environments/{environment}/flags/{key}/revisions": {
+      "post": {
+        "operationId": "configuration_flagSet_post",
+        "summary": "flag Set",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-imbria-permission": "configuration.manage",
+        "parameters": [
+          {
+            "name": "product",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "environment",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Imbria-Resource",
+            "in": "header",
+            "required": false,
+            "description": "Configured service audience; required when server serves multiple tenant resources.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Request-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Validation failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication failed"
+          },
+          "403": {
+            "description": "Permission or audience denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "429": {
+            "description": "Rate limit"
+          },
+          "503": {
+            "description": "Identity or downstream unavailable"
+          }
+        },
+        "requestBody": {
+          "description": "See linked service API documentation and domain validation for exact fields.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/configuration/products/{product}/environments/{environment}/flags/{key}/rollback": {
+      "post": {
+        "operationId": "configuration_flagRollback_post",
+        "summary": "flag Rollback",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-imbria-permission": "configuration.rollback",
+        "parameters": [
+          {
+            "name": "product",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "environment",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Imbria-Resource",
+            "in": "header",
+            "required": false,
+            "description": "Configured service audience; required when server serves multiple tenant resources.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Request-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Validation failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication failed"
+          },
+          "403": {
+            "description": "Permission or audience denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "429": {
+            "description": "Rate limit"
+          },
+          "503": {
+            "description": "Identity or downstream unavailable"
+          }
+        },
+        "requestBody": {
+          "description": "See linked service API documentation and domain validation for exact fields.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/configuration/products/{product}/environments/{environment}/flags/{key}/evaluate": {
+      "post": {
+        "operationId": "configuration_flagEvaluate_post",
+        "summary": "flag Evaluate",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-imbria-permission": "configuration.evaluate",
+        "parameters": [
+          {
+            "name": "product",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "environment",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Imbria-Resource",
+            "in": "header",
+            "required": false,
+            "description": "Configured service audience; required when server serves multiple tenant resources.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Request-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Validation failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication failed"
+          },
+          "403": {
+            "description": "Permission or audience denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "429": {
+            "description": "Rate limit"
+          },
+          "503": {
+            "description": "Identity or downstream unavailable"
+          }
+        },
+        "requestBody": {
+          "description": "See linked service API documentation and domain validation for exact fields.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/configuration/products/{product}/environments/{environment}/flags/{key}/preview": {
+      "post": {
+        "operationId": "configuration_flagPreview_post",
+        "summary": "flag Preview",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-imbria-permission": "configuration.read",
+        "parameters": [
+          {
+            "name": "product",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "environment",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Imbria-Resource",
+            "in": "header",
+            "required": false,
+            "description": "Configured service audience; required when server serves multiple tenant resources.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Request-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Validation failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication failed"
+          },
+          "403": {
+            "description": "Permission or audience denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "429": {
+            "description": "Rate limit"
+          },
+          "503": {
+            "description": "Identity or downstream unavailable"
+          }
+        },
+        "requestBody": {
+          "description": "See linked service API documentation and domain validation for exact fields.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/configuration/products/{product}/environments/{environment}/settings": {
+      "get": {
+        "operationId": "configuration_settings_get",
+        "summary": "settings",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-imbria-permission": "configuration.read",
+        "parameters": [
+          {
+            "name": "product",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "environment",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Imbria-Resource",
+            "in": "header",
+            "required": false,
+            "description": "Configured service audience; required when server serves multiple tenant resources.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Request-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Validation failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication failed"
+          },
+          "403": {
+            "description": "Permission or audience denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "429": {
+            "description": "Rate limit"
+          },
+          "503": {
+            "description": "Identity or downstream unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/configuration/products/{product}/environments/{environment}/settings/{key}/history": {
+      "get": {
+        "operationId": "configuration_settingHistory_get",
+        "summary": "setting History",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-imbria-permission": "configuration.read",
+        "parameters": [
+          {
+            "name": "product",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "environment",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Imbria-Resource",
+            "in": "header",
+            "required": false,
+            "description": "Configured service audience; required when server serves multiple tenant resources.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Request-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Validation failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication failed"
+          },
+          "403": {
+            "description": "Permission or audience denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "429": {
+            "description": "Rate limit"
+          },
+          "503": {
+            "description": "Identity or downstream unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/configuration/products/{product}/environments/{environment}/settings/{key}/revisions": {
+      "post": {
+        "operationId": "configuration_settingSet_post",
+        "summary": "setting Set",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-imbria-permission": "configuration.manage",
+        "parameters": [
+          {
+            "name": "product",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "environment",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Imbria-Resource",
+            "in": "header",
+            "required": false,
+            "description": "Configured service audience; required when server serves multiple tenant resources.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Request-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Validation failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication failed"
+          },
+          "403": {
+            "description": "Permission or audience denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "429": {
+            "description": "Rate limit"
+          },
+          "503": {
+            "description": "Identity or downstream unavailable"
+          }
+        },
+        "requestBody": {
+          "description": "See linked service API documentation and domain validation for exact fields.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/configuration/products/{product}/environments/{environment}/settings/{key}/rollback": {
+      "post": {
+        "operationId": "configuration_settingRollback_post",
+        "summary": "setting Rollback",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-imbria-permission": "configuration.rollback",
+        "parameters": [
+          {
+            "name": "product",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "environment",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Imbria-Resource",
+            "in": "header",
+            "required": false,
+            "description": "Configured service audience; required when server serves multiple tenant resources.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Request-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Validation failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication failed"
+          },
+          "403": {
+            "description": "Permission or audience denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "429": {
+            "description": "Rate limit"
+          },
+          "503": {
+            "description": "Identity or downstream unavailable"
+          }
+        },
+        "requestBody": {
+          "description": "See linked service API documentation and domain validation for exact fields.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/configuration/products/{product}/environments/{environment}/settings/{key}/value": {
+      "get": {
+        "operationId": "configuration_settingValue_get",
+        "summary": "setting Value",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-imbria-permission": "configuration.consume",
+        "parameters": [
+          {
+            "name": "product",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "environment",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Imbria-Resource",
+            "in": "header",
+            "required": false,
+            "description": "Configured service audience; required when server serves multiple tenant resources.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Request-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Validation failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication failed"
+          },
+          "403": {
+            "description": "Permission or audience denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "429": {
+            "description": "Rate limit"
+          },
+          "503": {
+            "description": "Identity or downstream unavailable"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Imbria opaque OAuth access token scoped to this resource; never an ID/refresh token."
+      }
+    },
+    "schemas": {
+      "Problem": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "requestId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "title",
+          "status"
+        ]
+      }
+    }
+  },
+  "x-imbria-permissions": [
+    "configuration.consume",
+    "configuration.evaluate",
+    "configuration.manage",
+    "configuration.read",
+    "configuration.rollback"
+  ]
+}

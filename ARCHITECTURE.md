@@ -30,3 +30,7 @@ Billing allocates a product-scoped buyer account and writes subscription, invoic
 ### Event Bus & Webhooks
 
 The independent Event API publishes immutable events and atomically fans them out into local subscription delivery rows. Pull consumers read and acknowledge through scoped tenant API; the external webhook worker uses operator-bound aliases, isolated signing keys, strict destination validation and durable leased retries. Stable delivery IDs support receiver-side deduplication; manual replay is independently permissioned and audited. See ADR 0004 and `docs/event-bus.md`. This introduces no shared store, existing bridge migration or real delivery.
+
+### Feature Flags & non-secret Configuration
+
+Independent product/environment resource bindings, versioned current heads, append-only revisions, exact typed settings and deterministic cohort policy. Live Imbria user/machine permissions apply to every protected request; product evaluation additionally binds the exact product/environment audience. These non-security rollout decisions do not alter central ACL or business plan policy. No credentials/secret vault or external event delivery in this slice. See ADR 0005 and `docs/configuration-service.md`.

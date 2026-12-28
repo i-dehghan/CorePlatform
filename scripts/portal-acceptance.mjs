@@ -130,6 +130,9 @@ try {
     const a = await provision(name, tenants[0]),
       b =
         name === "notification" ? await provision(name, tenants[1]) : undefined;
+    if(name==="configuration")process.env.WCP_CONFIG_PRODUCTS=JSON.stringify([
+      {organizationId:org,product:"erp",environment:"sandbox",resource:a.clientId},
+    ]);
     const { service } = await import(
       "../dist/services/" + name + "/src/index.js"
     );
@@ -177,6 +180,12 @@ try {
   await page.getByRole("heading", { name: "قالب‌ها", exact: true }).waitFor();
   const release = JSON.parse(readFileSync("package.json","utf8")).version.replace(/[0-9]/g, digit => "۰۱۲۳۴۵۶۷۸۹"[Number(digit)]);
   await page.getByText("نسخه "+release+" · محیط آزمایشی",{exact:true}).waitFor();
+  await page.getByRole("button",{name:"تنظیم ظاهر",exact:true}).click();
+  await page.getByLabel("رنگ اصلی",{exact:true}).selectOption("teal");
+  await page.getByLabel("تراکم نمایش",{exact:true}).selectOption("compact");
+  await page.waitForFunction(()=>document.documentElement.dataset.palette==="teal"&&document.documentElement.dataset.density==="compact");
+  await page.getByLabel("تراکم نمایش",{exact:true}).selectOption("comfortable");
+  await page.getByRole("button",{name:"پایان",exact:true}).click();
   const api = (method, path, body) =>
     page.evaluate(
       async ({ method, path, body }) => {
@@ -340,6 +349,30 @@ try {
   const eventOut=resolve(process.env.WCP_BROWSER_ARTIFACTS??temp);
   mkdirSync(eventOut,{recursive:true});
   await page.screenshot({path:join(eventOut,"event-bus.png"),fullPage:true});
+  await go("configuration");
+  await page.getByRole("button",{name:"عملیات",exact:true}).click();
+  await page.getByRole("button",{name:"تعریف یا ویرایش قابلیت",exact:true}).click();
+  await page.getByLabel("کد محصول",{exact:true}).fill("erp");
+  await page.getByLabel("کلید",{exact:true}).fill("new-layout");
+  await page.getByLabel("فعال",{exact:true}).selectOption("true");
+  await page.getByLabel("درصد انتشار (۰ تا ۱۰۰)",{exact:true}).fill("100");
+  await page.getByRole("button",{name:"ثبت درخواست"}).click();
+  await page.getByText("عملیات با موفقیت انجام شد.").waitFor();
+  const configRoot="configuration/products/erp/environments/sandbox";
+  const configFlags=await api("GET",configRoot+"/flags");
+  assert.equal(configFlags.status,200);assert.equal(configFlags.data.items[0].key,"new-layout");assert.equal(configFlags.data.items[0].enabled,true);
+  const preview=await api("POST",configRoot+"/flags/new-layout/preview",{subjectRef:"portal-fixture",channel:"web",clientVersion:"1.0.0"});
+  assert.equal(preview.status,201);assert.equal(preview.data.enabled,true);
+  const setting=await api("POST",configRoot+"/settings/page-size/revisions",{expectedVersion:0,idempotencyKey:"portal-setting",type:"integer",value:25,enabled:true});
+  assert.equal(setting.status,201);
+  await page.getByRole("button",{name:"نمایش و جست‌وجو",exact:true}).click();
+  await page.getByRole("button",{name:"قابلیت‌ها",exact:true}).click();
+  await page.getByLabel("کد محصول",{exact:true}).fill("erp");
+  await page.getByRole("button",{name:"نمایش",exact:true}).click();
+  await page.getByText("new-layout",{exact:true}).waitFor();
+  const configOut=resolve(process.env.WCP_BROWSER_ARTIFACTS??temp);
+  mkdirSync(configOut,{recursive:true});
+  await page.screenshot({path:join(configOut,"configuration.png"),fullPage:true});
   await go("ticketing");
   await page.getByRole("button", { name: "عملیات", exact: true }).click();
   await page.getByLabel("عنوان", { exact: true }).fill("تیکت واقعی تست");
@@ -353,9 +386,12 @@ try {
   const sess = await page.evaluate(() =>
     fetch("/bff/session").then((r) => r.json()),
   );
-  assert.equal(Object.keys(sess.session.connected).length, 9);
+  assert.equal(Object.keys(sess.session.connected).length, 10);
   assert.ok(!JSON.stringify(sess).includes("access_token"));
-  assert.equal(await page.evaluate(() => localStorage.length), 0);
+  // Only the explicit presentation preference record may persist; no identity
+  // token, credential, or tenant scope storage is permitted.
+  const storedPrefs=await page.evaluate(()=>Object.fromEntries(Object.keys(localStorage).map(k=>[k,JSON.parse(localStorage.getItem(k))])));
+  assert.deepEqual(storedPrefs,{"wcp-ui-appearance":{theme:"dark",palette:"teal",density:"comfortable"}});
   assert.ok(
     (await context.cookies(origin)).find((c) => c.name === "wcp.sid").httpOnly,
   );
@@ -455,7 +491,7 @@ try {
   );
   await storyPage.close();
   console.log(
-    "Real Chromium portal: nine independent Imbria resource sessions, actual service writes, RTL desktop/mobile, tenant switch, CSRF, revocation and logout passed.",
+    "Real Chromium portal: ten independent Imbria resource sessions, actual service writes, RTL desktop/mobile, tenant switch, CSRF, revocation and logout passed.",
   );
 } finally {
   await browser?.close();

@@ -1,6 +1,6 @@
 # WebNegah Core Platform
 
-Reusable product infrastructure, independent of the Imbria IAM repository. **0.4.0 is a functional Sandbox platform with administration portal**, not an approved production installation. Nine independently runnable NestJS/TypeScript services; each owns its PostgreSQL database and delegates authorization to Imbria's existing OIDC/OAuth API. PGlite is available for local development without Docker.
+Reusable product infrastructure, independent of the Imbria IAM repository. **0.5.0 is a functional Sandbox platform with administration portal**, not an approved production installation. Ten independently runnable NestJS/TypeScript services; each owns its PostgreSQL database and delegates authorization to Imbria's existing OIDC/OAuth API. PGlite is available for local development without Docker.
 
 | Service | API root | Implementation guide |
 |---|---|---|
@@ -13,10 +13,11 @@ Reusable product infrastructure, independent of the Imbria IAM repository. **0.4
 | Subscription & Billing | `/api/v1/billing` | [Plans, invoices and quotas](docs/billing-service.md) |
 | Ticketing | `/api/v1/ticketing` | [Tickets, ownership, assignment and SLA](docs/ticketing-service.md) |
 | Event Bus & Webhooks | `/api/v1/events` | [Durable publish, inbox, signed delivery](docs/event-bus.md) |
+| Feature Flags & Configuration | `/api/v1/configuration` | [Typed settings, versioned rollout, exact scopes](docs/configuration-service.md) |
 
 ## Run locally
 
-Requires Node.js 24 and an Imbria Sandbox instance (see [IAM](https://github.com/i-dehghan/IAM), latest pinned candidate 0.22.0 `c11e3a5948d7104a7595eabfccc05e8f9c7c33fe`; previous compatibility lanes retained).
+Requires Node.js 24 and an Imbria Sandbox instance (see [IAM](https://github.com/i-dehghan/IAM), latest pinned candidate 0.23.0 `df5bfda516a4f7d4399d712b296b0434530be73f`; previous compatibility lanes retained).
 
 ```sh
 npm ci
@@ -25,7 +26,7 @@ npm run build
 npm start -- notification
 ```
 
-Each process listens on `127.0.0.1:8090` by default; configure a different `PORT`, **service-specific** `IMBRIA_RESOURCES` and `DATA_DIR`/`DATABASE_URL` for each process, or use a separate working environment file. Set `SERVICE_NAME` or pass the service name as argument. Later services use the names `gateway`, `files`, `audit`, `workflow`, `payment`, `billing`, `ticketing`, `events`. `GET /health/live` and `/health/ready` do not require authentication; every domain operation requires the correct Imbria permission and access token. See [integration guide](docs/integration.md) and generated [OpenAPI route/scope inventory](docs/openapi/).
+Each process listens on `127.0.0.1:8090` by default; configure a different `PORT`, **service-specific** `IMBRIA_RESOURCES` and `DATA_DIR`/`DATABASE_URL` for each process, or use a separate working environment file. Set `SERVICE_NAME` or pass the service name as argument. Later services use the names `gateway`, `files`, `audit`, `workflow`, `payment`, `billing`, `ticketing`, `events`, `configuration`. `GET /health/live` and `/health/ready` do not require authentication; every domain operation requires the correct Imbria permission and access token. See [integration guide](docs/integration.md) and generated [OpenAPI route/scope inventory](docs/openapi/).
 
 - Local PGlite is persisted in `.data/<name>`; it is **single-process** development storage. Native PostgreSQL is the deployment target; allocate a distinct database and service role for each service. Sharing a database or adopting an unowned nonempty schema is refused automatically. No cross-service SQL or IAM tables are accessed by these services.
 - To run independent sandbox notification worker, set a dedicated **development** PostgreSQL connection and run `npm run worker:notification`. With embedded PGlite use the scoped sandbox dispatch API. No real SMS/email/push or payment is sent. Production mode refuses to start the sandbox-only notification/payment services.
@@ -52,3 +53,5 @@ See [architecture](ARCHITECTURE.md), [status](PROJECT_STATUS.md), [roadmap](ROAD
 Free subscription fulfillment to Imbria: see [Billing integration](docs/billing-service.md#imbria-plan-fulfillment-no-charge-slice-03). The separate nonproduction worker is `npm run worker:billing-fulfillment`; existing financial and quota records remain authoritative in Billing. Paid activation requires a future verified live settlement.
 
 The independent Event Bus API runs as `npm start -- events`. Its native nonproduction webhook worker is `npm run worker:events`; explicit endpoint aliases, protected signing keys and opt-in are required. See [Event Bus contract and operations](docs/event-bus.md). No network destination is inferred or contacted without explicit worker configuration.
+
+The independent Feature Flags & Configuration API runs as `npm start -- configuration` with operator-owned exact product/environment resource mappings. Flags are never security authorization, and settings contain no secrets. See [scope, revisions and SDK](docs/configuration-service.md). The internal framework-independent SDK builds with `npm run build:sdk`; configuration has a typed wrapper and existing services remain accessible through the standard transport.

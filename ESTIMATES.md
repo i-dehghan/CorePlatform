@@ -4,7 +4,7 @@ Actual time for this first MVP is tracked by implementation/acceptance rather th
 
 | Area | Rough effort | Key dependency |
 |---|---:|---|
-| Full contract schemas + SDK | 3–6 days | stable domain APIs |
+| Remaining full contract schemas + SDK | 3–6 days | stable domain APIs; configuration typed wrapper and internal package build implemented |
 | Remaining Design System components + operator experience | 8–14 days | approved UI and portal SSO |
 | Producer connectors, event retention, scheduling and observability | 5–10 days | initial durable Event Bus, inbox, signed worker and replay implemented; operational broker/telemetry and security review remain |
 | Real notification and object storage/scanning | 5–10 days | approved provider accounts |
@@ -12,3 +12,5 @@ Actual time for this first MVP is tracked by implementation/acceptance rather th
 | Gateway, HA, security/load, backup and pilot | 8–15 days | target infrastructure and security reviewer |
 
 Ranges can overlap across independent teams. Real integration credentials, provider onboarding, penetration testing or organizational approval are external dependencies, not schedule guarantees. No pricing implied.
+
+Feature Flags and non-secret configuration MVP are implemented. Estimate separate secret vault and secure rotation/integration after selecting an audited storage/KMS and deployment policy. No secret infrastructure has been deployed.

@@ -16,6 +16,7 @@ import {
   GitBranch,
   Headphones,
   RadioTower,
+  SlidersHorizontal,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -37,6 +38,7 @@ import "../../../packages/design-system/src/tokens.css";
 import "../../../packages/design-system/src/index";
 import "./style.css";
 import { catalog, type Operation, type Field } from "./catalog";
+import { AppearanceControl,useAppearance } from "./appearance";
 const icons = {
   notification: Bell,
   gateway: GitBranch,
@@ -47,6 +49,7 @@ const icons = {
   billing: FileText,
   ticketing: Headphones,
   events: RadioTower,
+  configuration: SlidersHorizontal,
 };
 type ServiceKey = keyof typeof icons;
 const keyList = Object.keys(catalog) as ServiceKey[];
@@ -64,6 +67,16 @@ const labelMap: Record<string, string> = {
   name: "نام",
   title: "عنوان",
   version: "نسخه",
+  product: "محصول",
+  environment: "محیط",
+  resource: "منبع Imbria",
+  kind: "نوع",
+  rolloutPercent: "درصد انتشار",
+  settingType: "نوع مقدار",
+  settingValue: "مقدار تنظیم",
+  sourceVersion: "نسخه مبدا",
+  reason: "دلیل",
+  bucket: "گروه انتشار",
   status: "وضعیت",
   channel: "کانال",
   recipient: "گیرنده",
@@ -128,6 +141,25 @@ const translations: Record<string, string> = {
   delivered: "تحویل ثبت شد",
   dead: "نیازمند بررسی",
   pull: "صندوق دریافت",
+  flag: "قابلیت",
+  setting: "تنظیم",
+  dev: "توسعه",
+  sandbox: "آزمایشی",
+  production: "عملیاتی",
+  boolean: "منطقی",
+  integer: "عدد صحیح",
+  string: "متن",
+  string_list: "فهرست متن",
+  set: "ثبت نسخه",
+  rollback: "بازگشت نسخه",
+  missing: "تعریف نشده",
+  disabled: "غیرفعال",
+  excluded: "مستثنا",
+  not_allowlisted: "خارج از فهرست مجاز",
+  constraint_mismatch: "شرایط برقرار نیست",
+  outside_cohort: "خارج از گروه انتشار",
+  configuration_error: "خطای تنظیم",
+  release_rollback: "بازگشت انتشار",
   webhook: "وب‌هوک",
   receiver_recovered: "بازیابی گیرنده",
   configuration_restored: "اصلاح پیکربندی",
@@ -279,7 +311,7 @@ function Table({ data }: { data: any }) {
                   <td
                     key={k}
                     className={k === "id" ? "mono" : ""}
-                    title={display(r?.[k])}
+                    title={k === "settingValue" && typeof r?.[k] === "string" ? r[k] : display(r?.[k])}
                   >
                     {["status", "state", "outcome", "priority", "enabled"].includes(
                       k,
@@ -310,7 +342,7 @@ function Table({ data }: { data: any }) {
                         {display(r[k])}
                       </Badge>
                     ) : (
-                      display(r?.[k])
+                      k === "settingValue" && typeof r?.[k] === "string" ? r[k] : display(r?.[k])
                     )}
                   </td>
                 ))}
@@ -432,7 +464,9 @@ function OperationPanel({
             ? Number(value)
             : field.type === "json"
               ? JSON.parse(value)
-              : value;
+              : field.type === "boolean"
+                ? value === "true"
+                : value;
         if (operation.method === "GET" || operation.method === "DELETE")
           params.set(field.key, String(cast));
         else body[field.key] = cast;
@@ -561,8 +595,9 @@ function OperationPanel({
                     onChange={(e) => setFile(e.target.files?.[0] ?? null)}
                     required
                   />
-                ) : field.type === "select" ? (
+                ) : field.type === "select" || field.type === "boolean" ? (
                   <select
+                    aria-label={field.label + (field.optional ? " (اختیاری)" : "")}
                     value={values[field.key] ?? ""}
                     onChange={(e) =>
                       setValues({ ...values, [field.key]: e.target.value })
@@ -689,7 +724,8 @@ function App() {
     q.addEventListener("change", update);
     return () => q.removeEventListener("change", update);
   }, []);
-  const [theme, setTheme] = useState("dark");
+  const appearance = useAppearance();
+  const theme = appearance.appearance.theme;
   const [selected, setSelected] = useState(0);
   const [action, setAction] = useState(false);
   const [refresh, setRefresh] = useState(0);
@@ -719,9 +755,6 @@ function App() {
     setAction(false);
     setMobile(false);
   }, [active]);
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-  }, [theme]);
   const session = state?.session;
   const tenantInfo = state?.tenants.find((t) => t.id === tenant);
   const connected = (k: string) =>
@@ -768,7 +801,7 @@ function App() {
           <LayoutDashboard size={20} /> نمای کلی
         </a>
         <div className="sidebar-label">زیرساخت محصولات</div>
-        {keyList.slice(0, 5).map((k) => {
+        {keyList.slice(0, 6).map((k) => {
           const Icon = icons[k];
           return (
             <a
@@ -784,7 +817,7 @@ function App() {
           );
         })}
         <div className="sidebar-label">قابلیت‌های کسب‌وکار</div>
-        {keyList.slice(5).map((k) => {
+        {keyList.slice(6).map((k) => {
           const Icon = icons[k];
           return (
             <a
@@ -852,10 +885,11 @@ function App() {
             <button
               className="icon-btn"
               aria-label="تغییر پوسته"
-              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+              onClick={() => appearance.setTheme(theme === "dark" ? "light" : "dark")}
             >
               {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
             </button>
+            <AppearanceControl settings={appearance}/>
             {session && (
               <button
                 className="icon-btn"

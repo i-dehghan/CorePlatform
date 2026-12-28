@@ -32,3 +32,23 @@
   --wcp-shadow: 0 12px 28px #24365013;
   color-scheme: light;
 }
+
+/* Bounded display presets only; no arbitrary CSS input or identity settings. */
+[data-palette="teal"] {
+  --wcp-accent: #65dec8;
+  --wcp-accent-solid: #087c71;
+  --wcp-focus: 0 0 0 3px #65dec866;
+}
+[data-theme="light"][data-palette="teal"] {
+  --wcp-accent: #08776c;
+  --wcp-accent-solid: #08776c;
+}
+[data-palette="slate"] {
+  --wcp-accent: #a9c2ee;
+  --wcp-accent-solid: #516e9d;
+  --wcp-focus: 0 0 0 3px #a9c2ee66;
+}
+[data-theme="light"][data-palette="slate"] {
+  --wcp-accent: #405d92;
+  --wcp-accent-solid: #405d92;
+}

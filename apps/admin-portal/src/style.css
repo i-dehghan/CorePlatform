@@ -751,3 +751,28 @@ footer {
   min-height: 36px;
   font-size: 12px;
 }
+
+.appearance-dialog {
+  width: min(440px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  border: 1px solid var(--wcp-border);
+  border-radius: 20px;
+  padding: 22px;
+  background: var(--wcp-panel);
+  color: var(--wcp-text);
+  box-shadow: var(--wcp-shadow);
+}
+.appearance-dialog::backdrop { background: #0008; }
+.appearance-fields { display: grid; gap: 14px; margin: 20px 0; }
+.appearance-fields label { display: grid; gap: 6px; color: var(--wcp-muted); }
+.appearance-fields select {
+  min-height: 44px; padding: 8px 12px; color: var(--wcp-text);
+  background: var(--wcp-bg); border: 1px solid var(--wcp-border); border-radius: 10px;
+}
+.appearance-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.appearance-actions button { min-height: 44px; }
+[data-density="compact"] table th,[data-density="compact"] table td { padding-block: 9px; }
+@media (max-width: 520px) {
+  .header-actions .icon-btn { width: 44px; min-height: 44px; }
+}

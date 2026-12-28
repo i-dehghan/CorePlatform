@@ -5,8 +5,8 @@ import { randomBytes } from "node:crypto";
 export const ORG_A = "00000000-0000-4000-8000-000000000001",
   ORG_B = "00000000-0000-4000-8000-000000000002";
 export async function withService(def, fn, opts = {}) {
-  const resources = { [`${def.name}-a`]: ORG_A, [`${def.name}-b`]: ORG_B };
-  const tokens = {
+  const resources = opts.resources ?? { [`${def.name}-a`]: ORG_A, [`${def.name}-b`]: ORG_B };
+  const tokens = opts.tokens ?? {
     "tenant-a": { org: ORG_A, client: "machine-a" },
     "tenant-a2": { org: ORG_A, client: "machine-a2" },
     "tenant-b": { org: ORG_B, client: "machine-b" },
@@ -26,7 +26,7 @@ export async function withService(def, fn, opts = {}) {
     const token = req.headers.authorization?.replace(/^Bearer /, "");
     const p = tokens[token];
     if (!p && token !== "denied") return send(401, {});
-    const expected = `${def.name}-${p?.org === ORG_B ? "b" : "a"}`;
+    const expected = p?.resource ?? `${def.name}-${p?.org === ORG_B ? "b" : "a"}`;
     if (req.url === "/api/v1/service/check") {
       if (p?.subject) return send(401, {});
       let body = "";
@@ -34,7 +34,8 @@ export async function withService(def, fn, opts = {}) {
       const { resource, permission } = JSON.parse(body);
       if (resource !== expected) return send(403, {});
       return send(201, {
-        allowed: token !== "denied" && !denied.has(token + ":" + permission),
+        allowed: token !== "denied" && !denied.has(token + ":" + permission) &&
+          (!p?.permissions || p.permissions.includes(permission)),
         clientId: p?.client ?? "denied",
         organizationId: p?.org ?? ORG_A,
         audience: `urn:imbria:api:${expected}`,
@@ -42,7 +43,7 @@ export async function withService(def, fn, opts = {}) {
     }
     if (req.url === "/api/v1/profile" && p?.subject) {
       const permissions =
-        opts.userPermissions ??
+        p.permissions ?? opts.userPermissions ??
         [
           "read",
           "write",
@@ -108,7 +109,7 @@ export async function withService(def, fn, opts = {}) {
         method,
         headers: {
           ...(token ? { authorization: `Bearer ${token}` } : {}),
-          "x-imbria-resource": `${def.name}-${tokens[token]?.org === ORG_B ? "b" : "a"}`,
+          "x-imbria-resource": tokens[token]?.resource ?? `${def.name}-${tokens[token]?.org === ORG_B ? "b" : "a"}`,
           ...(body === undefined ? {} : { "content-type": "application/json" }),
           ...headers,
         },

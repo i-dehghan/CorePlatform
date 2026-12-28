@@ -1,6 +1,6 @@
 {
   "name": "webnegah-core-platform",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -23,7 +23,9 @@
     "worker:billing-fulfillment": "node --env-file-if-exists=.env dist/scripts/billing-fulfillment-worker.js",
     "test:billing-fulfillment": "node scripts/billing-fulfillment-acceptance.mjs",
     "worker:events": "node --env-file-if-exists=.env dist/scripts/event-webhook-worker.js",
-    "test:event-bus": "node scripts/event-bus-acceptance.mjs"
+    "test:event-bus": "node scripts/event-bus-acceptance.mjs",
+    "test:configuration": "node scripts/configuration-acceptance.mjs",
+    "build:sdk": "tsc -p packages/sdk/tsconfig.json"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.4",

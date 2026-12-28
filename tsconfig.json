@@ -12,6 +12,7 @@
     "emitDecoratorMetadata": true,
     "sourceMap": true
   },
+  "exclude": ["packages/sdk/dist"],
   "include": [
     "packages/**/*.ts",
     "services/**/*.ts",

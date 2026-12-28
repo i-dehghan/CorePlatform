@@ -8,6 +8,10 @@
 
 0.4 — Independent Event Bus & Webhooks: tenant-scoped durable publish, pull inbox, signed alias-controlled delivery, lease/retry/dead-letter, audited replay, RTL operator views. Broader producer integration, scheduler, broker scaling and retention remain pending.
 
-0.5 — Commercial readiness: real payment provider under explicit approval, signed webhook verification and reconciliation, billing event consumption/activation only verified settlement. Tax/pricing and subscription policy reviewed.
+0.5 — Independent Feature Flags and non-secret Configuration: product/environment scopes, deterministic rollout, typed immutable revisions and audited rollback, internal SDK and flexible RTL portal. Secrets vault and authenticated change publication remain separate.
+
+0.6 — Commercial readiness: real payment provider under explicit approval, signed webhook verification and reconciliation, billing event consumption/activation only verified settlement. Tax/pricing and subscription policy reviewed.
 
 0.9 — Controlled Sandbox on target infrastructure, independent deployment/HA, real consuming product, retention/backup/restore, security & load acceptance. 1.0 only after formal operator acceptance; no deployment automatically.
+
+SDK delivery: typed server/browser BFF adapters for all ten 0.5 capability areas; complete endpoint schemas, wider language SDKs and further endpoint coverage remain incremental.

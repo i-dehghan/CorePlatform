@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0] - 2026-12-28
+- Tenth independent Feature Flags & Configuration service with DDD application ports, immutable tenant/product/environment resource binding, deterministic percentage cohort, allowlist/constraints and safe disabled defaults.
+- Exact typed non-secret settings, optimistic revisions, idempotent audited rollback. No secret storage or security authorization via flags.
+- Internal framework-independent SDK package and typed ConfigurationClient with runtime validation and safe fallback helpers. Ten capability feature modules, server-only token configuration, same-origin cookie BFF client, React 19 optional provider/hooks and sample, no public npm release.
+- Responsive RTL product/environment controls, configuration history/preview and shared allowlisted theme/palette/density appearance preferences; no auth storage in browser.
+- Exact Imbria 0.23 candidate added while preserving 0.16/0.20/0.21/0.22 compatibility lanes. No external provider/payment/production deployment.
+
 ## [0.4.0] - 2026-12-28
 - Ninth independent Event Bus API/store: immutable tenant event records, idempotent transactional fanout, pull inbox receipts and sequence pagination.
 - Independent opt-in nonproduction signed webhook worker with fixed operator aliases, HTTPS/public IPv4 DNS pinning, no redirect, bounded retries/dead-letter and explicit key rotation/replay.

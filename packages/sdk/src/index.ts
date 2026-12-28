@@ -19,6 +19,7 @@ export interface ClientOptions {
 export class CorePlatformClient {
   private base: URL;
   constructor(private config: ClientOptions) {
+    if (typeof window !== "undefined") throw new Error("CorePlatformClient is server-only");
     this.base = new URL(config.baseUrl);
     const b = this.base;
     if (
@@ -49,6 +50,7 @@ export class CorePlatformClient {
     method: "GET" | "POST" | "PUT" | "PATCH" | "DELETE",
     path: string,
     body?: unknown,
+    signal?: AbortSignal,
   ): Promise<T> {
     if (
       !path.startsWith("/api/v1/") ||
@@ -72,7 +74,7 @@ export class CorePlatformClient {
       },
       body: body === undefined ? undefined : JSON.stringify(body),
       redirect: "error",
-      signal: AbortSignal.timeout(this.config.timeoutMs ?? 8000),
+      signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(this.config.timeoutMs ?? 8000)]) : AbortSignal.timeout(this.config.timeoutMs ?? 8000),
     });
     if (!response.ok) {
       await response.body?.cancel();
@@ -85,3 +87,10 @@ export class CorePlatformClient {
     return (await response.json()) as T;
   }
 }
+
+export {
+  ConfigurationClient,
+  type ConfigurationEnvironment,type ConfigurationRollback,type FlagContext,type FlagChange,
+  type FlagDefinition,type FlagEvaluation,type FlagRevision,type SettingChange,type SettingDefinition,
+  type SettingRevision,type SettingTypes,type SettingValue,type ProductEnvironment,
+} from "./configuration.js";

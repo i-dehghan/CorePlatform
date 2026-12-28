@@ -5,6 +5,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { Pool } from "pg";
 import { createService } from "../dist/packages/runtime/src/index.js";
 const root = resolve(process.env.IMBRIA_REPO_DIR ?? "../iam-lifecycle");
 const temp = mkdtempSync(join(tmpdir(), "wcp-real-imbria-"));
@@ -20,15 +21,36 @@ Object.assign(process.env, {
 });
 delete process.env.DATABASE_URL;
 delete process.env.IMBRIA_REDIS_URL;
+let nativeAdmin;
+const nativeDbs = [];
+async function disposableDb(label) {
+  if (process.env.WCP_IMBRIA_ACCEPTANCE_NATIVE !== "1") return undefined;
+  const u = new URL(process.env.WCP_TEST_POSTGRES_ADMIN_URL ?? "");
+  if (!["127.0.0.1", "localhost", "[::1]"].includes(u.hostname) ||
+      u.pathname !== "/postgres" || u.username !== "wcp_ci" ||
+      !/^[a-z][a-z0-9_]{0,20}$/.test(label))
+    throw Error("Use isolated loopback wcp_ci/postgres only");
+  nativeAdmin ??= new Pool({connectionString:u.href});
+  const name = "wcp_oauth_" + label + "_" + randomBytes(8).toString("hex") + "_ci";
+  await nativeAdmin.query("CREATE DATABASE " + name);
+  nativeDbs.push(name);
+  u.pathname = "/" + name;
+  return u.href;
+}
+
 const load = (path) =>
   import(pathToFileURL(join(root, "apps/api/dist", path)).href);
+let iam, app;
+try {
+const identityDb = await disposableDb("identity");
+if (identityDb) process.env.DATABASE_URL = identityDb;
 const { provisionSecrets } = await load("platform/config.js");
 provisionSecrets();
 const { hashPassword } = await load("identity/service.js");
 const { createApp } = await load("main.js");
 const { Database } = await load("platform/db.js");
 const { createClientSecret } = await load("protocol/client-policy.js");
-const iam = await createApp();
+iam = await createApp();
 const specs = [
   ["notification", "/api/v1/notification/messages", "notification.read"],
   ["gateway", "/api/v1/gateway/routes", "gateway.read"],
@@ -39,8 +61,8 @@ const specs = [
   ["billing", "/api/v1/billing/plans", "billing.read"],
   ["ticketing", "/api/v1/ticketing/tickets", "ticketing.read"],
   ["events", "/api/v1/events/records", "events.read"],
+  ["configuration", "/api/v1/configuration/products", "configuration.read"],
 ];
-let app;
 const cookies = new Map();
 async function browser(path, options = {}) {
   const headers = { ...(options.headers ?? {}) };
@@ -128,7 +150,6 @@ async function userToken(target, secret, password) {
   }
   throw new Error("OIDC redirect limit");
 }
-try {
   await iam.listen(18097, "127.0.0.1");
   const db = iam.get(Database);
   const orgA = randomUUID(),
@@ -214,6 +235,7 @@ try {
         ...(same ? { [same.target]: orgA } : {}),
       },
       dataDir: "memory://",
+      databaseUrl: await disposableDb(name),
     });
     await app.listen(0, "127.0.0.1");
     const endpoint = await app.getUrl();
@@ -338,10 +360,14 @@ try {
     );
   }
   console.log(
-    "9 independent services accepted live Imbria sandbox-issued user and machine tokens.",
+    "10 independent services accepted live Imbria sandbox-issued user and machine tokens.",
   );
 } finally {
   await app?.close();
-  await iam.close();
+  await iam?.close();
+  if (nativeAdmin) {
+    for (const name of nativeDbs.reverse()) await nativeAdmin.query("DROP DATABASE " + name);
+    await nativeAdmin.end();
+  }
   rmSync(temp, { recursive: true, force: true });
 }

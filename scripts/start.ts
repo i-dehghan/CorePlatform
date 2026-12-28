@@ -13,6 +13,7 @@ const modules: Record<string, () => Promise<{ service: ServiceDefinition }>> = {
   billing: () => import("../services/billing/src/index.js"),
   ticketing: () => import("../services/ticketing/src/index.js"),
   events: () => import("../services/events/src/index.js"),
+  configuration: () => import("../services/configuration/src/index.js"),
 };
 const name = process.argv[2] ?? process.env.SERVICE_NAME ?? "";
 if (!Object.hasOwn(modules, name))
