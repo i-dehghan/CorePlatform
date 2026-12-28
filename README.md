@@ -47,3 +47,5 @@ See [architecture](ARCHITECTURE.md), [status](PROJECT_STATUS.md), [roadmap](ROAD
 ## Shared administration and service integration (0.2)
 
 `npm run build:portal && npm run start:portal` starts the independent Persian RTL portal using configured Imbria resource clients; see [portal setup](docs/admin-portal.md). `npm run build:storybook` builds the framework-neutral Design System documentation. `npm run worker:ticket-outbox` dispatches ticket events to isolated Audit/Notification APIs using OAuth machine tokens and durable retries; see [outbox setup](docs/ticket-outbox.md). Both remain Sandbox capabilities; real provider and HA rollout are not authorized. The API v1 route inventory is unchanged, so existing clients do not need a breaking migration.
+
+Free subscription fulfillment to Imbria: see [Billing integration](docs/billing-service.md#imbria-plan-fulfillment-no-charge-slice-03). The separate nonproduction worker is `npm run worker:billing-fulfillment`; existing financial and quota records remain authoritative in Billing. Paid activation requires a future verified live settlement.

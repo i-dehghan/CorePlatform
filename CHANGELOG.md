@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.3.0] - 2026-12-28
+- Product-scoped zero-price subscription fulfillment via durable Billing outbox and dedicated OAuth relay to operator-configured Imbria plan binding.
+- Read-only fulfillment status endpoint and Persian operator portal action; duplicate retries and destination binding; no prior event backfill.
+- Paid invoice and quota operations remain fail closed, including successful Payment Sandbox settlements. No production worker or real payment.
+- Retain pinned Imbria 0.16 baseline, add pinned 0.20 candidate compatibility lanes and cross-repository fulfillment acceptance script for the newer receiver.
+
 ## [0.2.0] - 2026-12-27
 - Fixed PostgreSQL runner health-command quoting; previous 0.1.0 CI 4/4 green.
 - Independent RTL React admin portal, secure per-resource OIDC BFF sessions, actual administration of eight services, responsive UI and theme controls.

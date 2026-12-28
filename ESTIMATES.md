@@ -8,7 +8,7 @@ Actual time for this first MVP is tracked by implementation/acceptance rather th
 | Remaining Design System components + operator experience | 8–14 days | approved UI and portal SSO |
 | Generalized event bus/outbox, scheduling and observability | 5–10 days | operational broker/telemetry |
 | Real notification and object storage/scanning | 5–10 days | approved provider accounts |
-| Payment/billing provider reconciliation | 6–12 days | approved gateway and business policy |
+| Payment/billing provider reconciliation | 6–12 days | approved real gateway and business policy; zero-price Imbria fulfillment delivered, paid activation not enabled |
 | Gateway, HA, security/load, backup and pilot | 8–15 days | target infrastructure and security reviewer |
 
 Ranges can overlap across independent teams. Real integration credentials, provider onboarding, penetration testing or organizational approval are external dependencies, not schedule guarantees. No pricing implied.

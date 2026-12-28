@@ -4,7 +4,7 @@
 
 0.2 — Delivered initial portal, Web Components/tokens and Storybook, with actual eight-resource browser SSO and ticketing-to-audit/notification integration. Full OpenAPI body/response contracts and broader component catalog remain next enhancements.
 
-0.3 — Business/infrastructure interoperability: durable event contracts, outbox/inbox, background scheduler, Notification providers (sandbox first), object storage scanning, telemetry, safe downstream service identity, ticket notifications. Real provider credentials and sends require approval.
+0.3 — First delivered business interoperability slice: product-scoped, zero-price Billing-to-Imbria fulfillment and status; broader work remains: durable event contracts, outbox/inbox, background scheduler, Notification providers (sandbox first), object storage scanning, telemetry, safe downstream service identity, ticket notifications. Real provider credentials and sends require approval.
 
 0.4 — Commercial readiness: real payment provider under explicit approval, signed webhook verification and reconciliation, billing event consumption/activation only verified settlement. Tax/pricing and subscription policy reviewed.
 

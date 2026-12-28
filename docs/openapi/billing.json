@@ -465,6 +465,81 @@
         }
       }
     },
+    "/api/v1/billing/subscriptions/{id}/fulfillment": {
+      "get": {
+        "operationId": "billing_getFulfillment_get",
+        "summary": "get Fulfillment",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-imbria-permission": "billing.read",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Imbria-Resource",
+            "in": "header",
+            "required": false,
+            "description": "Configured service audience; required when server serves multiple tenant resources.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Request-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Validation failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication failed"
+          },
+          "403": {
+            "description": "Permission or audience denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "429": {
+            "description": "Rate limit"
+          },
+          "503": {
+            "description": "Identity or downstream unavailable"
+          }
+        }
+      }
+    },
     "/api/v1/billing/subscriptions/{id}/usage": {
       "post": {
         "operationId": "billing_consume_post",

@@ -1,6 +1,6 @@
 {
   "name": "webnegah-core-platform",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -19,7 +19,9 @@
     "build:storybook": "storybook build --output-dir storybook-static",
     "test:portal": "node scripts/portal-acceptance.mjs",
     "worker:ticket-outbox": "node --env-file-if-exists=.env dist/scripts/ticket-outbox-worker.js",
-    "test:events": "node scripts/event-acceptance.mjs"
+    "test:events": "node scripts/event-acceptance.mjs",
+    "worker:billing-fulfillment": "node --env-file-if-exists=.env dist/scripts/billing-fulfillment-worker.js",
+    "test:billing-fulfillment": "node scripts/billing-fulfillment-acceptance.mjs"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.4",

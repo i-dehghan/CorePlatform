@@ -86,6 +86,11 @@ const labelMap: Record<string, string> = {
   enabled: "فعال",
   customerRef: "مشتری",
   entitlement: "وضعیت اشتراک",
+  subscriptionId: "شناسه اشتراک",
+  entitlementId: "شناسه تخصیص",
+  attempts: "تعداد تلاش",
+  deliveredAt: "زمان تحویل",
+  lastError: "آخرین خطا",
 };
 const translations: Record<string, string> = {
   queued: "در صف",
@@ -104,6 +109,11 @@ const translations: Record<string, string> = {
   issued: "صادر شده",
   free: "رایگان",
   payment_pending: "در انتظار پرداخت",
+  not_requested: "تخصیص درخواست نشده",
+  pending: "در انتظار پردازش",
+  leased: "در حال ارسال",
+  delivered: "تحویل ثبت شد",
+  dead: "نیازمند بررسی",
   normal: "عادی",
   high: "زیاد",
   low: "کم",
@@ -250,7 +260,7 @@ function Table({ data }: { data: any }) {
                     className={k === "id" ? "mono" : ""}
                     title={display(r?.[k])}
                   >
-                    {["status", "outcome", "priority", "enabled"].includes(
+                    {["status", "state", "outcome", "priority", "enabled"].includes(
                       k,
                     ) ? (
                       <Badge
@@ -262,6 +272,7 @@ function Table({ data }: { data: any }) {
                             "resolved",
                             "true",
                             "sandbox_delivered",
+                            "delivered",
                           ].includes(String(r[k]))
                             ? "success"
                             : [
@@ -269,6 +280,7 @@ function Table({ data }: { data: any }) {
                                   "sandbox_failed",
                                   "urgent",
                                   "denied",
+                                  "dead",
                                 ].includes(String(r[k]))
                               ? "danger"
                               : "warning"

@@ -276,20 +276,29 @@ try {
     201,
   );
   await go("billing");
-  assert.equal(
-    (
-      await api("POST", "billing/plans", {
-        code: "free",
-        version: 1,
-        name: "Free",
-        price: "0",
-        currency: "IRR",
-        periodDays: 30,
-        quotas: { "api.calls": "100" },
-      })
-    ).status,
-    201,
-  );
+  const plan = await api("POST", "billing/plans", {
+    code: "free",
+    version: 1,
+    name: "Free",
+    price: "0",
+    currency: "IRR",
+    periodDays: 30,
+    quotas: { "api.calls": "100" },
+  });
+  assert.equal(plan.status, 201);
+  const subscription = await api("POST", "billing/subscriptions", {
+    idempotencyKey: "portal-fulfillment",
+    customerRef: "buyer:" + other + ":portal-product",
+    planId: plan.data.id,
+    startsAt: new Date().toISOString(),
+  });
+  assert.equal(subscription.status, 201);
+  const path = "billing/subscriptions/" + subscription.data.subscription.id + "/fulfillment";
+  assert.equal((await api("GET", path)).data.state, "pending");
+  await page.getByRole("button", { name: "وضعیت تخصیص در Imbria", exact: true }).click();
+  await page.getByLabel("شناسه اشتراک", { exact: true }).fill(subscription.data.subscription.id);
+  await page.getByRole("button", { name: "نمایش", exact: true }).click();
+  await page.getByText("در انتظار پردازش", { exact: true }).waitFor();
   await go("ticketing");
   await page.getByRole("button", { name: "عملیات", exact: true }).click();
   await page.getByLabel("عنوان", { exact: true }).fill("تیکت واقعی تست");

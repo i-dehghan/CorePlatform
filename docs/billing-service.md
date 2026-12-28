@@ -16,6 +16,7 @@ All paths relative to `/api/v1/billing`; send a bearer token and
 | GET | `/plans`, `/plans/{id}` | `billing.read` |
 | POST | `/subscriptions` | `billing.write` |
 | GET | `/subscriptions`, `/subscriptions/{id}` | `billing.read` |
+| GET | `/subscriptions/{id}/fulfillment` | `billing.read` |
 | POST | `/subscriptions/{id}/usage` | `billing.usage.write` |
 | GET | `/subscriptions/{id}/usage` | `billing.read` |
 | GET | `/invoices`, `/invoices/{id}` | `billing.read` |
@@ -84,6 +85,91 @@ transactional inbox with unique settlement ID, exact match of organization,
 invoice ID, expected amount, currency and live environment; a separately
 persisted immutable verified-settlement ledger must activate entitlement once.
 Sandbox success must never satisfy these gates. Unknown outcomes, refund/credit
-notes, taxes, proration, renewals, metered pricing, multi-product subscription
-schedules and collections are out of scope today. Operate real charging only
+notes, taxes, proration, automated paid renewals, metered pricing and collections are out of scope today. Operate real charging only
 after explicit approval and security/financial acceptance.
+
+## Imbria plan fulfillment: no-charge slice (0.3)
+
+Billing retains plan price, invoice and quota as the sole financial source.
+Imbria owns the product license and user-level ACL. A successful fulfillment
+receipt does not replace checking current product access and does not indicate
+a verified payment. No new invoice payment state is introduced.
+
+To opt in while creating a new subscription, use the canonical account key
+`buyer:<lowercase buyer organization UUID>:<Imbria application slug>` as
+`customerRef`. Example: `buyer:b3f70001-1577-4a2d-b1ef-000000000001:erp-core`.
+Only the reserved prefix and valid UUID/slug (letters, digits, hyphens, 3–63
+characters, starts with a letter) are recognized. Malformed reserved references
+are rejected for new subscriptions rather than silently granting nothing. Exact
+retries of pre-upgrade opaque references still work and do not enqueue a license.
+
+The schedule uniqueness boundary becomes seller tenant + this product-scoped
+account key. Two apps from the same buyer may subscribe concurrently; the same
+product cannot have overlapping periods. Adjacent renewals use a fresh Billing
+idempotency key and start exactly at the prior end. There is no automatic
+renewal charge. Existing subscriptions/invoices are untouched (no backfill).
+
+For each new product-scoped zero-price subscription, the same local transaction
+creates its immutable invoice and one durable outbox record. The relay rebuilds
+a minimal command by joining persisted subscription, plan and invoice; **all
+three amounts must equal zero**, currencies/account must agree, and dates must
+match the plan's fixed UTC duration. Positive-priced subscriptions remain
+`payment_pending`, even if a separate Payment Hub sandbox intent succeeds.
+
+An Imbria platform operator must first configure the buyer app's entitlement
+policy/catalog and the precise versioned binding (seller organization,
+confidential machine resource/client, immutable Billing plan UUID, authorized
+buyer organization/app, zero-price catalog plan UUID/revision, period days).
+Verify the exact corresponding Billing plan and currency when setting up the
+binding. A dedicated machine client belongs to the seller tenant but is platform-managed;
+only the platform operator may create or rotate its credential. It uses the
+`entitlement.fulfill` permission. Buyer API users cannot issue contracts or
+redirect a delivery. The receiver applies the binding and confirms the
+idempotency receipt; public user access still requires a valid membership,
+licensed module and, where enabled, user ACL.
+
+On the dedicated Billing worker (nonproduction only) use protected environment
+configuration, never a secret committed in code. The required settings are:
+
+- `DATABASE_URL`: the same dedicated Billing database URL as the Billing API;
+- `IMBRIA_ISSUER`: exact Imbria issuer URL (HTTPS or HTTP exact loopback in
+  nonproduction), path `/oidc`, no query/userinfo/fragment;
+- `WCP_BILLING_FULFILLMENT_TARGETS`: JSON array of 1–100 explicit seller targets
+  `{organizationId,resource,clientId,clientSecret}`. Organization is the
+  **seller's** Imbria UUID, resource/client are the dedicated seller-owned
+  fulfillment OAuth IDs, not the buyer product. Keep client secrets only in
+  protected runtime configuration; rotation within the same client is allowed.
+
+Run `npm run build && npm run worker:billing-fulfillment`. This opens no inbound
+network listener. The worker obtains client_credentials at the configured issuer,
+checks `/api/v1/service/check` for exactly the expected seller/client/audience and
+permission, then posts to the same origin `/api/v1/billing-fulfillment` with
+`x-imbria-resource`. The JSON command is strictly:
+
+```json
+{"subscriptionId":"b3f70001-1577-4a2d-b1ef-000000000002","billingPlanId":"b3f70001-1577-4a2d-b1ef-000000000003","customerRef":"buyer:b3f70001-1577-4a2d-b1ef-000000000001:erp-core","startsAt":"2026-12-28T00:00:00.000Z","endsAt":"2026-12-29T00:00:00.000Z","amount":"0","currency":"IRR"}
+```
+
+The expected receipt is exactly `{"id":"<entitlement UUID>"}`. Persist it only
+after success. PostgreSQL row leases (`FOR UPDATE SKIP LOCKED`) support parallel
+workers, retry lost acknowledgments and recover leases after a process crash.
+Each event binds to a digest of issuer, seller, client and audience on first
+claim, so changed routing fails closed. Transient errors retry exponentially,
+at most 8 attempts; validation, tenant mismatch, conflicts and changed
+destinations are terminal. Delivery is at-least-once, with the original immutable
+subscription ID as the receiver's idempotency key; no distributed transaction.
+Do not manually requeue a dead event blindly: inspect the billing and Imbria
+binding/receipt before reconciling; an operator recovery UI is future work.
+
+The tenant-authorized GET fulfillment route returns `subscriptionId`, `state`
+(`not_requested`, `payment_pending`, `pending`, `leased`, `delivered`, `dead`),
+`attempts`, `entitlementId`, `deliveredAt`, `lastError` (bounded code only).
+The Admin Portal exposes it as «وضعیت تخصیص در Imbria». A delivered receipt may
+belong to an expired or revoked license; it is **not** a positive access check.
+
+Test commands: `npm test`; native isolated PostgreSQL tests as in CI;
+`IMBRIA_REPO_DIR=../IAM npm run test:billing-fulfillment` after building both
+repos and selecting a checkout with the new receiver contract. The latter is a
+real HTTP/OAuth test; `WCP_TEST_NATIVE_POSTGRES=1` with the disposable loopback
+`wcp_ci/postgres` fixture creates separate Identity/Billing/Payment databases
+and starts the independent worker process. Never use a real database.

@@ -340,6 +340,9 @@ export const catalog: Record<string, Service> = {
       op("مصرف اشتراک", "GET", "/subscriptions/{id}/usage", "billing.read", [
         id(),
       ]),
+      op("وضعیت تخصیص در Imbria", "GET", "/subscriptions/{id}/fulfillment", "billing.read", [
+        id("id", "شناسه اشتراک"),
+      ], "رسید تحویل پلن رایگان به Imbria؛ برای دسترسی جاری باید سیاست حساب کاربر جداگانه بررسی شود."),
     ],
     actions: [
       op("تعریف پلن", "POST", "/plans", "billing.write", [
@@ -353,7 +356,7 @@ export const catalog: Record<string, Service> = {
       ]),
       op("ایجاد اشتراک", "POST", "/subscriptions", "billing.write", [
         idem(),
-        f("customerRef", "شناسه مشتری"),
+        f("customerRef", "شناسه مشتری یا buyer:UUID:application"),
         f("planId", "شناسه پلن"),
         f("startsAt", "شروع ISO", "text", "@now"),
       ]),

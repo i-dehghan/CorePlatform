@@ -1,5 +1,6 @@
 import {
   Body,
+  BadRequestException,
   ConflictException,
   Controller,
   Get,
@@ -19,6 +20,7 @@ import {
   parse,
   type Actor,
 } from "../../../packages/runtime/src/index.js";
+import { parseBuyerRef } from "./domain/fulfillment.js";
 const actorKey = (actor: Actor) =>
   actor.kind === "user"
     ? `user:${actor.resource}:${actor.subject}`
@@ -255,6 +257,13 @@ class BillingService {
           invoice: invoiceView(invoice),
         };
       }
+      // Preserve idempotent replay of any pre-upgrade opaque reference;
+      // reserve buyer: only for new subscriptions under the explicit protocol.
+      if (
+        input.customerRef.toLowerCase().startsWith("buyer:") &&
+        !parseBuyerRef(input.customerRef)
+      )
+        throw new BadRequestException("Invalid product-scoped buyer reference");
       const [plan] = await q.query<Plan>(
         "SELECT * FROM billing_plans WHERE organization_id=$1 AND id=$2",
         [actor.organizationId, input.planId],
@@ -303,6 +312,19 @@ class BillingService {
           plan.currency,
         ],
       );
+      // Opt in using an explicit product-scoped account. No historical backfill,
+      // and a payable subscription never enters the fulfillment path.
+      // Insert alongside both immutable financial snapshots in this transaction.
+      if (
+        parseBuyerRef(sub.customer_ref) &&
+        BigInt(plan.price) === 0n &&
+        BigInt(sub.price) === 0n &&
+        BigInt(invoice.amount) === 0n
+      )
+        await q.query(
+          "INSERT INTO billing_fulfillment_outbox(organization_id,subscription_id) VALUES($1,$2)",
+          [actor.organizationId, sub.id],
+        );
       return {
         subscription: subscriptionView(sub),
         invoice: invoiceView(invoice),
@@ -390,6 +412,32 @@ class BillingService {
     };
   }
 
+  async getFulfillment(actor: Actor, id: string) {
+    const [row] = await this.db.query<{
+      price: string | bigint;
+      state: string | null;
+      attempts: number | null;
+      entitlement_id: string | null;
+      delivered_at: Date | null;
+      last_error: string | null;
+    }>(
+      `SELECT s.price,o.state,o.attempts,o.entitlement_id,o.delivered_at,o.last_error
+      FROM billing_subscriptions s LEFT JOIN billing_fulfillment_outbox o
+        ON o.organization_id=s.organization_id AND o.subscription_id=s.id
+      WHERE s.organization_id=$1 AND s.id=$2`,
+      [actor.organizationId, id],
+    );
+    if (!row) throw new NotFoundException("Subscription not found");
+    return {
+      subscriptionId: id,
+      state:
+        BigInt(row.price) !== 0n ? "payment_pending" : row.state ?? "not_requested",
+      attempts: row.attempts ?? 0,
+      entitlementId: row.entitlement_id,
+      deliveredAt: row.delivered_at,
+      lastError: row.last_error,
+    };
+  }
   async getSubscription(actor: Actor, id: string) {
     const [sub] = await this.db.query<Subscription>(
       "SELECT * FROM billing_subscriptions WHERE organization_id=$1 AND id=$2",
@@ -475,6 +523,11 @@ class BillingController {
   getSubscription(@Principal() actor: Actor, @Param("id") id: string) {
     return this.billing.getSubscription(actor, parse(z.uuid(), id));
   }
+  @Get("subscriptions/:id/fulfillment")
+  @Permission("billing.read")
+  getFulfillment(@Principal() actor: Actor, @Param("id") id: string) {
+    return this.billing.getFulfillment(actor, parse(z.uuid(), id));
+  }
   @Post("subscriptions/:id/usage")
   @Permission("billing.usage.write")
   consume(
@@ -548,5 +601,19 @@ CREATE TABLE IF NOT EXISTS billing_usage (
   FOREIGN KEY(organization_id,subscription_id) REFERENCES billing_subscriptions(organization_id,id)
 );
 CREATE INDEX IF NOT EXISTS billing_usage_metric_idx ON billing_usage(organization_id,subscription_id,metric);
+CREATE TABLE IF NOT EXISTS billing_fulfillment_outbox (
+  organization_id text NOT NULL, subscription_id uuid NOT NULL,
+  state text NOT NULL DEFAULT 'pending' CHECK(state IN ('pending','leased','delivered','dead')),
+  attempts integer NOT NULL DEFAULT 0 CHECK(attempts BETWEEN 0 AND 8),
+  available_at timestamptz NOT NULL DEFAULT now(),
+  lease_id uuid, lease_until timestamptz, target_digest text, last_error text,
+  entitlement_id uuid, delivered_at timestamptz, created_at timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY(organization_id,subscription_id),
+  FOREIGN KEY(organization_id,subscription_id) REFERENCES billing_subscriptions(organization_id,id),
+  FOREIGN KEY(organization_id,subscription_id) REFERENCES billing_invoices(organization_id,subscription_id),
+  CHECK((state='leased')=(lease_id IS NOT NULL AND lease_until IS NOT NULL)),
+  CHECK((state='delivered')=(entitlement_id IS NOT NULL AND delivered_at IS NOT NULL))
+);
+CREATE INDEX IF NOT EXISTS billing_fulfillment_pending_idx ON billing_fulfillment_outbox(organization_id,available_at,created_at,subscription_id) WHERE state IN ('pending','leased');
 `,
 };
