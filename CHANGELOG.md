@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.4.0] - 2026-12-28
+- Ninth independent Event Bus API/store: immutable tenant event records, idempotent transactional fanout, pull inbox receipts and sequence pagination.
+- Independent opt-in nonproduction signed webhook worker with fixed operator aliases, HTTPS/public IPv4 DNS pinning, no redirect, bounded retries/dead-letter and explicit key rotation/replay.
+- Permission-aware Persian RTL portal operations and audit history. Existing Billing/Ticketing bridges unchanged.
+- Retain 0.16/0.20/0.21 pinned compatibility lanes and add exact 0.22 Event Bus native acceptance; no actual external webhook calls or deployment.
+
 ## [0.3.0] - 2026-12-28
 - Product-scoped zero-price subscription fulfillment via durable Billing outbox and dedicated OAuth relay to operator-configured Imbria plan binding.
 - Read-only fulfillment status endpoint and Persian operator portal action; duplicate retries and destination binding; no prior event backfill.

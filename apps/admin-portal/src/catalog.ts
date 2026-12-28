@@ -255,6 +255,54 @@ export const catalog: Record<string, Service> = {
       ]),
     ],
   },
+  events: {
+    name: "رویدادها و وب‌هوک",
+    en: "Event Bus & Webhooks",
+    description: "انتشار پایدار، صندوق دریافت و وضعیت تحویل رویداد",
+    accent: "#8be0cf",
+    views: [
+      op("رویدادها", "GET", "/records", "events.read"),
+      op("جزئیات رویداد", "GET", "/records/{id}", "events.read", [id("id", "شناسه رویداد")]),
+      op("اشتراک رویداد", "GET", "/subscriptions", "events.read"),
+      op("مقصدهای مجاز", "GET", "/endpoints", "events.manage"),
+      op("وضعیت تحویل", "GET", "/deliveries", "events.read"),
+      op("صف ناموفق‌ها", "GET", "/deliveries", "events.read", [sel("state", "وضعیت", ["dead"])], "تحویل‌های متوقف‌شده برای بررسی و بازپخش مجاز."),
+      op("جزئیات تحویل", "GET", "/deliveries/{id}", "events.read", [id("id", "شناسه تحویل")]),
+      op("صندوق دریافت", "GET", "/subscriptions/{id}/inbox", "events.consume", [id("id", "شناسه اشتراک")]),
+      op("سوابق مدیریتی", "GET", "/audit", "events.read"),
+    ],
+    actions: [
+      op("انتشار رویداد", "POST", "/publish", "events.publish", [
+        f("eventId", "شناسه یکتای رویداد", "text", "@uuid"),
+        f("type", "نوع رویداد", "text", "order.created"),
+        f("subjectRef", "مرجع موضوع", "text", undefined, true),
+        f("occurredAt", "زمان وقوع ISO", "text", "@now"),
+        json("data", "داده JSON (بدون اطلاعات حساس)", '{"orderRef":"example-1"}'),
+      ]),
+      op("اشتراک صندوق دریافت", "POST", "/subscriptions", "events.manage", [
+        f("name", "نام اشتراک"),
+        f("eventType", "نوع رویداد", "text", "order.created"),
+        sel("mode", "روش دریافت", ["pull"]),
+      ]),
+      op("اشتراک وب‌هوک", "POST", "/subscriptions", "events.manage", [
+        f("name", "نام اشتراک"),
+        f("eventType", "نوع رویداد", "text", "order.created"),
+        sel("mode", "روش دریافت", ["webhook"]),
+        f("endpointKey", "کلید مقصد مجاز"),
+      ], "مقصدها توسط مدیر زیرساخت تنظیم می‌شوند؛ وارد کردن URL آزاد امکان‌پذیر نیست."),
+      op("غیرفعال‌کردن اشتراک", "POST", "/subscriptions/{id}/disable", "events.manage", [
+        id("id", "شناسه اشتراک"),
+      ], "تحویل‌های منتظر متوقف می‌شوند؛ ارسال در حال انجام ممکن است پایان یافته باشد.", true),
+      op("تأیید دریافت", "POST", "/subscriptions/{id}/inbox/{delivery}/ack", "events.consume", [
+        id("id", "شناسه اشتراک"),
+        id("delivery", "شناسه تحویل"),
+      ]),
+      op("تلاش مجدد تحویل ناموفق", "POST", "/deliveries/{id}/replay", "events.replay", [
+        id("id", "شناسه تحویل"), idem(),
+        sel("reason", "دلیل بازپخش", ["receiver_recovered", "configuration_restored", "operator_reviewed"]),
+      ], "فقط تحویل وب‌هوک ناموفق و اشتراک فعال قابل بازپخش است. این عملیات در سوابق ثبت می‌شود.", true),
+    ],
+  },
   workflow: {
     name: "گردش کار",
     en: "Workflow Engine",

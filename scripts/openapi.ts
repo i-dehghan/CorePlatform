@@ -14,6 +14,7 @@ import { service as workflow } from "../services/workflow/src/index.js";
 import { service as payment } from "../services/payment/src/index.js";
 import { service as billing } from "../services/billing/src/index.js";
 import { service as ticketing } from "../services/ticketing/src/index.js";
+import { service as events } from "../services/events/src/index.js";
 const definitions = [
   notification,
   gateway,
@@ -23,6 +24,7 @@ const definitions = [
   payment,
   billing,
   ticketing,
+  events,
 ];
 const output = "docs/openapi";
 mkdirSync(output, { recursive: true });

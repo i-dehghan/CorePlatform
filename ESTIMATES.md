@@ -6,7 +6,7 @@ Actual time for this first MVP is tracked by implementation/acceptance rather th
 |---|---:|---|
 | Full contract schemas + SDK | 3–6 days | stable domain APIs |
 | Remaining Design System components + operator experience | 8–14 days | approved UI and portal SSO |
-| Generalized event bus/outbox, scheduling and observability | 5–10 days | operational broker/telemetry |
+| Producer connectors, event retention, scheduling and observability | 5–10 days | initial durable Event Bus, inbox, signed worker and replay implemented; operational broker/telemetry and security review remain |
 | Real notification and object storage/scanning | 5–10 days | approved provider accounts |
 | Payment/billing provider reconciliation | 6–12 days | approved real gateway and business policy; zero-price Imbria fulfillment delivered, paid activation not enabled |
 | Gateway, HA, security/load, backup and pilot | 8–15 days | target infrastructure and security reviewer |

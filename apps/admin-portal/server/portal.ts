@@ -13,6 +13,7 @@ export const names = [
   "payment",
   "billing",
   "ticketing",
+  "events",
 ] as const;
 type Name = (typeof names)[number];
 const resource = z

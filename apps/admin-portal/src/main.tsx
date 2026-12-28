@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
+import { version as appVersion } from "../../../package.json";
 import {
   Activity,
   ArrowUpLeft,
@@ -14,6 +15,7 @@ import {
   FileText,
   GitBranch,
   Headphones,
+  RadioTower,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -44,6 +46,7 @@ const icons = {
   payment: CreditCard,
   billing: FileText,
   ticketing: Headphones,
+  events: RadioTower,
 };
 type ServiceKey = keyof typeof icons;
 const keyList = Object.keys(catalog) as ServiceKey[];
@@ -91,6 +94,16 @@ const labelMap: Record<string, string> = {
   attempts: "تعداد تلاش",
   deliveredAt: "زمان تحویل",
   lastError: "آخرین خطا",
+  eventId: "شناسه رویداد",
+  eventType: "نوع رویداد",
+  type: "نوع",
+  endpointKey: "مقصد مجاز",
+  mode: "روش دریافت",
+  replayCount: "دفعات بازپخش",
+  totalAttempts: "کل تلاش‌ها",
+  occurredAt: "زمان وقوع",
+  publishedAt: "زمان انتشار",
+  subjectRef: "مرجع موضوع",
 };
 const translations: Record<string, string> = {
   queued: "در صف",
@@ -114,6 +127,14 @@ const translations: Record<string, string> = {
   leased: "در حال ارسال",
   delivered: "تحویل ثبت شد",
   dead: "نیازمند بررسی",
+  pull: "صندوق دریافت",
+  webhook: "وب‌هوک",
+  receiver_recovered: "بازیابی گیرنده",
+  configuration_restored: "اصلاح پیکربندی",
+  operator_reviewed: "بررسی مدیر",
+  "subscription.created": "ایجاد اشتراک",
+  "subscription.disabled": "غیرفعال‌کردن اشتراک",
+  "delivery.replayed": "بازپخش تحویل",
   normal: "عادی",
   high: "زیاد",
   low: "کم",
@@ -747,7 +768,7 @@ function App() {
           <LayoutDashboard size={20} /> نمای کلی
         </a>
         <div className="sidebar-label">زیرساخت محصولات</div>
-        {keyList.slice(0, 4).map((k) => {
+        {keyList.slice(0, 5).map((k) => {
           const Icon = icons[k];
           return (
             <a
@@ -763,7 +784,7 @@ function App() {
           );
         })}
         <div className="sidebar-label">قابلیت‌های کسب‌وکار</div>
-        {keyList.slice(4).map((k) => {
+        {keyList.slice(5).map((k) => {
           const Icon = icons[k];
           return (
             <a
@@ -1046,7 +1067,7 @@ function App() {
         </div>
         <footer>
           CorePlatform · اتصال امن به Imbria{" "}
-          <span>نسخه ۰.۲ · محیط آزمایشی</span>
+          <span>نسخه {appVersion.replace(/[0-9]/g, digit => "۰۱۲۳۴۵۶۷۸۹"[Number(digit)])} · محیط آزمایشی</span>
         </footer>
       </main>
     </div>

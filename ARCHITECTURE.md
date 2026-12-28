@@ -26,3 +26,7 @@ See ADRs for decisions and service docs for exact scope and assumptions.
 ### Billing → Imbria fulfillment (zero price only)
 
 Billing allocates a product-scoped buyer account and writes subscription, invoice and local outbox atomically. A separate worker uses an explicit seller-specific OAuth machine identity, validated online, to relay only the zero-price subscription snapshot to Imbria's versioned machine endpoint. Imbria retains exact operator-authorized catalog bindings and current product/ACL decisions; CorePlatform never reads its database at runtime. Both stores remain independent. Delayed or failed fulfillment leaves access denied, and replay cannot reissue an existing receipt. Receipts and settlement are separate; Payment Hub Sandbox success can never enable a positive-priced license. See ADR 0003 and `docs/billing-service.md` for the worker and contract.
+
+### Event Bus & Webhooks
+
+The independent Event API publishes immutable events and atomically fans them out into local subscription delivery rows. Pull consumers read and acknowledge through scoped tenant API; the external webhook worker uses operator-bound aliases, isolated signing keys, strict destination validation and durable leased retries. Stable delivery IDs support receiver-side deduplication; manual replay is independently permissioned and audited. See ADR 0004 and `docs/event-bus.md`. This introduces no shared store, existing bridge migration or real delivery.

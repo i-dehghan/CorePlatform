@@ -38,6 +38,7 @@ const specs = [
   ["payment", "/api/v1/payment/intents", "payment.read"],
   ["billing", "/api/v1/billing/plans", "billing.read"],
   ["ticketing", "/api/v1/ticketing/tickets", "ticketing.read"],
+  ["events", "/api/v1/events/records", "events.read"],
 ];
 let app;
 const cookies = new Map();
@@ -288,7 +289,10 @@ try {
         403,
       );
     }
-    if (name === "ticketing") {
+    // The final service deliberately changes tenant only after every same-tenant
+    // resource has proved silent SSO. A new service after this would correctly
+    // require fresh authentication, not an IAM regression.
+    if (name === specs.at(-1)[0]) {
       const otherUser = await userToken(b.target, b.secret, password);
       assert.equal(
         otherUser.prompted,
@@ -334,7 +338,7 @@ try {
     );
   }
   console.log(
-    "8 independent services accepted live Imbria sandbox-issued user and machine tokens.",
+    "9 independent services accepted live Imbria sandbox-issued user and machine tokens.",
   );
 } finally {
   await app?.close();

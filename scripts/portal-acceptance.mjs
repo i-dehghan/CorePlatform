@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { createServer } from "node:http";
+import { Pool } from "pg";
 import { createService } from "../dist/packages/runtime/src/index.js";
 import {
   createPortal,
@@ -27,20 +28,38 @@ delete process.env.DATABASE_URL;
 delete process.env.IMBRIA_REDIS_URL;
 const root = resolve(process.env.IMBRIA_REPO_DIR ?? "../iam-lifecycle"),
   load = (p) => import(pathToFileURL(join(root, "apps/api/dist", p)).href);
-const { provisionSecrets } = await load("platform/config.js");
-provisionSecrets();
-const { createApp } = await load("main.js"),
-  { Database } = await load("platform/db.js"),
-  { hashPassword } = await load("identity/service.js"),
-  { createClientSecret } = await load("protocol/client-policy.js");
-const iam = await createApp();
+let nativeAdmin;
+const nativeDbs = [];
+async function disposableDb(label) {
+  if (process.env.WCP_TEST_NATIVE_POSTGRES !== "1") return undefined;
+  const u = new URL(process.env.WCP_TEST_POSTGRES_ADMIN_URL ?? "");
+  if (!["127.0.0.1", "localhost", "[::1]"].includes(u.hostname) ||
+      u.pathname !== "/postgres" || u.username !== "wcp_ci" ||
+      !/^[a-z][a-z0-9_]{0,20}$/.test(label))
+    throw Error("Use isolated loopback wcp_ci/postgres only");
+  nativeAdmin ??= new Pool({connectionString:u.href});
+  const name = "wcp_portal_" + label + "_" + randomBytes(8).toString("hex") + "_ci";
+  await nativeAdmin.query("CREATE DATABASE " + name);
+  nativeDbs.push(name);
+  u.pathname = "/" + name;
+  return u.href;
+}
 const apps = [];
-let browser, server, stub, storyServer;
+let iam, browser, server, stub, storyServer;
 const org = randomUUID(),
   other = randomUUID(),
   subject = randomUUID(),
   password = randomBytes(24).toString("base64url");
 try {
+  const identityDb = await disposableDb("identity");
+  if (identityDb) process.env.DATABASE_URL = identityDb;
+  const { provisionSecrets } = await load("platform/config.js");
+  provisionSecrets();
+  const { createApp } = await load("main.js"),
+    { Database } = await load("platform/db.js"),
+    { hashPassword } = await load("identity/service.js"),
+    { createClientSecret } = await load("protocol/client-policy.js");
+  iam = await createApp();
   await iam.listen(18094, "127.0.0.1");
   const db = iam.get(Database);
   await db.query(
@@ -118,6 +137,7 @@ try {
       issuer: central + "/oidc",
       resources: { [a.clientId]: org, ...(b ? { [b.clientId]: other } : {}) },
       dataDir: "memory://",
+      databaseUrl: await disposableDb(name),
     });
     apps.push(app);
     await app.listen(0, "127.0.0.1");
@@ -155,6 +175,8 @@ try {
   await page.getByRole("button", { name: "تأیید و ادامه" }).click();
   await page.waitForURL(origin + "/#/notification");
   await page.getByRole("heading", { name: "قالب‌ها", exact: true }).waitFor();
+  const release = JSON.parse(readFileSync("package.json","utf8")).version.replace(/[0-9]/g, digit => "۰۱۲۳۴۵۶۷۸۹"[Number(digit)]);
+  await page.getByText("نسخه "+release+" · محیط آزمایشی",{exact:true}).waitFor();
   const api = (method, path, body) =>
     page.evaluate(
       async ({ method, path, body }) => {
@@ -299,6 +321,25 @@ try {
   await page.getByLabel("شناسه اشتراک", { exact: true }).fill(subscription.data.subscription.id);
   await page.getByRole("button", { name: "نمایش", exact: true }).click();
   await page.getByText("در انتظار پردازش", { exact: true }).waitFor();
+  await go("events");
+  const pull = await api("POST", "events/subscriptions", {name:"Portal inbox",eventType:"order.created",mode:"pull"});
+  assert.equal(pull.status, 201);
+  await page.getByRole("button", {name:"عملیات",exact:true}).click();
+  await page.getByRole("button",{name:"انتشار رویداد",exact:true}).click();
+  await page.getByRole("button",{name:"ثبت درخواست"}).click();
+  await page.getByText("عملیات با موفقیت انجام شد.").waitFor();
+  await page.getByRole("button", {name:"نمایش و جست‌وجو",exact:true}).click();
+  await page.getByRole("button",{name:"صندوق دریافت",exact:true}).click();
+  await page.getByLabel("شناسه اشتراک",{exact:true}).fill(pull.data.id);
+  await page.getByRole("button",{name:"نمایش",exact:true}).click();
+  await page.getByText("در انتظار پردازش",{exact:true}).waitFor();
+  const eventInbox=await api("GET","events/subscriptions/"+pull.data.id+"/inbox");
+  assert.equal(eventInbox.status,200);
+  assert.equal(eventInbox.data.items.length,1);
+  assert.equal((await api("POST","events/subscriptions/"+pull.data.id+"/inbox/"+eventInbox.data.items[0].id+"/ack",{})).status,201);
+  const eventOut=resolve(process.env.WCP_BROWSER_ARTIFACTS??temp);
+  mkdirSync(eventOut,{recursive:true});
+  await page.screenshot({path:join(eventOut,"event-bus.png"),fullPage:true});
   await go("ticketing");
   await page.getByRole("button", { name: "عملیات", exact: true }).click();
   await page.getByLabel("عنوان", { exact: true }).fill("تیکت واقعی تست");
@@ -312,7 +353,7 @@ try {
   const sess = await page.evaluate(() =>
     fetch("/bff/session").then((r) => r.json()),
   );
-  assert.equal(Object.keys(sess.session.connected).length, 8);
+  assert.equal(Object.keys(sess.session.connected).length, 9);
   assert.ok(!JSON.stringify(sess).includes("access_token"));
   assert.equal(await page.evaluate(() => localStorage.length), 0);
   assert.ok(
@@ -414,7 +455,7 @@ try {
   );
   await storyPage.close();
   console.log(
-    "Real Chromium portal: eight independent Imbria resource sessions, actual service writes, RTL desktop/mobile, tenant switch, CSRF, revocation and logout passed.",
+    "Real Chromium portal: nine independent Imbria resource sessions, actual service writes, RTL desktop/mobile, tenant switch, CSRF, revocation and logout passed.",
   );
 } finally {
   await browser?.close();
@@ -422,6 +463,8 @@ try {
   if (stub) await new Promise((r) => stub.close(r));
   if (storyServer) await new Promise((r) => storyServer.close(r));
   for (const app of apps.reverse()) await app.close();
-  await iam.close();
+  await iam?.close();
+  for (const name of nativeDbs.reverse()) await nativeAdmin.query("DROP DATABASE " + name);
+  await nativeAdmin?.end();
   rmSync(temp, { recursive: true, force: true });
 }

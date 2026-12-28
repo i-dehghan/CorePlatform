@@ -1,6 +1,6 @@
 {
   "name": "webnegah-core-platform",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -21,7 +21,9 @@
     "worker:ticket-outbox": "node --env-file-if-exists=.env dist/scripts/ticket-outbox-worker.js",
     "test:events": "node scripts/event-acceptance.mjs",
     "worker:billing-fulfillment": "node --env-file-if-exists=.env dist/scripts/billing-fulfillment-worker.js",
-    "test:billing-fulfillment": "node scripts/billing-fulfillment-acceptance.mjs"
+    "test:billing-fulfillment": "node scripts/billing-fulfillment-acceptance.mjs",
+    "worker:events": "node --env-file-if-exists=.env dist/scripts/event-webhook-worker.js",
+    "test:event-bus": "node scripts/event-bus-acceptance.mjs"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.4",
