@@ -56,6 +56,8 @@ jobs:
             ref: e3a231081e1f2f82a02da6601f49ada351088a5e
           - name: candidate-0.20
             ref: 46cedecdd6e1b215b873f69a2414c81a43065118
+          - name: fulfillment-0.21
+            ref: 6edcdb4d36ba8c5266902388495589810834f972
     services:
       postgres:
         image: postgres:17.12-bookworm
@@ -87,6 +89,13 @@ jobs:
           IMBRIA_REPO_DIR: imbria-ci
           WCP_TEST_NATIVE_POSTGRES: "1"
           WCP_TEST_POSTGRES_ADMIN_URL: postgresql://wcp_ci:ci-only-disposable@127.0.0.1:5432/postgres
+      - name: Real protected Billing fulfillment, native PostgreSQL
+        if: matrix.name == 'fulfillment-0.21'
+        run: npm run test:billing-fulfillment
+        env:
+          IMBRIA_REPO_DIR: imbria-ci
+          WCP_TEST_NATIVE_POSTGRES: "1"
+          WCP_TEST_POSTGRES_ADMIN_URL: postgresql://wcp_ci:ci-only-disposable@127.0.0.1:5432/postgres
   portal-browser:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -98,6 +107,8 @@ jobs:
             ref: e3a231081e1f2f82a02da6601f49ada351088a5e
           - name: candidate-0.20
             ref: 46cedecdd6e1b215b873f69a2414c81a43065118
+          - name: fulfillment-0.21
+            ref: 6edcdb4d36ba8c5266902388495589810834f972
     env:
       STORYBOOK_DISABLE_TELEMETRY: "1"
     steps:
