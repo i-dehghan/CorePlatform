@@ -1,6 +1,7 @@
 # Changelog
 
 ## [0.5.0] - 2026-12-28
+- Correct browser CI matrix checkout/artifact environment on the actual portal step; retain all five pinned Imbria revisions and separate SDK browser regression.
 - Tenth independent Feature Flags & Configuration service with DDD application ports, immutable tenant/product/environment resource binding, deterministic percentage cohort, allowlist/constraints and safe disabled defaults.
 - Exact typed non-secret settings, optimistic revisions, idempotent audited rollback. No secret storage or security authorization via flags.
 - Internal framework-independent SDK package and typed ConfigurationClient with runtime validation and safe fallback helpers. Ten capability feature modules, server-only token configuration, same-origin cookie BFF client, React 19 optional provider/hooks and sample, no public npm release.

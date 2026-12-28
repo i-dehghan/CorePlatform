@@ -153,11 +153,13 @@ jobs:
         working-directory: imbria-ci
       - run: npm exec -- playwright-core install --with-deps chromium
       - run: npm run build && npm run build:portal && npm run build:storybook
-      - run: npm run test:portal
-      - run: node scripts/sdk-react-browser.mjs
+      - name: Real Imbria operator portal and visual acceptance
+        run: npm run test:portal
         env:
           IMBRIA_REPO_DIR: imbria-ci
           WCP_BROWSER_ARTIFACTS: browser-artifacts
+      - name: React SDK browser acceptance
+        run: node scripts/sdk-react-browser.mjs
       - uses: actions/upload-artifact@v4
         if: success()
         with:
