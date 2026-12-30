@@ -54,6 +54,11 @@ const valueResult=z.union([
 ]);
 export type SettingValue=z.infer<typeof valueResult>;
 export type Page<T,C=string>={items:T[];nextCursor:C|null};
+const changeStatus=z.object({product,environment:env,enabled:z.boolean(),counts:z.object({
+ pending:z.number().int().nonnegative().max(1000000),leased:z.number().int().nonnegative().max(1000000),
+ delivered:z.number().int().nonnegative().max(1000000),dead:z.number().int().nonnegative().max(1000000),
+}).strict()}).strict();
+export type ConfigurationChangeStatus=z.infer<typeof changeStatus>;
 export type ProductEnvironment={product:string;environment:ConfigurationEnvironment;resource:string};
 type ApiTransport=Pick<CorePlatformClient,"json">;
 function pageSchema<T,C>(item:z.ZodType<T>,cursor:z.ZodType<C>){
@@ -82,6 +87,11 @@ export class ConfigurationClient {
  async products():Promise<{items:ProductEnvironment[]}>{
   return z.object({items:z.array(z.object({product,environment:env,resource:z.string().min(3).max(63)}).strict()).max(300)}).strict()
    .parse(await this.api.json("GET","/api/v1/configuration/products"));
+ }
+ async changeStatus(p:string,e:ConfigurationEnvironment):Promise<ConfigurationChangeStatus>{
+  const result=changeStatus.parse(await this.api.json("GET",scope(p,e)+"/change-deliveries"));
+  if(result.product!==p||result.environment!==e)throw Error("Configuration scope mismatch");
+  return result;
  }
  async flags(p:string,e:ConfigurationEnvironment,input?:{limit?:number;after?:string}):Promise<Page<FlagRevision>>{
   return pageSchema(flagRevision,key).parse(await this.api.json("GET",scope(p,e)+"/flags"+query(input)));

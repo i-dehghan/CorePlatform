@@ -776,3 +776,6 @@ footer {
 @media (max-width: 520px) {
   .header-actions .icon-btn { width: 44px; min-height: 44px; }
 }
+
+.delivery-stats { grid-template-columns: repeat(auto-fit, minmax(138px, 1fr)); margin-block: 16px; }
+@media (max-width: 400px) { .delivery-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

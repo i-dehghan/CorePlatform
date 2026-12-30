@@ -45,3 +45,5 @@ const tickets = useCoreQuery((sdk, signal)=>sdk.ticketing.tickets({limit:20},sig
 ```
 
 Verify `npm run build`, `node --test --test-concurrency=1 tests/sdk-features.test.mjs tests/configuration.test.mjs`, `npx tsc -p examples/react-sdk/tsconfig.json`, `node scripts/sdk-react-browser.mjs`.
+
+Configuration producer status: `ConfigurationClient.changeStatus(product, environment)` and the same feature-scoped server/React BFF adapter expose route enablement and pending/leased/delivered/dead counts, validated to the exact requested scope. The independent worker is an operator process rather than a browser capability; no secret or target configuration is part of the SDK.

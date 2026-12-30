@@ -8,7 +8,7 @@
 
 0.4 — Independent Event Bus & Webhooks: tenant-scoped durable publish, pull inbox, signed alias-controlled delivery, lease/retry/dead-letter, audited replay, RTL operator views. Broader producer integration, scheduler, broker scaling and retention remain pending.
 
-0.5 — Independent Feature Flags and non-secret Configuration: product/environment scopes, deterministic rollout, typed immutable revisions and audited rollback, internal SDK and flexible RTL portal. Secrets vault and authenticated change publication remain separate.
+0.5 — Independent Feature Flags and non-secret Configuration: product/environment scopes, deterministic rollout, typed immutable revisions and audited rollback, internal SDK and flexible RTL portal. Opt-in authenticated change publication is implemented as a durable metadata-only Configuration-to-Event Bus producer; separate secrets vault and operations/pilot remain.
 
 0.6 — Commercial readiness: real payment provider under explicit approval, signed webhook verification and reconciliation, billing event consumption/activation only verified settlement. Tax/pricing and subscription policy reviewed.
 

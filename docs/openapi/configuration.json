@@ -98,6 +98,89 @@
         }
       }
     },
+    "/api/v1/configuration/products/{product}/environments/{environment}/change-deliveries": {
+      "get": {
+        "operationId": "configuration_changeStatus_get",
+        "summary": "change Status",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-imbria-permission": "configuration.read",
+        "parameters": [
+          {
+            "name": "product",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "environment",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Imbria-Resource",
+            "in": "header",
+            "required": false,
+            "description": "Configured service audience; required when server serves multiple tenant resources.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Request-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Validation failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication failed"
+          },
+          "403": {
+            "description": "Permission or audience denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "429": {
+            "description": "Rate limit"
+          },
+          "503": {
+            "description": "Identity or downstream unavailable"
+          }
+        }
+      }
+    },
     "/api/v1/configuration/products/{product}/environments/{environment}/flags": {
       "get": {
         "operationId": "configuration_flags_get",

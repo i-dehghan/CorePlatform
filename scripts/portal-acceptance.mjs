@@ -13,6 +13,7 @@ import {
   names,
 } from "../dist/apps/admin-portal/server/portal.js";
 const temp = mkdtempSync(join(tmpdir(), "wcp-portal-"));
+const configurationOnly = process.env.WCP_PORTAL_CONFIGURATION_STATUS_ONLY === "1";
 const central = "http://127.0.0.1:18094",
   origin = "http://127.0.0.1:18095";
 Object.assign(process.env, {
@@ -26,6 +27,8 @@ Object.assign(process.env, {
 });
 delete process.env.DATABASE_URL;
 delete process.env.IMBRIA_REDIS_URL;
+delete process.env.WCP_CONFIG_EVENT_ROUTES;
+delete process.env.WCP_CONFIG_EVENT_SECRETS;
 const root = resolve(process.env.IMBRIA_REPO_DIR ?? "../iam-lifecycle"),
   load = (p) => import(pathToFileURL(join(root, "apps/api/dist", p)).href);
 let nativeAdmin;
@@ -126,13 +129,24 @@ try {
     );
     return { clientId, clientSecret: credential.secret };
   }
-  for (const name of names) {
+  for (const name of configurationOnly ? ["notification","configuration"] : names) {
     const a = await provision(name, tenants[0]),
       b =
         name === "notification" ? await provision(name, tenants[1]) : undefined;
-    if(name==="configuration")process.env.WCP_CONFIG_PRODUCTS=JSON.stringify([
-      {organizationId:org,product:"erp",environment:"sandbox",resource:a.clientId},
-    ]);
+    if(name==="configuration"){
+      process.env.WCP_CONFIG_PRODUCTS=JSON.stringify([
+        {organizationId:org,product:"erp",environment:"sandbox",resource:a.clientId},
+      ]);
+      if(configurationOnly){
+        // Metadata opt-in only; no worker or Event Bus send in this UI fixture.
+        process.env.IMBRIA_ISSUER=central+"/oidc";
+        process.env.WCP_CONFIG_EVENT_ROUTES=JSON.stringify([{
+          organizationId:org,product:"erp",environment:"sandbox",sourceResource:a.clientId,
+          eventResource:"portal-fixture-events",clientId:"portal-fixture-producer",
+          endpoint:"http://127.0.0.1:9/",
+        }]);
+      }
+    }
     const { service } = await import(
       "../dist/services/" + name + "/src/index.js"
     );
@@ -214,6 +228,32 @@ try {
         !document.querySelector(".connect-card"),
     );
   };
+  if(configurationOnly){
+    await go("configuration");
+    const configRoot="configuration/products/erp/environments/sandbox";
+    const flag=await api("POST",configRoot+"/flags/status-fixture/revisions",{
+      expectedVersion:0,idempotencyKey:"status-fixture",enabled:true,rolloutPercent:100,allowlist:[],denylist:[],
+    });
+    assert.equal(flag.status,201);
+    await page.getByRole("button",{name:"وضعیت ارسال رویداد تغییرات",exact:true}).click();
+    await page.getByLabel("کد محصول",{exact:true}).fill("erp");
+    await page.getByRole("button",{name:"نمایش",exact:true}).click();
+    await page.getByText("مسیر ارسال فعال",{exact:true}).waitFor();
+    const status=page.getByRole("region",{name:"خلاصه وضعیت ارسال"});
+    assert.equal(await status.locator("article").count(),4);
+    assert.equal(await status.getByRole("article",{name:"در صف",exact:true}).locator("strong").innerText(),"۱");
+    assert.equal(await status.getByRole("article",{name:"تحویل‌شده",exact:true}).locator("strong").innerText(),"۰");
+    const response=await api("GET",configRoot+"/change-deliveries");
+    assert.deepEqual(response.data.counts,{pending:1,leased:0,delivered:0,dead:0});
+    const out=resolve(process.env.WCP_BROWSER_ARTIFACTS??temp);
+    mkdirSync(out,{recursive:true});
+    await page.screenshot({path:join(out,"configuration-status-desktop.png"),fullPage:true});
+    await page.setViewportSize({width:390,height:844});
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true);
+    await page.screenshot({path:join(out,"configuration-status-mobile.png"),fullPage:true});
+    assert.deepEqual(errors,[]);
+    console.log("Real Chromium configuration status: actual BFF/Imbria operator session, configured route with durable pending change, Persian four-state cards and desktop/mobile geometry passed; no worker send.");
+  }else{
   // Actual forms, not manually seeded business data.
   await page.getByRole("button", { name: "عملیات", exact: true }).click();
   await page.getByLabel("کد قالب").fill("portal-welcome");
@@ -373,6 +413,12 @@ try {
   const configOut=resolve(process.env.WCP_BROWSER_ARTIFACTS??temp);
   mkdirSync(configOut,{recursive:true});
   await page.screenshot({path:join(configOut,"configuration.png"),fullPage:true});
+  await page.getByRole("button",{name:"وضعیت ارسال رویداد تغییرات",exact:true}).click();
+  await page.getByLabel("کد محصول",{exact:true}).fill("erp");
+  await page.getByRole("button",{name:"نمایش",exact:true}).click();
+  await page.getByText("مسیر ارسال غیرفعال",{exact:true}).waitFor();
+  assert.equal(await page.getByRole("region",{name:"خلاصه وضعیت ارسال"}).locator("article").count(),4);
+  await page.screenshot({path:join(configOut,"configuration-changes.png"),fullPage:true});
   await go("ticketing");
   await page.getByRole("button", { name: "عملیات", exact: true }).click();
   await page.getByLabel("عنوان", { exact: true }).fill("تیکت واقعی تست");
@@ -493,6 +539,7 @@ try {
   console.log(
     "Real Chromium portal: ten independent Imbria resource sessions, actual service writes, RTL desktop/mobile, tenant switch, CSRF, revocation and logout passed.",
   );
+  }
 } finally {
   await browser?.close();
   if (server) await new Promise((r) => server.close(r));

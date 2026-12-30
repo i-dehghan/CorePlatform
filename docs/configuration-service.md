@@ -56,7 +56,9 @@ Configure `IMBRIA_ISSUER`, `IMBRIA_RESOURCES`, `WCP_CONFIG_PRODUCTS`,
 `DATABASE_URL` (dedicated store and separate PostgreSQL role), and a unique
 `PORT`. PGlite is available for isolated local development. Health endpoints
 refer only to this database and API. Do not copy real data to Dev/Sandbox.
-There is no worker, external network call, or production rollout in this stage.
+An optional nonproduction change-event outbox worker is now available; routes
+are disabled by default. See [the configuration event producer](configuration-event-outbox.md).
+No actual external provider traffic or production rollout is approved.
 
 ## HTTP contract
 
@@ -66,6 +68,7 @@ All paths relative to `/api/v1/configuration`; `{scope}` denotes
 | Method and path | Permission |
 |---|---|
 | GET /products | configuration.read |
+| GET {scope}/change-deliveries | configuration.read (metadata-only outbox counts) |
 | GET {scope}/flags, {scope}/settings | configuration.read |
 | GET {scope}/flags/{key}/history, {scope}/settings/{key}/history | configuration.read |
 | POST {scope}/flags/{key}/revisions, {scope}/settings/{key}/revisions | configuration.manage |

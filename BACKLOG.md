@@ -17,4 +17,4 @@
 | WCP-013 | P1 | Planned | Independent Sandbox deployment, per-service secrets/roles, backup/restore, capacity/security verification |
 | WCP-014 | P2 | Planned | First product integration, formal rollout and release |
 | WCP-015 | P1 | Event Bus slice implemented | Atomic publish/fanout, pull inbox, signed webhook worker, dead-letter and replay; producer adapters, retention, production security and broker/load verification remain |
-| WCP-016 | P1 | Feature Flags/Configuration slice implemented | Exact tenant/product/environment binding, cohort, typed non-secret revisions/rollback, SDK and portal; separate vault, producer outbox, pilot and security review remain |
+| WCP-016 | P1 | Feature Flags/Configuration slice implemented | Exact tenant/product/environment binding, cohort, typed non-secret revisions/rollback, SDK and portal; configuration producer outbox implemented; separate vault, operator reconciliation, real product pilot and security review remain |

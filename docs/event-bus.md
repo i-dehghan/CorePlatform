@@ -224,3 +224,5 @@ external webhook target, production deployment, real customer data or
 provider sends. Tenant-aware retention, DLQ monitoring/alerts, arbitrary
 cross-service producer adapters, broker scaling/load and production egress
 security review remain separate future work.
+
+The [Configuration change producer](configuration-event-outbox.md) now uses the same standard publish endpoint, exact OAuth audience and actor-bound stable UUID. Its opt-in cache-invalidation events are metadata only; no revision keys or values are published. Other arbitrary producer adapters remain future work.

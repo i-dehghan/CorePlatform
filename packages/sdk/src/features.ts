@@ -113,6 +113,7 @@ export function capabilityFeatures(transport:FeatureTransport){
   },
   configuration:{
    products:(signal?:AbortSignal)=>configuration(signal).products(),
+   changeStatus:(p:string,e:ConfigurationEnvironment,signal?:AbortSignal)=>configuration(signal).changeStatus(p,e),
    flags:(p:string,e:ConfigurationEnvironment,input?:{limit?:number;after?:string},signal?:AbortSignal)=>configuration(signal).flags(p,e,input),
    flagHistory:(p:string,e:ConfigurationEnvironment,k:string,input?:{limit?:number;after?:number},signal?:AbortSignal)=>configuration(signal).flagHistory(p,e,k,input),
    setFlag:(p:string,e:ConfigurationEnvironment,k:string,input:FlagChange,signal?:AbortSignal)=>configuration(signal).setFlag(p,e,k,input),

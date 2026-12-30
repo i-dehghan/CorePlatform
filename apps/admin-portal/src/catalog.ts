@@ -323,6 +323,7 @@ export const catalog: Record<string, Service> = {
     accent: "#b7a2ff",
     views: [
       op("محصول‌ها و محیط‌ها","GET","/products","configuration.read"),
+      op("وضعیت ارسال رویداد تغییرات","GET",configPath+"/change-deliveries","configuration.read",configurationScope()),
       op("قابلیت‌ها","GET",configPath+"/flags","configuration.read",configurationScope()),
       op("تاریخچه قابلیت","GET",configPath+"/flags/{key}/history","configuration.read",configurationItem()),
       op("تنظیمات","GET",configPath+"/settings","configuration.read",configurationScope()),

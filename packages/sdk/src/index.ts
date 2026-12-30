@@ -90,7 +90,7 @@ export class CorePlatformClient {
 
 export {
   ConfigurationClient,
-  type ConfigurationEnvironment,type ConfigurationRollback,type FlagContext,type FlagChange,
+  type ConfigurationEnvironment,type ConfigurationChangeStatus,type ConfigurationRollback,type FlagContext,type FlagChange,
   type FlagDefinition,type FlagEvaluation,type FlagRevision,type SettingChange,type SettingDefinition,
   type SettingRevision,type SettingTypes,type SettingValue,type ProductEnvironment,
 } from "./configuration.js";

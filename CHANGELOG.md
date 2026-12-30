@@ -1,5 +1,11 @@
 # Changelog
 
+## Configuration change producer (0.5 incremental)
+
+- Opt-in revision-transaction metadata-only outbox for exact dev/sandbox product/environment routes.
+- Independent PostgreSQL event relay with route pinning, live machine permission check, bounded leases/retries, stable Event Bus IDs and verified receipts.
+- Manager-only delivery counts, typed TypeScript/React BFF status method and Persian operator cards. No values/keys, credential vault, backfill, production, payments or real providers.
+
 ## [0.5.0] - 2026-12-28
 - Correct browser CI matrix checkout/artifact environment on the actual portal step; retain all five pinned Imbria revisions and separate SDK browser regression.
 - Tenth independent Feature Flags & Configuration service with DDD application ports, immutable tenant/product/environment resource binding, deterministic percentage cohort, allowlist/constraints and safe disabled defaults.

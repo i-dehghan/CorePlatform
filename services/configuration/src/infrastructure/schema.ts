@@ -24,4 +24,21 @@ CREATE TABLE IF NOT EXISTS configuration_revisions (
  FOREIGN KEY(organization_id,product,environment,kind,key,source_version) REFERENCES configuration_revisions(organization_id,product,environment,kind,key,version),
  CHECK((action='set' AND source_version IS NULL AND reason IS NULL) OR (action='rollback' AND source_version IS NOT NULL AND source_version<version AND reason IS NOT NULL AND reason IN ('configuration_error','release_rollback','operator_reviewed')))
 );
+CREATE TABLE IF NOT EXISTS configuration_change_outbox (
+ organization_id text NOT NULL,product text NOT NULL,environment text NOT NULL CHECK(environment IN ('dev','sandbox')),
+ kind text NOT NULL,key text NOT NULL,version integer NOT NULL,
+ event_id uuid NOT NULL UNIQUE,source_resource text NOT NULL,route_digest text NOT NULL CHECK(length(route_digest)=64),
+ state text NOT NULL DEFAULT 'pending' CHECK(state IN ('pending','leased','delivered','dead')),
+ attempts integer NOT NULL DEFAULT 0 CHECK(attempts BETWEEN 0 AND 8),
+ available_at timestamptz NOT NULL DEFAULT now(),lease_id uuid,lease_until timestamptz,
+ delivered_at timestamptz,last_error text,created_at timestamptz NOT NULL DEFAULT now(),
+ PRIMARY KEY(organization_id,product,environment,kind,key,version),
+ FOREIGN KEY(organization_id,product,environment,kind,key,version)
+  REFERENCES configuration_revisions(organization_id,product,environment,kind,key,version),
+ CHECK((state='leased' AND lease_id IS NOT NULL AND lease_until IS NOT NULL) OR
+       (state<>'leased' AND lease_id IS NULL AND lease_until IS NULL)),
+ CHECK((state='delivered' AND delivered_at IS NOT NULL) OR (state<>'delivered' AND delivered_at IS NULL))
+);
+CREATE INDEX IF NOT EXISTS configuration_change_outbox_ready
+ ON configuration_change_outbox(organization_id,product,environment,state,available_at,created_at);
 `;

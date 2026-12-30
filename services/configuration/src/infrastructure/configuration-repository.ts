@@ -1,5 +1,7 @@
-import { ConflictException,ForbiddenException,Injectable,NotFoundException } from "@nestjs/common";
+import { randomUUID } from "node:crypto";
+import { ConflictException,ForbiddenException,Injectable,NotFoundException,Optional } from "@nestjs/common";
 import { Database,type Sql,type Actor } from "../../../../packages/runtime/src/index.js";
+import { EnvironmentChangeRoutes } from "./change-event-routes.js";
 import { ConfigurationStore,type ListPage,type HistoryPage } from "../application/ports.js";
 import {
  actorKey,requestDigest,MAX_ITEMS,MAX_REVISIONS,
@@ -18,7 +20,7 @@ const view=(r:Row):Revision=>({key:r.key,kind:r.kind,version:r.version,definitio
  action:r.action,sourceVersion:r.source_version,reason:r.reason,createdAt:r.created_at});
 @Injectable()
 export class ConfigurationRepository extends ConfigurationStore {
- constructor(private readonly db:Database){super();}
+ constructor(private readonly db:Database,@Optional() private readonly changeRoutes?:EnvironmentChangeRoutes){super();}
  private async binding(q:Sql,s:Scope,write=false){
   if(write)await q.query(`INSERT INTO configuration_scopes(organization_id,product,environment,resource)
     VALUES($1,$2,$3,$4) ON CONFLICT DO NOTHING`,[...tuple(s),s.resource]);
@@ -60,7 +62,20 @@ export class ConfigurationRepository extends ConfigurationStore {
    WHERE organization_id=$1 AND product=$2 AND environment=$3 AND kind=$4 AND key=$5 AND current_version=$7 RETURNING current_version`,
    [...tuple(s),k,key,next,input.expectedVersion]);
   if(!updated)throw new ConflictException("Revision changed; reload settings");
+  const route=this.changeRoutes?.find(s);
+  if(route)await q.query(`INSERT INTO configuration_change_outbox
+   (organization_id,product,environment,kind,key,version,event_id,source_resource,route_digest)
+   VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9)`,[...tuple(s),k,key,next,randomUUID(),s.resource,this.changeRoutes!.digest(route)]);
   return view(r);
+ }
+ async changeStatus(s:Scope){
+  const counts={pending:0,leased:0,delivered:0,dead:0};
+  if(await this.binding(this.db,s)){
+   const rows=await this.db.query<{state:keyof typeof counts;n:string}>(`SELECT state,count(*)::text AS n FROM configuration_change_outbox
+    WHERE organization_id=$1 AND product=$2 AND environment=$3 AND source_resource=$4 GROUP BY state`,[...tuple(s),s.resource]);
+   for(const row of rows)counts[row.state]=Number(row.n);
+  }
+  return {product:s.product,environment:s.environment,enabled:!!this.changeRoutes?.find(s),counts};
  }
  async current(s:Scope,k:Kind,key:string){
   if(!await this.binding(this.db,s))return undefined;

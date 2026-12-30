@@ -4,6 +4,7 @@ import { ConfigurationService } from "./application/configuration-service.js";
 import { ConfigurationStore,ProductScopeRegistry } from "./application/ports.js";
 import { ConfigurationRepository } from "./infrastructure/configuration-repository.js";
 import { EnvironmentProductRegistry } from "./infrastructure/product-registry.js";
+import { EnvironmentChangeRoutes } from "./infrastructure/change-event-routes.js";
 import { schema } from "./infrastructure/schema.js";
 import { productKey,environment,itemKey,flagRevision,settingRevision,rollbackInput,evaluateInput,previewInput,page,historyPage } from "./domain/configuration.js";
 @Controller("api/v1/configuration")
@@ -11,6 +12,10 @@ class ConfigurationController {
  constructor(private readonly service:ConfigurationService){}
  @Get("products") @Permission("configuration.read")
  products(@Principal() a:Actor){return this.service.products(a);}
+ @Get("products/:product/environments/:environment/change-deliveries") @Permission("configuration.read")
+ changeStatus(@Principal() a:Actor,@Param("product") p:string,@Param("environment") e:string){
+  return this.service.changeStatus(a,parse(productKey,p),parse(environment,e));
+ }
  @Get("products/:product/environments/:environment/flags") @Permission("configuration.read")
  flags(@Principal() a:Actor,@Param("product") p:string,@Param("environment") e:string,@Query() q:unknown){
   return this.service.list(a,parse(productKey,p),parse(environment,e),"flag",parse(page,q));
@@ -60,7 +65,7 @@ class ConfigurationController {
 }
 @Module({
  controllers:[ConfigurationController],
- providers:[ConfigurationService,{provide:ConfigurationStore,useClass:ConfigurationRepository},{provide:ProductScopeRegistry,useClass:EnvironmentProductRegistry}],
+ providers:[ConfigurationService,EnvironmentChangeRoutes,{provide:ConfigurationStore,useClass:ConfigurationRepository},{provide:ProductScopeRegistry,useClass:EnvironmentProductRegistry}],
 })
 class ConfigurationModule{}
 export const service={name:"configuration",module:ConfigurationModule,schema};

@@ -15,6 +15,7 @@ export class ConfigurationService {
   if(productOnly&&actor.resource!==scope.resource)throw new ForbiddenException("Wrong product environment audience");
   return scope;
  }
+ changeStatus(a:Actor,p:string,e:Environment){return this.store.changeStatus(this.scope(a,p,e));}
  list(a:Actor,p:string,e:Environment,k:Kind,page:ListPage){return this.store.list(this.scope(a,p,e),k,page);}
  history(a:Actor,p:string,e:Environment,k:Kind,key:string,page:HistoryPage){return this.store.history(this.scope(a,p,e),k,key,page);}
  set(a:Actor,p:string,e:Environment,k:Kind,key:string,input:Change){

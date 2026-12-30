@@ -239,6 +239,31 @@ function useRoute() {
   }, []);
   return active;
 }
+function ConfigurationDeliverySummary({ data }: { data: any }) {
+  const states = [
+    { key: "pending", label: "در صف", hint: "آماده ارسال یا تلاش مجدد" },
+    { key: "leased", label: "در حال ارسال", hint: "رزرو شده توسط پردازشگر" },
+    { key: "delivered", label: "تحویل‌شده", hint: "ثبت‌شده در Event Bus" },
+    { key: "dead", label: "ناموفق نهایی", hint: "نیازمند بررسی اپراتور" },
+  ] as const;
+  if (typeof data?.enabled !== "boolean" ||
+      !states.every(({key}) => Number.isSafeInteger(data?.counts?.[key]) && data.counts[key]>=0))
+    return <Alert>پاسخ وضعیت ارسال نامعتبر است.</Alert>;
+  return <section aria-label="خلاصه وضعیت ارسال">
+    <Badge tone={data.enabled ? "success" : "neutral"}>
+      {data.enabled ? "مسیر ارسال فعال" : "مسیر ارسال غیرفعال"}
+    </Badge>
+    <p>وضعیت مسیر، به معنی فعال بودن پردازشگر یا تحویل همه رویدادها نیست.</p>
+    <div className="stats delivery-stats">
+      {states.map(({key,label,hint})=><article key={key} aria-label={label}>
+        <span>{label}</span>
+        <strong>{fa(data.counts[key])}</strong>
+        <small>{hint}</small>
+      </article>)}
+    </div>
+    {data.counts.dead>0&&<Alert>رویدادهای ناموفق نهایی به بررسی نیاز دارند؛ ارسال مجدد خودکار انجام نمی‌شود.</Alert>}
+  </section>;
+}
 function Table({ data }: { data: any }) {
   const [detail, setDetail] = useState<any>();
   const [search, setSearch] = useState("");
@@ -677,7 +702,7 @@ function OperationPanel({
         data !== undefined &&
         (operation.method === "GET" ? (
           <>
-            <Table data={data} />
+            {service === "configuration" && operation.path.endsWith("/change-deliveries") ? <ConfigurationDeliverySummary data={data} /> : <Table data={data} />}
             {(nextPage || Object.keys(pageParams).length > 0) && (
               <div className="pagination">
                 <button
