@@ -1,3 +1,4 @@
+import {createVaultMetadataClient,metadataQuery} from "./vault-metadata.js";
 import {capabilityFeatures,type FeatureTransport} from "./features.js";
 export class CoreBffError extends Error{
  constructor(readonly status:number,readonly requestId:string|null,readonly code:string){super(code);this.name="CoreBffError";}
@@ -28,5 +29,21 @@ export function createCoreBffClient({origin=globalThis.location?.origin,timeoutM
   if(!response.headers.get("content-type")?.includes("json"))throw new CoreBffError(response.status,response.headers.get("x-request-id"),"invalid_response");
   try{return await response.json();}catch{throw new CoreBffError(response.status,response.headers.get("x-request-id"),"invalid_response");}
  }};
- return capabilityFeatures(adapter);
+ const vaultMetadata=createVaultMetadataClient({async get(path,signal){
+  const parsed=new URL(path,u.origin);
+  if(parsed.origin!==u.origin||!metadataQuery(parsed.pathname,parsed.searchParams))throw new TypeError("Invalid vault metadata route");
+  const timeout=AbortSignal.timeout(timeoutMs);
+  let response:Response;
+  try{response=await transport(u.origin+"/bff/api/vault"+parsed.pathname.slice("/api/v1/vault".length)+parsed.search,{
+   method:"GET",headers:{accept:"application/json"},credentials:"same-origin",redirect:"error",cache:"no-store",
+   signal:signal?AbortSignal.any([signal,timeout]):timeout
+  });}catch{throw new CoreBffError(0,null,signal?.aborted?"aborted":timeout.aborted?"timeout":"network_error");}
+  if(!response.ok){await response.body?.cancel();throw new CoreBffError(response.status,response.headers.get("x-request-id"),"request_failed");}
+  if(!response.headers.get("content-type")?.includes("json"))throw new CoreBffError(response.status,null,"invalid_response");
+  try{return await response.json();}catch{throw new CoreBffError(response.status,null,"invalid_response");}
+ }});
+ return {...capabilityFeatures(adapter),vaultMetadata};
 }
+
+export type CoreBffClient=ReturnType<typeof createCoreBffClient>;
+export type {VaultMetadataEnvironment,VaultMetadataScope,VaultMetadataRow,VaultMetadataClient} from "./vault-metadata.js";

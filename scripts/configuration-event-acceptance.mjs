@@ -10,6 +10,8 @@ import { pathToFileURL } from "node:url";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { Pool } from "pg";
+import { VaultClient } from "../dist/packages/sdk/src/server.js";
+const productPilot=process.env.WCP_PRODUCT_PILOT==="1";
 import { CorePlatformClient,CorePlatformError,ConfigurationClient } from "../dist/packages/sdk/src/index.js";
 if(process.env.WCP_TEST_NATIVE_POSTGRES!=="1")throw Error("Configuration bridge acceptance requires disposable native PostgreSQL");
 const adminUrl=new URL(process.env.WCP_TEST_POSTGRES_ADMIN_URL??"");
@@ -115,6 +117,29 @@ try{
  assert.equal((await consumingSdk.value("erp","sandbox","sample-caption")).value,"nonsecret-local-value");
  assert.equal(await consumingSdk.isEnabled("erp","sandbox","sample-feature",{subjectRef:"fixture-subject"}),true);
 
+ // Independent optional synthetic product pilot: no production service or provider involved.
+ let vaultSdk,foreignVault,secretBytes,vaultProcess,vaultOpts,vaultBase;
+ if(productPilot){
+  const vaultUrl=await disposableDb("vault"),vaultPort=await port();
+  vaultBase="http://127.0.0.1:"+vaultPort;
+  const vaultPermissions=["vault.write","vault.read","vault.metadata"];
+  const ownedVault=await resource("pilot-vault-erp",tenant,vaultPermissions),alienVault=await resource("pilot-vault-foreign",foreign,vaultPermissions);
+  const ownMachine=await machine("pilot-vault-machine",ownedVault,vaultPermissions),foreignMachine=await machine("pilot-vault-alien",alienVault,vaultPermissions);
+  const scopes=[{organizationId:tenant,product:"erp",environment:"sandbox",resource:ownedVault.name},{organizationId:foreign,product:"erp",environment:"sandbox",resource:alienVault.name}];
+  vaultOpts={...process.env,DATABASE_URL:vaultUrl,IMBRIA_ISSUER:central+"/oidc",IMBRIA_RESOURCES:JSON.stringify({[ownedVault.name]:tenant,[alienVault.name]:foreign}),PORT:String(vaultPort),HOST:"127.0.0.1",WCP_VAULT_SCOPES:JSON.stringify(scopes),WCP_VAULT_ACTIVE_KEY:"fixture-key",WCP_VAULT_LOCAL_KEYS:JSON.stringify({"fixture-key":randomBytes(32).toString("base64url")})};
+  vaultProcess=start("dist/scripts/start.js",["vault"],vaultOpts);await ready(vaultBase,"vault",vaultProcess);
+  async function vaultClient(m){const r=await token(central,m,vaultPermissions);assert.equal(r.status,200);const bearer=(await r.json()).access_token;return new VaultClient({baseUrl:vaultBase+"/",resource:m.resource,token:async()=>bearer,allowLoopbackHttp:true});}
+  vaultSdk=await vaultClient(ownMachine);foreignVault=await vaultClient(foreignMachine);
+  secretBytes=randomBytes(32).toString("base64url");
+  const metadata=await vaultSdk.write("erp","sandbox","fixture.credential",{expectedVersion:0,idempotencyKey:randomUUID(),valueBase64:secretBytes});
+  assert.equal(metadata.version,1);assert.ok(!JSON.stringify(metadata).includes(secretBytes));
+  assert.equal((await vaultSdk.read("erp","sandbox","fixture.credential")).valueBase64,secretBytes);
+  assert.deepEqual((await foreignVault.list("erp","sandbox")).items,[]);
+  await assert.rejects(()=>foreignVault.read("erp","sandbox","fixture.credential"),e=>e instanceof CorePlatformError&&e.status===404);
+  await assert.rejects(()=>vaultSdk.read("erp","dev","fixture.credential"),e=>e instanceof CorePlatformError&&e.status===403);
+  const wrongAudience=await client(central,vaultBase,product,productPermissions);
+  await assert.rejects(()=>wrongAudience.json("GET","/api/v1/vault/products/erp/environments/sandbox/secrets/fixture.credential/value"),e=>e instanceof CorePlatformError&&[401,403].includes(e.status));
+ }
  const workerEnv={...configEnv,WCP_CONFIG_EVENT_SECRETS:JSON.stringify({[publisher.clientId]:publisher.secret})};
  worker=start("dist/scripts/configuration-event-worker.js",[],workerEnv);
  await wait(async()=>{assert.equal(worker.exitCode,null);return (await managerSdk.changeStatus("erp","sandbox")).counts.delivered===4;},"four durable change deliveries");
@@ -128,6 +153,7 @@ try{
   // Refresh from the product's own exact-audience Configuration API. The
   // metadata hint alone does not grant authorization or supply values.
   assert.equal((await consumingSdk.value("erp","sandbox","sample-caption")).value,"nonsecret-local-value");
+  if(productPilot){assert.ok(!JSON.stringify(item).includes(secretBytes));assert.equal((await vaultSdk.read("erp","sandbox","fixture.credential")).valueBase64,secretBytes);}
   await bus.json("POST",inboxPath+"/"+item.id+"/ack",{});
  }
  assert.equal((await bus.json("GET",inboxPath)).items.length,0);
@@ -153,6 +179,14 @@ try{
  assert.equal((await consumingSdk.value("erp","sandbox","sample-caption")).value,"nonsecret-restored-value");
  await bus.json("POST",inboxPath+"/"+recovered.items[0].id+"/ack",{});
  assert.equal((await bus.json("GET","/api/v1/events/records")).items.length,5);
+ if(productPilot){
+  await stop(vaultProcess);vaultProcess=start("dist/scripts/start.js",["vault"],vaultOpts);await ready(vaultBase,"vault",vaultProcess);
+  assert.equal((await vaultSdk.read("erp","sandbox","fixture.credential")).valueBase64,secretBytes);
+  assert.equal((await consumingSdk.value("erp","sandbox","sample-caption")).value,"nonsecret-restored-value");
+  assert.ok(!JSON.stringify(recovered).includes(secretBytes));
+  await assert.rejects(()=>foreignVault.read("erp","sandbox","fixture.credential"),e=>e instanceof CorePlatformError&&e.status===404);
+  console.log("Synthetic product pilot: four independent native DBs, Configuration, Event Bus and Vault processes, exact machine OAuth, configuration refresh after metadata events, restart-persisted Vault value and foreign tenant denial passed.");
+ }
  console.log("Configuration change bridge: actual independent API/worker, three native PostgreSQL DBs, real Imbria machine scopes, exact product SDK refresh, five metadata-only events, live revocation, expired lease recovery and tenant isolation passed.");
 }finally{
  for(const c of children.reverse())await stop(c);

@@ -556,4 +556,9 @@ export const catalog: Record<string, Service> = {
       ),
     ],
   },
+  vault: {
+    name:"خزانه اسرار",en:"Secret Vault",accent:"teal",
+    description:"مشاهدهٔ امن و فقط خواندنیِ فراداده و تاریخچهٔ نسخه‌های رمزنگاری‌شده در محیط‌های غیرعملیاتی.",
+    views:[],actions:[],
+  },
 };

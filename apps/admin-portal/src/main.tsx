@@ -17,6 +17,7 @@ import {
   Headphones,
   RadioTower,
   SlidersHorizontal,
+  LockKeyhole,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -38,6 +39,7 @@ import "../../../packages/design-system/src/tokens.css";
 import "../../../packages/design-system/src/index";
 import "./style.css";
 import { catalog, type Operation, type Field } from "./catalog";
+import { VaultPanel } from "./vault-panel";
 import { AppearanceControl,useAppearance } from "./appearance";
 const icons = {
   notification: Bell,
@@ -50,6 +52,7 @@ const icons = {
   ticketing: Headphones,
   events: RadioTower,
   configuration: SlidersHorizontal,
+  vault: LockKeyhole,
 };
 type ServiceKey = keyof typeof icons;
 const keyList = Object.keys(catalog) as ServiceKey[];
@@ -1063,6 +1066,8 @@ function App() {
                       </Alert>
                     )}
                   </div>
+                ) : active === "vault" ? (
+                  <VaultPanel key={tenant} scopeKey={tenant+"|"+serviceAccess?.expires} allowed={serviceAccess?.permissions.includes("vault.metadata")===true}/>
                 ) : (
                   <>
                     <div className="tabs">

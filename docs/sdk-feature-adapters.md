@@ -49,3 +49,11 @@ Verify `npm run build`, `node --test --test-concurrency=1 tests/sdk-features.tes
 Configuration producer status: `ConfigurationClient.changeStatus(product, environment)` and the same feature-scoped server/React BFF adapter expose route enablement and pending/leased/delivered/dead counts, validated to the exact requested scope. The independent worker is an operator process rather than a browser capability; no secret or target configuration is part of the SDK.
 
 The separate nonproduction Vault exposes a typed `VaultClient` exclusively from the `./server` SDK entry. Secret read/write/rotation is confidential machine-only; metadata is separately permission-scoped; audit remains internal. No browser BFF, React hooks or generic feature adapter can disclose plaintext or wrapped keys. See [Vault SDK and scope contract](vault-service.md).
+
+
+Vault metadata is now the eleventh **read-only** BFF/React capability,
+`sdk.vaultMetadata.products/list/versions`, and `useVaultMetadataScopes`
+uses the same abort/session invalidation pattern. The browser never
+receives the upstream resource identifier, bearer, key bytes, secret
+value, writes or rotation API. Server `VaultClient` remains a separate
+Node-only module. See [Vault guide](vault-service.md#metadata-only-react-portal-and-bff-sdk).

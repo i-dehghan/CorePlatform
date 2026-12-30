@@ -14,4 +14,4 @@
 
 0.9 — Controlled Sandbox on target infrastructure, independent deployment/HA, real consuming product, retention/backup/restore, security & load acceptance. 1.0 only after formal operator acceptance; no deployment automatically.
 
-SDK delivery: typed server/browser BFF adapters for all ten 0.5 capability areas; complete endpoint schemas, wider language SDKs and further endpoint coverage remain incremental.
+SDK delivery: typed server adapters across eleven capability areas; ten general browser BFF/React adapters plus a separate strict read-only Vault metadata adapter; complete endpoint schemas, wider language SDKs and further endpoint coverage remain incremental.

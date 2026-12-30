@@ -215,3 +215,53 @@ A real audited KMS/HSM implementation, operator-protected credential
 injection, separate per-tenant KEK ownership policy, recovery/retention,
 security threat modelling, tests under load, independent security review
 and actual target deployment remain unverified and explicitly blocked.
+
+
+## Metadata-only React portal and BFF SDK
+
+The separate operator workspace `/#/vault` uses its own Imbria OIDC
+resource session and live `vault.metadata` permission. Configure `vault`
+in the appropriate tenant's `PORTAL_TENANTS.services` with its exact
+registered confidential Vault resource, trusted base URL and existing
+server-side credentials. Unlike other generic portal operations, Vault is
+**not** imported into the generated OpenAPI BFF route list. Its BFF accepts
+only GET products, secret metadata list and version history, with strict
+scope/query validation. The products response contains only authorized
+product/environment labels (the exact resource is verified and removed).
+Successful metadata DTOs are strictly validated and scope checked; extra
+fields, a wrong resource or scope, and unexpected upstream bodies fail
+closed. Upstream error bodies are never returned for Vault.
+
+```tsx
+import { CorePlatformProvider, useCoreQuery, useVaultMetadataScopes } from "@webnegah/coreplatform-sdk/react";
+// Render only inside a trusted same-origin operator BFF session.
+function ScopeList() {
+  const {data, loading} = useVaultMetadataScopes();
+  const scope = data?.items[0];
+  const result = useCoreQuery((sdk, signal) =>
+    scope ? sdk.vaultMetadata.list(scope.product, scope.environment, {limit:25}, signal)
+          : Promise.resolve({items:[], nextCursor:null}),
+    scope ? scope.product + "/" + scope.environment : "none", !!scope);
+  return loading ? null : <span>{result.data?.items.length ?? 0}</span>;
+}
+```
+
+The `./bff` client exposes only `vaultMetadata.products/list/versions`;
+the full `VaultClient` remains server-only. Browser scope changes cancel
+and discard stale queries, and the portal clears previous metadata on
+refresh, permission denial or organization switch. Page controls never
+accept secret values, issue keys, mutate versions or expose raw JSON.
+Labels and wrapping-key IDs are operational metadata, not key bytes;
+operators must never put credentials or sensitive personal data into
+labels. No global secret count or credential-health claim is inferred
+from a paginated page.
+
+Synthetic product integration: set `WCP_PRODUCT_PILOT=1` for the
+existing native `npm run test:configuration-events` fixture, which adds
+an independently spawned Vault with a fourth disposable PostgreSQL
+database alongside Imbria/Configuration/Event Bus. Real scoped OAuth,
+metadata-only refresh, restart and cross-tenant access denial are
+verified without any provider calls. Dedicated browser fixture:
+`WCP_PORTAL_VAULT_ONLY=1 npm run test:portal` with an exact built local
+Imbria checkout and the existing disposable native test variables
+(or PGlite for hosted browser regression). No production portal allowed.

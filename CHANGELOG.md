@@ -1,5 +1,11 @@
 # Changelog
 
+## Protected Vault metadata workspace and synthetic product pilot (0.5 incremental)
+
+- Separate responsive Persian RTL metadata-only Vault workspace, exact-scope version list/history, loading/empty/denied states, theme and responsive layout.
+- Explicit BFF GET path/query allowlist, strict scope/audience DTO projection and generic errors, typed React metadata client. Full secret SDK remains server-only; no browser value/write/rewrap path.
+- Integrated synthetic product pilot through native independent Configuration, Event Bus and Vault processes, actual OAuth scoped machine credentials, metadata-triggered configuration refresh and restart/tenant isolation.
+
 ## Independent nonproduction Vault (0.5 incremental)
 
 - Separate NestJS DDD service and database, scope-authenticated AES-256-GCM envelope encryption, injected local synthetic KMS port, immutable versions and compare-and-set writes, wrap-only rotation and metadata audit.

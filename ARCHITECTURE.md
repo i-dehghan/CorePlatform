@@ -38,3 +38,12 @@ Independent product/environment resource bindings, versioned current heads, appe
 ## Independent nonproduction Secret Vault
 
 A separate bounded context owns its PostgreSQL database and DDD domain/application ports/infrastructure. Verified issuer, tenant, product, environment, resource, secret name and version authenticate AES-256-GCM envelopes. Dedicated local synthetic key-manager implements KMS port; envelope data keys are individually wrapped and key rotation changes only wrapping under transactional compare-and-set. Machine-only exact-resource reads/writes/rotation and separate operator metadata permissions are validated online. No generic Configuration, Event Bus, browser BFF or logs receive plaintext/ciphertext. Production and external KMS remain blocked. See [ADR](docs/adr/0007-independent-nonproduction-vault.md).
+
+Vault metadata UI uses a distinct nonproduction per-resource OIDC user
+session and live metadata permission. The BFF is explicitly GET-only for
+authorized scopes, metadata list and history; the generated full Vault
+OpenAPI is excluded from generic routing. Strict output scope/resource
+validation rejects extra fields, and only authorized labels and metadata
+are forwarded. Errors do not relay upstream bodies. Machine-only secret
+SDK and key operations remain separate; no schema or domain permission
+changes were needed.

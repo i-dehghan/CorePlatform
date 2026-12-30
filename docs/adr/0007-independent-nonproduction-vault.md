@@ -25,3 +25,16 @@ a failed audit denies the operation. no-store HTTP and generic error
 responses; no secret values in any event, user interface or shared SDK
 transport. Provide typed explicit Node/server client only. Real external
 KMS/HSM and production lifecycle require independent approval and review.
+
+
+### Metadata-only operator workspace (follow-up)
+
+The separate Vault confidential resource may be connected to the
+nonproduction operator portal solely for authorized metadata. An explicit,
+GET-only path/query allowlist replaces generated Vault OpenAPI proxy
+routes. Upstream scope and exact resource are checked, strict response
+schemas reject unexpected fields, and only the authorized product and
+environment labels plus version metadata pass to the browser. The Node
+server SDK retains exclusive machine-only value/write/rewrap functionality.
+The separate browser BFF metadata adapter does not weaken the existing
+Vault service authorization or expose key material. No production portal.

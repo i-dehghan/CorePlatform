@@ -60,3 +60,10 @@ The independent Feature Flags & Configuration API runs as `npm start -- configur
 Optional nonproduction configuration change publication: [transactional producer outbox](docs/configuration-event-outbox.md). Run the explicitly configured independent worker with `npm run worker:configuration-events`; no automatic routing, no configuration values or credentials in emitted events, no production or backfill.
 
 Independent [Secret Vault](docs/vault-service.md): `npm start -- vault` with its own PostgreSQL store, exact resource mappings and injected synthetic local key ring only. It refuses production, keeps secret values machine-only, and does not add a browser plaintext route. See the dedicated server SDK and isolated test procedure.
+
+Vault metadata-only operator workspace: configure the exact confidential
+Vault resource in the existing nonproduction tenant portal and open
+`/#/vault`. Independent Imbria `vault.metadata` permission is required;
+no browser value, key-material or mutation routes. Typed GET-only React/BFF
+metadata adapter and synthetic integrated product pilot are documented in
+[the Vault guide](docs/vault-service.md#metadata-only-react-portal-and-bff-sdk).

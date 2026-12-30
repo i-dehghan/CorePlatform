@@ -18,4 +18,4 @@
 | WCP-014 | P2 | Planned | First product integration, formal rollout and release |
 | WCP-015 | P1 | Event Bus slice implemented | Atomic publish/fanout, pull inbox, signed webhook worker, dead-letter and replay; producer adapters, retention, production security and broker/load verification remain |
 | WCP-016 | P1 | Feature Flags/Configuration slice implemented | Exact tenant/product/environment binding, cohort, typed non-secret revisions/rollback, SDK and portal; configuration producer outbox implemented; operator reconciliation, real product pilot and security review remain |
-| WCP-017 | P1 | Nonproduction vault implemented | Separate Vault store/process, envelope encryption, local KMS port, immutable revisions, metadata audit and server-only SDK; audited external KMS, lifecycle/retention, review and deployment pending |
+| WCP-017 | P1 | Nonproduction vault implemented | Separate Vault store/process, envelope encryption, local KMS port, immutable revisions, metadata audit, server-only secret SDK, metadata-only React portal and synthetic product pilot; audited external KMS, lifecycle/retention, review and deployment pending |

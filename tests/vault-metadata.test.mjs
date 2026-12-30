@@ -1,0 +1,30 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {createCoreBffClient} from "../dist/packages/sdk/src/bff.js";
+import {metadataQuery,projectVaultMetadata} from "../dist/packages/sdk/src/vault-metadata.js";
+const root="/api/v1/vault/products",path=root+"/erp/environments/sandbox/secrets",now=new Date().toISOString();
+const row={product:"erp",environment:"sandbox",key:"fixture.secret",version:1,keyId:"fixture-key",createdAt:now,rewrappedAt:null};
+test("Vault metadata BFF rejects every value/mutation route, query injection and unexpected response fields",()=>{
+ for(const bad of [path+"/fixture.secret/value",path+"/fixture.secret/revisions",path+"/fixture.secret/versions/1/rewrap",path+"/fixture..secret/versions",path.replace("sandbox","production"),path+"/%2e%2e/versions",path+"/constructor/versions"])assert.equal(metadataQuery(bad,new URLSearchParams()),false);
+ for(const bad of ["limit=1&limit=2","after=../bad","tenant=foreign","limit=101","after=constructor"])assert.equal(metadataQuery(path,new URLSearchParams(bad)),false);
+ assert.equal(metadataQuery(path,new URLSearchParams("limit=25&after=fixture.secret")),true);
+ assert.equal(metadataQuery(path+"/fixture.secret/versions",new URLSearchParams("after=2")),true);
+ assert.deepEqual(projectVaultMetadata(root,{items:[{product:"erp",environment:"sandbox",resource:"vault-erp"}]},"vault-erp"),{items:[{product:"erp",environment:"sandbox"}]});
+ assert.throws(()=>projectVaultMetadata(root,{items:[{product:"erp",environment:"sandbox",resource:"foreign-resource"}]},"vault-erp"));
+ for(const bad of [{...row,valueBase64:"fixture"},{...row,wrappedCiphertext:"fixture"},{...row,product:"other"},{...row,environment:"dev"}])assert.throws(()=>projectVaultMetadata(path,{items:[bad],nextCursor:null},"vault-erp"));
+ assert.throws(()=>projectVaultMetadata(path+"/fixture.secret/versions",{items:[{...row,key:"other"}],nextCursor:null},"vault-erp"));
+});
+test("typed browser BFF metadata SDK is GET-only, same-origin and validates metadata response",async()=>{
+ const seen=[];let body={items:[row],nextCursor:null};
+ const sdk=createCoreBffClient({origin:"http://localhost:8090",transport:async(url,options)=>{seen.push({url,options});return Response.json(body);}});
+ assert.deepEqual(Object.keys(sdk.vaultMetadata).sort(),["list","products","versions"]);
+ assert.equal((await sdk.vaultMetadata.list("erp","sandbox")).items[0].key,"fixture.secret");
+ assert.equal(seen[0].url,"http://localhost:8090/bff/api/vault/products/erp/environments/sandbox/secrets");
+ assert.equal(seen[0].options.method,"GET");assert.equal(seen[0].options.credentials,"same-origin");
+ assert.deepEqual(seen[0].options.headers,{accept:"application/json"});assert.equal(seen[0].options.body,undefined);
+ body={items:[{...row,valueBase64:"fixture"}],nextCursor:null};
+ await assert.rejects(()=>sdk.vaultMetadata.list("erp","sandbox"),/Invalid vault metadata response/);
+ body={items:[{...row,product:"other"}],nextCursor:null};await assert.rejects(()=>sdk.vaultMetadata.list("erp","sandbox"),/scope mismatch/);
+ await assert.rejects(()=>sdk.vaultMetadata.versions("erp","sandbox","../value"));
+ assert.equal(seen.length,3);
+});

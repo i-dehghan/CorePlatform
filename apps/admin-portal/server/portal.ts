@@ -1,3 +1,4 @@
+import {metadataQuery,projectVaultMetadata} from "../../../packages/sdk/src/vault-metadata.js";
 import express, { type Request, type Response } from "express";
 import helmet from "helmet";
 import * as oidc from "openid-client";
@@ -15,6 +16,7 @@ export const names = [
   "ticketing",
   "events",
   "configuration",
+  "vault",
 ] as const;
 type Name = (typeof names)[number];
 const resource = z
@@ -95,6 +97,7 @@ function nameOf(s: string): s is Name {
 }
 const allowed = new Map<Name, Array<{ pattern: RegExp; methods: string[] }>>();
 for (const name of names) {
+  if(name==="vault")continue; // Explicit metadata-only routes, never generated from the full Vault API.
   const spec = JSON.parse(
     readFileSync(resolve("docs/openapi", name + ".json"), "utf8"),
   );
@@ -126,6 +129,7 @@ export function createPortal(input: PortalConfig) {
   const tenantMap = new Map<string, Tenant>(),
     registered = new Set<string>();
   for (const t of config.tenants) {
+    if (config.production && t.services.vault) throw Error("Vault portal is nonproduction only");
     if (tenantMap.has(t.id)) throw Error("Duplicate tenant");
     tenantMap.set(t.id, t);
     for (const r of Object.values(t.services)) {
@@ -395,7 +399,10 @@ export function createPortal(input: PortalConfig) {
     if (req.method !== "GET" && req.get("origin") !== origin)
       return res.sendStatus(403);
     const path = "/api/v1/" + service + (req.path === "/" ? "" : req.path);
-    if (
+    if(service==="vault"){
+      if(req.method!=="GET"||!metadataQuery(path,new URL(req.url,origin).searchParams))return res.sendStatus(404);
+      if(!a.permissions.includes("vault.metadata"))return res.sendStatus(403);
+    }else if (
       path.includes("..") ||
       path.includes("%") ||
       !allowed
@@ -422,7 +429,8 @@ export function createPortal(input: PortalConfig) {
         redirect: "error",
         signal: AbortSignal.timeout(12000),
       });
-      if (upstream.status === 204) return res.status(204).end();
+      if(service==="vault"&&!upstream.ok){await upstream.body?.cancel();return res.status(upstream.status).json({title:"Vault metadata unavailable"});}
+      if (upstream.status === 204 && service!=="vault") return res.status(204).end();
       const type = upstream.headers.get("content-type") ?? "";
       const reader = upstream.body?.getReader();
       let size = 0;
@@ -448,7 +456,9 @@ export function createPortal(input: PortalConfig) {
         type.startsWith("application/problem+json")
       ) {
         try {
-          return res.json(JSON.parse(bytes.toString("utf8")));
+          const parsed = JSON.parse(bytes.toString("utf8"));
+          if(service==="vault")return res.json(projectVaultMetadata(path,parsed,r.clientId));
+          return res.json(parsed);
         } catch {
           return res.status(502).json({ title: "Invalid service response" });
         }

@@ -7,12 +7,14 @@ import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { createServer } from "node:http";
 import { Pool } from "pg";
+import { VaultClient } from "../dist/packages/sdk/src/server.js";
 import { createService } from "../dist/packages/runtime/src/index.js";
 import {
   createPortal,
   names,
 } from "../dist/apps/admin-portal/server/portal.js";
 const temp = mkdtempSync(join(tmpdir(), "wcp-portal-"));
+const vaultOnly=process.env.WCP_PORTAL_VAULT_ONLY==="1";
 const configurationOnly = process.env.WCP_PORTAL_CONFIGURATION_STATUS_ONLY === "1";
 const central = "http://127.0.0.1:18094",
   origin = "http://127.0.0.1:18095";
@@ -93,6 +95,8 @@ try {
     { id: org, label: "شرکت آزمایشی", services: {} },
     { id: other, label: "سازمان دوم", services: {} },
   ];
+  let vaultMarker;
+  const vaultPermissions=["vault.write","vault.read"];
   async function provision(name, t) {
     const clientId = "portal-" + name + (t.id === org ? "-a" : "-b"),
       credential = createClientSecret(clientId),
@@ -118,7 +122,7 @@ try {
         "INSERT INTO permissions(application_id,code) VALUES($1,$2)",
         [clientId, p],
       );
-      await db.query(
+      if(name!=="vault"||p==="vault.metadata")await db.query(
         "INSERT INTO role_permissions(role_id,application_id,code) VALUES($1,$2,$3)",
         [role, clientId, p],
       );
@@ -129,10 +133,10 @@ try {
     );
     return { clientId, clientSecret: credential.secret };
   }
-  for (const name of configurationOnly ? ["notification","configuration"] : names) {
+  for (const name of vaultOnly?["notification","vault"]:configurationOnly ? ["notification","configuration"] : names.filter(n=>n!=="vault")) {
     const a = await provision(name, tenants[0]),
       b =
-        name === "notification" ? await provision(name, tenants[1]) : undefined;
+        ["notification","vault"].includes(name) ? await provision(name, tenants[1]) : undefined;
     if(name==="configuration"){
       process.env.WCP_CONFIG_PRODUCTS=JSON.stringify([
         {organizationId:org,product:"erp",environment:"sandbox",resource:a.clientId},
@@ -146,6 +150,14 @@ try {
           endpoint:"http://127.0.0.1:9/",
         }]);
       }
+    }
+    if(name==="vault"){
+      process.env.WCP_VAULT_ACTIVE_KEY="fixture-key";
+      process.env.WCP_VAULT_LOCAL_KEYS=JSON.stringify({"fixture-key":randomBytes(32).toString("base64url")});
+      process.env.WCP_VAULT_SCOPES=JSON.stringify([
+        {organizationId:org,product:"erp",environment:"sandbox",resource:a.clientId},
+        {organizationId:other,product:"foreign-erp",environment:"sandbox",resource:b.clientId},
+      ]);
     }
     const { service } = await import(
       "../dist/services/" + name + "/src/index.js"
@@ -161,6 +173,16 @@ try {
     const baseUrl = (await app.getUrl()) + "/";
     tenants[0].services[name] = { ...a, baseUrl };
     if (b) tenants[1].services[name] = { ...b, baseUrl };
+    if(name==="vault"){
+      const machine="portal-vault-fixture-machine",credential=createClientSecret(machine);
+      await db.query("INSERT INTO applications(id,organization_id,name,redirect_uris,logout_uris,auth_type,client_secret_ciphertext,machine_target_id,machine_scopes) VALUES($1,$2,$1,'[]','[]','machine',$3,$4,$5)",[machine,org,credential.ciphertext,a.clientId,JSON.stringify(vaultPermissions)]);
+      const r=await fetch(central+"/oidc/token",{method:"POST",headers:{authorization:"Basic "+Buffer.from(machine+":"+credential.secret).toString("base64"),"content-type":"application/x-www-form-urlencoded"},body:new URLSearchParams({grant_type:"client_credentials",resource:"urn:imbria:api:"+a.clientId,scope:vaultPermissions.join(" ")})});
+      assert.equal(r.status,200);const token=(await r.json()).access_token;
+      const sdk=new VaultClient({baseUrl,resource:a.clientId,token:async()=>token,allowLoopbackHttp:true});
+      vaultMarker=randomBytes(32).toString("base64url");
+      await sdk.write("erp","sandbox","fixture.secret",{expectedVersion:0,idempotencyKey:randomUUID(),valueBase64:vaultMarker});
+      await sdk.write("erp","sandbox","fixture.secret",{expectedVersion:1,idempotencyKey:randomUUID(),valueBase64:randomBytes(32).toString("base64url")});
+    }
   }
   server = createPortal({
     issuer: central + "/oidc",
@@ -228,7 +250,53 @@ try {
         !document.querySelector(".connect-card"),
     );
   };
-  if(configurationOnly){
+  if(vaultOnly){
+    const paths=[],bodies=[];
+    page.on("request",r=>{if(r.url().includes("/bff/api/vault")){paths.push([r.method(),new URL(r.url()).pathname]);assert.equal(r.headers().authorization,undefined);}});
+    page.on("response",async r=>{if(r.url().includes("/bff/api/vault")&&r.headers()["content-type"]?.includes("json")){try{bodies.push(await r.text());}catch{}}});
+    await go("vault");
+    await page.getByRole("heading",{name:"فضای امن فراداده"}).waitFor();
+    await page.getByText("fixture.secret",{exact:true}).waitFor();
+    const products=await api("GET","vault/products");assert.deepEqual(products.data,{items:[{product:"erp",environment:"sandbox"}]});
+    const route="vault/products/erp/environments/sandbox/secrets";
+    assert.equal((await api("GET",route+"/fixture.secret/value")).status,404);
+    assert.equal((await api("POST",route+"/fixture.secret/revisions",{expectedVersion:2})).status,404);
+    assert.equal((await api("POST",route+"/fixture.secret/versions/1/rewrap",{})).status,404);
+    assert.equal((await api("GET",route+"?tenant=x")).status,404);
+    assert.equal((await api("GET",route.replace("/erp/","/foreign-erp/"))).status,403);
+    await page.getByRole("button",{name:"تاریخچه نسخه‌ها"}).click();
+    const history=page.getByRole("region",{name:"تاریخچه نسخه‌ها"});
+    await history.getByText("نسخه ۱",{exact:true}).waitFor();await history.getByText("نسخه ۲",{exact:true}).waitFor();
+    const out=resolve(process.env.WCP_BROWSER_ARTIFACTS??temp);mkdirSync(out,{recursive:true});
+    await page.screenshot({path:join(out,"vault-desktop-dark.png"),fullPage:true});
+    for(const width of [390,320]){
+      await page.setViewportSize({width,height:844});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true);
+      await page.screenshot({path:join(out,"vault-mobile-"+width+".png"),fullPage:true});
+    }
+    await page.getByRole("button",{name:"تغییر پوسته"}).click();
+    await page.screenshot({path:join(out,"vault-mobile-light.png"),fullPage:true});
+    assert.ok(!JSON.stringify(bodies).includes(vaultMarker));assert.ok(!JSON.stringify(bodies).includes("valueBase64"));assert.ok(!JSON.stringify(bodies).includes("ciphertext"));
+    assert.equal(await page.evaluate(()=>Object.keys(localStorage).concat(Object.keys(sessionStorage)).some(k=>/token|secret|bearer|auth|credential/i.test(k))),false);
+    const oldResource=tenants[0].services.vault.clientId;
+    await db.query("DELETE FROM role_permissions WHERE application_id=$1 AND code='vault.metadata'",[oldResource]);
+    assert.ok([401,403].includes((await api("GET","vault/products")).status));
+    await page.getByRole("button",{name:"تازه‌سازی محدوده‌ها"}).click();
+    await page.getByRole("alert").filter({hasText:"دریافت اطلاعات مجاز نبود"}).waitFor();
+    assert.equal(await page.getByText("fixture.secret",{exact:true}).count(),0);
+    await page.getByLabel("سازمان",{exact:true}).selectOption(other);
+    await page.getByRole("link",{name:"اتصال با Imbria"}).click();
+    await page.getByLabel("نام کاربری، ایمیل یا شماره موبایل").fill("portal-user");
+    await page.getByLabel("رمز عبور",{exact:true}).fill(password);
+    await page.getByRole("button",{name:"ورود",exact:true}).click();
+    await page.getByRole("button",{name:"تأیید و ادامه"}).click();
+    await page.waitForURL(origin+"/#/vault");
+    await page.getByText("هنوز سری در این محدوده ثبت نشده است.",{exact:true}).waitFor();
+    assert.deepEqual((await api("GET","vault/products")).data,{items:[{product:"foreign-erp",environment:"sandbox"}]});
+    assert.equal((await api("GET",route)).status,403);
+    assert.equal(await page.getByText("fixture.secret",{exact:true}).count(),0);
+    assert.deepEqual(errors,[]);
+    console.log("Vault Chromium metadata-only: actual OAuth user sessions and machine seed, blocked value/write/rotate routes and foreign scope, strict response projection, RTL 1440/390/320 and theme, live revocation and tenant switch passed.");
+  }else if(configurationOnly){
     await go("configuration");
     const configRoot="configuration/products/erp/environments/sandbox";
     const flag=await api("POST",configRoot+"/flags/status-fixture/revisions",{

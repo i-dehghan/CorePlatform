@@ -121,6 +121,7 @@ jobs:
         if: matrix.name == 'configuration-0.23'
         run: npm run test:configuration-events
         env:
+          WCP_PRODUCT_PILOT: "1"
           IMBRIA_REPO_DIR: imbria-ci
           WCP_TEST_NATIVE_POSTGRES: "1"
           WCP_TEST_POSTGRES_ADMIN_URL: postgresql://wcp_ci:ci-only-disposable@127.0.0.1:5432/postgres
@@ -172,6 +173,13 @@ jobs:
         env:
           IMBRIA_REPO_DIR: imbria-ci
           WCP_BROWSER_ARTIFACTS: browser-artifacts
+      - name: Real Vault metadata-only browser acceptance
+        if: matrix.name == 'configuration-0.23'
+        run: npm run test:portal
+        env:
+          IMBRIA_REPO_DIR: imbria-ci
+          WCP_BROWSER_ARTIFACTS: browser-artifacts
+          WCP_PORTAL_VAULT_ONLY: "1"
       - name: React SDK browser acceptance
         run: node scripts/sdk-react-browser.mjs
       - uses: actions/upload-artifact@v4

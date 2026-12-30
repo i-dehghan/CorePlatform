@@ -19,3 +19,6 @@
 OAuth audience and scopes are independent of frontend framework. No provider-specific SDK required. See service docs and API inventory.
 
 Vault nonproduction increment (exact rebuilt source): PGlite 2/2 and native PostgreSQL 17.12 7/7 including Configuration regressions; real independent Vault + Imbria 0.24.0 `e47e2ff8485b832435cb0a303936fd9c40d752dc` two native databases, OAuth machine/user scope, key-ring restart/rotation, tamper denial and revocation passed; server-only SDK and strict React consumer compile passed. Vault has no browser capability export; hosted pinned 0.23 native fixture and generated-key container boot await CI.
+
+
+Protected Vault metadata and synthetic product pilot: exact current Imbria `fdcd0224b56b64bd13d8b6f57ad7e69699343b9e` tree `c4f086a230fd7f01d788313deff87994b9bcd60a`; actual four independent native PostgreSQL 17.12 DBs, Configuration/EventBus/Vault APIs and worker, scoped OAuth and persisted Vault across restart passed. Focused native 16/16 and metadata 2/2 passed. Actual Chromium 143 native operator metadata UI at 1440/390/320, light/dark, permission revocation and tenant isolation passed; full secret SDK still Node-only. Real product deployment and external KMS remain unverified. Hosted exact final candidate pending.
