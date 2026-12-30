@@ -27,7 +27,8 @@
     "test:configuration": "node scripts/configuration-acceptance.mjs",
     "build:sdk": "tsc -p packages/sdk/tsconfig.json",
     "worker:configuration-events": "node --env-file-if-exists=.env dist/scripts/configuration-event-worker.js",
-    "test:configuration-events": "node scripts/configuration-event-acceptance.mjs"
+    "test:configuration-events": "node scripts/configuration-event-acceptance.mjs",
+    "test:vault": "node scripts/vault-acceptance.mjs"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.4",

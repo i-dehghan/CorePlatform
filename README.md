@@ -1,6 +1,6 @@
 # WebNegah Core Platform
 
-Reusable product infrastructure, independent of the Imbria IAM repository. **0.5.0 is a functional Sandbox platform with administration portal**, not an approved production installation. Ten independently runnable NestJS/TypeScript services; each owns its PostgreSQL database and delegates authorization to Imbria's existing OIDC/OAuth API. PGlite is available for local development without Docker.
+Reusable product infrastructure, independent of the Imbria IAM repository. **0.5.0 is a functional Sandbox platform with administration portal**, not an approved production installation. Eleven independently runnable NestJS/TypeScript services; each owns its PostgreSQL database and delegates authorization to Imbria's existing OIDC/OAuth API. PGlite is available for local development without Docker.
 
 | Service | API root | Implementation guide |
 |---|---|---|
@@ -14,6 +14,7 @@ Reusable product infrastructure, independent of the Imbria IAM repository. **0.5
 | Ticketing | `/api/v1/ticketing` | [Tickets, ownership, assignment and SLA](docs/ticketing-service.md) |
 | Event Bus & Webhooks | `/api/v1/events` | [Durable publish, inbox, signed delivery](docs/event-bus.md) |
 | Feature Flags & Configuration | `/api/v1/configuration` | [Typed settings, versioned rollout, exact scopes](docs/configuration-service.md) |
+| Secret Vault (nonproduction) | `/api/v1/vault` | [Scoped envelope encryption and server-only SDK](docs/vault-service.md) |
 
 ## Run locally
 
@@ -26,7 +27,7 @@ npm run build
 npm start -- notification
 ```
 
-Each process listens on `127.0.0.1:8090` by default; configure a different `PORT`, **service-specific** `IMBRIA_RESOURCES` and `DATA_DIR`/`DATABASE_URL` for each process, or use a separate working environment file. Set `SERVICE_NAME` or pass the service name as argument. Later services use the names `gateway`, `files`, `audit`, `workflow`, `payment`, `billing`, `ticketing`, `events`, `configuration`. `GET /health/live` and `/health/ready` do not require authentication; every domain operation requires the correct Imbria permission and access token. See [integration guide](docs/integration.md) and generated [OpenAPI route/scope inventory](docs/openapi/).
+Each process listens on `127.0.0.1:8090` by default; configure a different `PORT`, **service-specific** `IMBRIA_RESOURCES` and `DATA_DIR`/`DATABASE_URL` for each process, or use a separate working environment file. Set `SERVICE_NAME` or pass the service name as argument. Later services use the names `gateway`, `files`, `audit`, `workflow`, `payment`, `billing`, `ticketing`, `events`, `configuration`, `vault`. `GET /health/live` and `/health/ready` do not require authentication; every domain operation requires the correct Imbria permission and access token. See [integration guide](docs/integration.md) and generated [OpenAPI route/scope inventory](docs/openapi/).
 
 - Local PGlite is persisted in `.data/<name>`; it is **single-process** development storage. Native PostgreSQL is the deployment target; allocate a distinct database and service role for each service. Sharing a database or adopting an unowned nonempty schema is refused automatically. No cross-service SQL or IAM tables are accessed by these services.
 - To run independent sandbox notification worker, set a dedicated **development** PostgreSQL connection and run `npm run worker:notification`. With embedded PGlite use the scoped sandbox dispatch API. No real SMS/email/push or payment is sent. Production mode refuses to start the sandbox-only notification/payment services.
@@ -57,3 +58,5 @@ The independent Event Bus API runs as `npm start -- events`. Its native nonprodu
 The independent Feature Flags & Configuration API runs as `npm start -- configuration` with operator-owned exact product/environment resource mappings. Flags are never security authorization, and settings contain no secrets. See [scope, revisions and SDK](docs/configuration-service.md). The internal framework-independent SDK builds with `npm run build:sdk`; configuration has a typed wrapper and existing services remain accessible through the standard transport.
 
 Optional nonproduction configuration change publication: [transactional producer outbox](docs/configuration-event-outbox.md). Run the explicitly configured independent worker with `npm run worker:configuration-events`; no automatic routing, no configuration values or credentials in emitted events, no production or backfill.
+
+Independent [Secret Vault](docs/vault-service.md): `npm start -- vault` with its own PostgreSQL store, exact resource mappings and injected synthetic local key ring only. It refuses production, keeps secret values machine-only, and does not add a browser plaintext route. See the dedicated server SDK and isolated test procedure.

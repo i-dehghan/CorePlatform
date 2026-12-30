@@ -39,6 +39,15 @@ export interface ServiceDefinition {
   name: string;
   module: Type<any>;
   schema: string;
+  nonproductionOnly?: true;
+}
+export class RuntimeIdentity {
+ readonly issuer:string;
+ readonly resources:Readonly<Record<string,string>>;
+ constructor(issuer:string,resources:Record<string,string>){
+  this.issuer=new URL(issuer).href.replace(/\/$/,"");
+  this.resources=Object.freeze({...resources});
+ }
 }
 export type ServiceOptions = IdentityOptions & {
   databaseUrl?: string;
@@ -76,6 +85,8 @@ export async function createService(
   def: ServiceDefinition,
   options: ServiceOptions,
 ) {
+  if(def.nonproductionOnly&&(options.production||process.env.NODE_ENV==="production"))
+    throw new Error("Nonproduction service is not approved for production");
   if (options.production && !options.databaseUrl)
     throw new Error("Production requires dedicated PostgreSQL database");
   const Guard = guard(options);
@@ -88,8 +99,9 @@ export async function createService(
   }
   @Global()
   @Module({
-    providers: [{ provide: Database, useValue: db }],
-    exports: [Database],
+    providers: [{ provide: Database, useValue: db },
+      {provide: RuntimeIdentity,useValue:Object.freeze(new RuntimeIdentity(options.issuer,options.resources))}],
+    exports: [Database,RuntimeIdentity],
   })
   class Persistence {}
   @Controller()

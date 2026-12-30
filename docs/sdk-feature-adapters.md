@@ -47,3 +47,5 @@ const tickets = useCoreQuery((sdk, signal)=>sdk.ticketing.tickets({limit:20},sig
 Verify `npm run build`, `node --test --test-concurrency=1 tests/sdk-features.test.mjs tests/configuration.test.mjs`, `npx tsc -p examples/react-sdk/tsconfig.json`, `node scripts/sdk-react-browser.mjs`.
 
 Configuration producer status: `ConfigurationClient.changeStatus(product, environment)` and the same feature-scoped server/React BFF adapter expose route enablement and pending/leased/delivered/dead counts, validated to the exact requested scope. The independent worker is an operator process rather than a browser capability; no secret or target configuration is part of the SDK.
+
+The separate nonproduction Vault exposes a typed `VaultClient` exclusively from the `./server` SDK entry. Secret read/write/rotation is confidential machine-only; metadata is separately permission-scoped; audit remains internal. No browser BFF, React hooks or generic feature adapter can disclose plaintext or wrapped keys. See [Vault SDK and scope contract](vault-service.md).

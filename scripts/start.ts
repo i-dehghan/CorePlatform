@@ -14,15 +14,18 @@ const modules: Record<string, () => Promise<{ service: ServiceDefinition }>> = {
   ticketing: () => import("../services/ticketing/src/index.js"),
   events: () => import("../services/events/src/index.js"),
   configuration: () => import("../services/configuration/src/index.js"),
+  vault: () => import("../services/vault/src/index.js"),
 };
 const name = process.argv[2] ?? process.env.SERVICE_NAME ?? "";
 if (!Object.hasOwn(modules, name))
   throw new Error("Choose a service: " + Object.keys(modules).join(", "));
 const production = process.env.NODE_ENV === "production";
-if (production && ["notification", "payment"].includes(name))
+if (production && ["notification", "payment", "vault"].includes(name))
   throw new Error(
-    "Sandbox-only delivery/payment adapter is not approved for production",
+    "Sandbox-only service is not approved for production",
   );
+if(name==="vault"&&!process.env.DATABASE_URL&&process.env.WCP_VAULT_ALLOW_PGLITE!=="1")
+  throw new Error("Vault requires a dedicated native PostgreSQL database; explicit synthetic PGlite only for tests");
 if (!process.env.IMBRIA_ISSUER || !process.env.IMBRIA_RESOURCES)
   throw new Error("Configure IMBRIA_ISSUER and IMBRIA_RESOURCES");
 const resources = JSON.parse(process.env.IMBRIA_RESOURCES);

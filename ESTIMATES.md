@@ -13,4 +13,4 @@ Actual time for this first MVP is tracked by implementation/acceptance rather th
 
 Ranges can overlap across independent teams. Real integration credentials, provider onboarding, penetration testing or organizational approval are external dependencies, not schedule guarantees. No pricing implied.
 
-Feature Flags and non-secret configuration MVP are implemented. Estimate separate secret vault and secure rotation/integration after selecting an audited storage/KMS and deployment policy. No secret infrastructure has been deployed.
+Feature Flags and non-secret configuration MVP are implemented. Independent synthetic-only Vault and wrap rotation are implemented. Estimate external KMS integration and production lifecycle after selecting an independently audited provider and deployment policy. No secret infrastructure has been deployed.

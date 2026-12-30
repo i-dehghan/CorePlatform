@@ -124,6 +124,13 @@ jobs:
           IMBRIA_REPO_DIR: imbria-ci
           WCP_TEST_NATIVE_POSTGRES: "1"
           WCP_TEST_POSTGRES_ADMIN_URL: postgresql://wcp_ci:ci-only-disposable@127.0.0.1:5432/postgres
+      - name: Independent encrypted nonproduction Vault and real OAuth
+        if: matrix.name == 'configuration-0.23'
+        run: npm run test:vault
+        env:
+          IMBRIA_REPO_DIR: imbria-ci
+          WCP_TEST_NATIVE_POSTGRES: "1"
+          WCP_TEST_POSTGRES_ADMIN_URL: postgresql://wcp_ci:ci-only-disposable@127.0.0.1:5432/postgres
   portal-browser:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -189,6 +196,16 @@ jobs:
             docker exec "wcp-$service" node -e "fetch('http://127.0.0.1:8090/health/ready').then(async r=>{if(!r.ok|| (await r.json()).service!=='$service')process.exit(1)})"
             docker stop "wcp-$service"
           done
+
+      - name: Independent vault boot with generated synthetic local key
+        run: |
+          docker run --rm -d --name wcp-vault -e IMBRIA_ISSUER=http://127.0.0.1:8080/oidc -e 'IMBRIA_RESOURCES={"vault-ci":"00000000-0000-4000-8000-000000000001"}' -e 'WCP_VAULT_SCOPES=[{"organizationId":"00000000-0000-4000-8000-000000000001","product":"fixture","environment":"sandbox","resource":"vault-ci"}]' -e WCP_VAULT_ACTIVE_KEY=fixture-key -e WCP_VAULT_ALLOW_PGLITE=1 wcp-ci:local sh -c 'export WCP_VAULT_LOCAL_KEYS=$(node -e "console.log(JSON.stringify({\"fixture-key\":require(\"node:crypto\").randomBytes(32).toString(\"base64url\")}))"); exec node dist/scripts/start.js vault'
+          for i in $(seq 1 50); do
+            if docker exec wcp-vault node -e "fetch('http://127.0.0.1:8090/health/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"; then break; fi
+            sleep 1
+          done
+          docker exec wcp-vault node -e "fetch('http://127.0.0.1:8090/health/ready').then(async r=>{if(!r.ok|| (await r.json()).service!=='vault')process.exit(1)})"
+          docker stop wcp-vault
 
       - name: Portal image static boot
         run: |

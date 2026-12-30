@@ -13,3 +13,6 @@ export function createCapabilityClient(resources:Partial<Record<ServiceName,Clie
  }};
  return capabilityFeatures(transport);
 }
+
+// Vault is deliberately excluded from the generic browser/BFF transport.
+export {VaultClient,type VaultEnvironment,type VaultMetadata,type VaultValue,type VaultWrite} from "./vault.js";

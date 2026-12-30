@@ -1,5 +1,10 @@
 # Changelog
 
+## Independent nonproduction Vault (0.5 incremental)
+
+- Separate NestJS DDD service and database, scope-authenticated AES-256-GCM envelope encryption, injected local synthetic KMS port, immutable versions and compare-and-set writes, wrap-only rotation and metadata audit.
+- Exact issuer/tenant/product/environment/resource binding, live Imbria permissions, machine-only write/read/rotation, independent operator metadata permissions, server-only typed SDK. No plaintext browser, Event Bus or configuration path, external KMS, production or real credentials.
+
 ## Configuration change producer (0.5 incremental)
 
 - Opt-in revision-transaction metadata-only outbox for exact dev/sandbox product/environment routes.

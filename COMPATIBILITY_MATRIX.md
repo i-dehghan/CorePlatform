@@ -17,3 +17,5 @@
 | Docker | 0.1 health boot passed 4/4 CI after fix; 0.2 extended BFF/static build pending hosted confirmation |
 
 OAuth audience and scopes are independent of frontend framework. No provider-specific SDK required. See service docs and API inventory.
+
+Vault nonproduction increment (exact rebuilt source): PGlite 2/2 and native PostgreSQL 17.12 7/7 including Configuration regressions; real independent Vault + Imbria 0.24.0 `e47e2ff8485b832435cb0a303936fd9c40d752dc` two native databases, OAuth machine/user scope, key-ring restart/rotation, tamper denial and revocation passed; server-only SDK and strict React consumer compile passed. Vault has no browser capability export; hosted pinned 0.23 native fixture and generated-key container boot await CI.

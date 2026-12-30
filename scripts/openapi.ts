@@ -16,6 +16,7 @@ import { service as billing } from "../services/billing/src/index.js";
 import { service as ticketing } from "../services/ticketing/src/index.js";
 import { service as events } from "../services/events/src/index.js";
 import { service as configuration } from "../services/configuration/src/index.js";
+import { service as vault } from "../services/vault/src/index.js";
 const definitions = [
   notification,
   gateway,
@@ -27,6 +28,7 @@ const definitions = [
   ticketing,
   events,
   configuration,
+  vault,
 ];
 const output = "docs/openapi";
 mkdirSync(output, { recursive: true });
